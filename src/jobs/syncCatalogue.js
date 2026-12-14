@@ -13,6 +13,7 @@ import {
   bulkUpdateInventoryQuantities,
   setJewelleryMetafields
 } from '../services/shopifyClient.js';
+import { syncAutomatedCollections } from '../services/collectionSync.js';
 import { startSyncState, updateSyncProgress, finishSyncState } from './syncState.js';
 import { config } from '../config/env.js';
 import db from '../db/database.js';
@@ -169,8 +170,11 @@ export async function runCatalogueSync() {
       stockUpdatedCount = res.updatedCount;
     }
 
+    // Automatically ensure Smart Collections exist for all categories, collections & subcategories
+    const collectionStats = await syncAutomatedCollections(grouped);
+
     const duration = ((Date.now() - startTime) / 1000).toFixed(2);
-    console.log(`[Catalogue Sync Complete] Created: ${createdProducts}, Relinked: ${relinkedProducts}, Prices Updated: ${priceUpdatedCount}, Stock Updated: ${stockUpdatedCount} in ${duration}s.`);
+    console.log(`[Catalogue Sync Complete] Created: ${createdProducts}, Relinked: ${relinkedProducts}, Collections Created: ${collectionStats.createdCount}, Prices Updated: ${priceUpdatedCount}, Stock Updated: ${stockUpdatedCount} in ${duration}s.`);
 
     db.prepare(`
       INSERT INTO sync_logs (sync_type, status, total_items, updated_items, details)
@@ -180,10 +184,10 @@ export async function runCatalogueSync() {
       'SUCCESS',
       grouped.length,
       createdProducts + relinkedProducts + priceUpdatedCount,
-      `Created ${createdProducts}, relinked ${relinkedProducts}, price updates ${priceUpdatedCount}, stock updates ${stockUpdatedCount} (${duration}s)`
+      `Created ${createdProducts}, relinked ${relinkedProducts}, collections +${collectionStats.createdCount}, price updates ${priceUpdatedCount}, stock updates ${stockUpdatedCount} (${duration}s)`
     );
 
-    const finalRes = { success: true, createdProducts, relinkedProducts, priceUpdatedCount, stockUpdatedCount, duration };
+    const finalRes = { success: true, createdProducts, relinkedProducts, collectionsCreated: collectionStats.createdCount, priceUpdatedCount, stockUpdatedCount, duration };
     finishSyncState(finalRes);
     return finalRes;
   } catch (err) {

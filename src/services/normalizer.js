@@ -48,6 +48,17 @@ export function normalizeMetalQuality(qualityCode) {
 }
 
 /**
+ * Normalizes inconsistent ERP subcategory names (e.g. "Dailywear" / "Daily wear" -> "Daily Wear")
+ */
+export function normalizeSubcategory(sub) {
+  if (!sub || typeof sub !== 'string') return '';
+  const trimmed = sub.trim();
+  const compact = trimmed.toLowerCase().replace(/\s+/g, '');
+  if (compact === 'dailywear') return 'Daily Wear';
+  return trimmed;
+}
+
+/**
  * Generates an automatic clean title if Optigo titleline is blank
  */
 export function generateProductTitle(item) {

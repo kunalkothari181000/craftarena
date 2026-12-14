@@ -1,6 +1,7 @@
 import {
   normalizeMetalColor,
   normalizeMetalQuality,
+  normalizeSubcategory,
   generateProductTitle,
   generateProductDescriptionHtml,
   parseImageUrls,
@@ -62,7 +63,9 @@ export function groupProductsByDesign(items = []) {
     const isRealVal = val => val && val.trim() && val.trim().toLowerCase() !== 'default';
     if (isRealVal(primaryItem.collection)) tags.add(`Collection: ${primaryItem.collection.trim()}`);
     if (isRealVal(primaryItem.category)) tags.add(`Category: ${primaryItem.category.trim()}`);
-    if (isRealVal(primaryItem.subcategory)) tags.add(`Subcategory: ${primaryItem.subcategory.trim()}`);
+    if (isRealVal(primaryItem.subcategory)) {
+      tags.add(`Subcategory: ${normalizeSubcategory(primaryItem.subcategory)}`);
+    }
     if (isRealVal(primaryItem.style)) tags.add(`Style: ${primaryItem.style.trim()}`);
     if (isRealVal(primaryItem.occassion)) tags.add(`Occasion: ${primaryItem.occassion.trim()}`);
     if (isRealVal(primaryItem.gender)) tags.add(`Gender: ${primaryItem.gender.trim()}`);

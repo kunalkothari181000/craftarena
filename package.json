@@ -11,7 +11,8 @@
     "sync:prices": "node src/scripts/runSync.js --mode=prices",
     "sync:catalogue": "node src/scripts/runSync.js --mode=catalogue",
     "cleanup:shopify": "node src/scripts/cleanupTestProducts.js",
-    "publish:shopify": "node src/scripts/publishAllToOnlineStore.js"
+    "publish:shopify": "node src/scripts/publishAllToOnlineStore.js",
+    "sync:collections": "node src/scripts/syncCollections.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
