@@ -1,6 +1,7 @@
-import { listShopifyProducts, publishProductToOnlineStore, getOnlineStorePublicationId } from '../services/shopifyClient.js';
+import { refreshShopifyAccessToken, listShopifyProducts, publishProductToOnlineStore, getOnlineStorePublicationId } from '../services/shopifyClient.js';
 
 async function publishAll() {
+  await refreshShopifyAccessToken();
   console.log('Checking Online Store publication access...');
   const pubId = await getOnlineStorePublicationId();
   console.log(`Found Online Store Publication: ${pubId}`);
