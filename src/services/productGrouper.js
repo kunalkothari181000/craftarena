@@ -57,18 +57,17 @@ export function groupProductsByDesign(items = []) {
       }
     }
 
-    // Determine tags
+    // Determine tags (skip placeholder 'default' values)
     const tags = new Set();
-    if (primaryItem.collection && primaryItem.collection.trim().toLowerCase() !== 'default') {
-      tags.add(`Collection: ${primaryItem.collection.trim()}`);
-    }
-    if (primaryItem.category) tags.add(`Category: ${primaryItem.category.trim()}`);
-    if (primaryItem.subcategory) tags.add(`Subcategory: ${primaryItem.subcategory.trim()}`);
-    if (primaryItem.style) tags.add(`Style: ${primaryItem.style.trim()}`);
-    if (primaryItem.occassion) tags.add(`Occasion: ${primaryItem.occassion.trim()}`);
-    if (primaryItem.gender) tags.add(`Gender: ${primaryItem.gender.trim()}`);
-    if (primaryItem.producttype) tags.add(primaryItem.producttype.trim());
-    if (primaryItem.metaltype) tags.add(primaryItem.metaltype.trim());
+    const isRealVal = val => val && val.trim() && val.trim().toLowerCase() !== 'default';
+    if (isRealVal(primaryItem.collection)) tags.add(`Collection: ${primaryItem.collection.trim()}`);
+    if (isRealVal(primaryItem.category)) tags.add(`Category: ${primaryItem.category.trim()}`);
+    if (isRealVal(primaryItem.subcategory)) tags.add(`Subcategory: ${primaryItem.subcategory.trim()}`);
+    if (isRealVal(primaryItem.style)) tags.add(`Style: ${primaryItem.style.trim()}`);
+    if (isRealVal(primaryItem.occassion)) tags.add(`Occasion: ${primaryItem.occassion.trim()}`);
+    if (isRealVal(primaryItem.gender)) tags.add(`Gender: ${primaryItem.gender.trim()}`);
+    if (isRealVal(primaryItem.producttype)) tags.add(primaryItem.producttype.trim());
+    if (isRealVal(primaryItem.metaltype)) tags.add(primaryItem.metaltype.trim());
     tags.add(`design:${designNo}`);
     tags.add('OptigoSynced');
 

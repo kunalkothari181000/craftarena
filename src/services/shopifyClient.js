@@ -1,6 +1,7 @@
 import { config } from '../config/env.js';
 
 let primaryLocationId = null;
+let onlineStorePublicationId = null;
 let currentAccessToken = config.shopify.accessToken;
 
 /**
@@ -127,6 +128,73 @@ export async function getPrimaryLocationId() {
 
   primaryLocationId = primary.id;
   return primaryLocationId;
+}
+
+/**
+ * Get the Online Store publication ID (requires read_publications scope)
+ */
+export async function getOnlineStorePublicationId() {
+  if (onlineStorePublicationId) return onlineStorePublicationId;
+
+  const query = `
+    query {
+      publications(first: 10) {
+        nodes {
+          id
+          name
+        }
+      }
+    }
+  `;
+
+  const data = await shopifyGraphQL(query, {}, 1);
+  const pubs = data?.publications?.nodes || [];
+  const onlineStore = pubs.find(p => p.name === 'Online Store') || pubs[0];
+  if (!onlineStore) {
+    throw new Error('Could not find Online Store publication in Shopify.');
+  }
+
+  onlineStorePublicationId = onlineStore.id;
+  return onlineStorePublicationId;
+}
+
+/**
+ * Publish a Shopify product to the Online Store sales channel (requires write_publications scope)
+ */
+export async function publishProductToOnlineStore(productId) {
+  try {
+    const pubId = await getOnlineStorePublicationId();
+    const mutation = `
+      mutation publishablePublish($id: ID!, $input: [PublicationInput!]!) {
+        publishablePublish(id: $id, input: $input) {
+          publishable {
+            availablePublicationsCount {
+              count
+            }
+          }
+          userErrors {
+            field
+            message
+          }
+        }
+      }
+    `;
+
+    const res = await shopifyGraphQL(mutation, {
+      id: productId,
+      input: [{ publicationId: pubId }]
+    }, 1);
+
+    const errors = res?.publishablePublish?.userErrors || [];
+    if (errors.length > 0) {
+      console.warn(`[Publish Warning on ${productId}]:`, errors);
+      return false;
+    }
+    return true;
+  } catch (err) {
+    console.warn(`[Publish Skipped on ${productId}]: ${err.message}`);
+    return false;
+  }
 }
 
 /**
@@ -459,6 +527,11 @@ export async function createShopifyProduct(groupedProduct) {
   }
   if (stockItems.length > 0) {
     await bulkUpdateInventoryQuantities(stockItems);
+  }
+
+  // Publish active products to Online Store sales channel automatically
+  if (groupedProduct.status === 'ACTIVE') {
+    await publishProductToOnlineStore(createdProduct.id);
   }
 
   return createdProduct;

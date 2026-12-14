@@ -10,7 +10,8 @@
     "test:fetch": "node src/scripts/testFetch.js",
     "sync:prices": "node src/scripts/runSync.js --mode=prices",
     "sync:catalogue": "node src/scripts/runSync.js --mode=catalogue",
-    "cleanup:shopify": "node src/scripts/cleanupTestProducts.js"
+    "cleanup:shopify": "node src/scripts/cleanupTestProducts.js",
+    "publish:shopify": "node src/scripts/publishAllToOnlineStore.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
