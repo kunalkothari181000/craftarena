@@ -465,7 +465,7 @@ export async function createShopifyProduct(groupedProduct) {
 }
 
 /**
- * List Shopify products matching a query (e.g. "tag:OptigoSynced")
+ * List Shopify products (with variants) matching a query (e.g. "tag:OptigoSynced")
  */
 export async function listShopifyProducts(searchQuery = 'tag:OptigoSynced') {
   const products = [];
@@ -474,7 +474,7 @@ export async function listShopifyProducts(searchQuery = 'tag:OptigoSynced') {
 
   const query = `
     query($q: String!, $cursor: String) {
-      products(first: 100, query: $q, after: $cursor) {
+      products(first: 50, query: $q, after: $cursor) {
         pageInfo {
           hasNextPage
           endCursor
@@ -484,6 +484,16 @@ export async function listShopifyProducts(searchQuery = 'tag:OptigoSynced') {
           title
           handle
           tags
+          variants(first: 20) {
+            nodes {
+              id
+              sku
+              price
+              inventoryItem {
+                id
+              }
+            }
+          }
         }
       }
     }

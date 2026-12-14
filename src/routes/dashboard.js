@@ -308,8 +308,10 @@ export function handleDashboardHtml(req, res) {
         } else {
           tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color: var(--text-muted);">No sync history yet.</td></tr>';
         }
+        return data;
       } catch (err) {
         console.error('Failed to load stats:', err);
+        return null;
       }
     }
 
@@ -322,23 +324,46 @@ export function handleDashboardHtml(req, res) {
       const consoleBox = document.getElementById('consoleBox');
       consoleBox.style.display = 'block';
       consoleBox.className = 'console-info';
-      consoleBox.innerText = \`Initiating \${mode === 'prices' ? 'Gold Rate & Price' : 'Full Catalogue'} sync... Please wait.\`;
+      consoleBox.innerText = \`Initiating \${mode === 'prices' ? 'Gold Rate & Price' : 'Full Catalogue'} sync in background...\`;
 
       try {
         const res = await fetch(\`/api/sync/trigger?token=${config.syncTriggerToken}&mode=\${mode}\`, { method: 'POST' });
         const json = await res.json();
 
-        if (json.success) {
-          consoleBox.className = 'console-success';
-          consoleBox.innerText = \`✅ Success: \${json.message || 'Sync completed.'}\\nDetails: \${JSON.stringify(json.result, null, 2)}\`;
-        } else {
+        if (!res.ok && res.status !== 202) {
           consoleBox.className = 'console-error';
-          consoleBox.innerText = \`❌ Error: \${json.error || 'Sync failed.'}\`;
+          consoleBox.innerText = \`❌ Error: \${json.message || json.error || 'Sync failed to start.'}\`;
+          btn.innerHTML = originalText;
+          btn.disabled = false;
+          return;
         }
+
+        // Poll /api/status every 1.5s until background sync completes (prevents Hostinger HTTP timeouts)
+        const pollInterval = setInterval(async () => {
+          const statusData = await fetchStats();
+          if (!statusData || !statusData.syncState) return;
+
+          const st = statusData.syncState;
+          if (st.running) {
+            const progressText = st.total > 0 ? \` (\${st.processed}/\${st.total}\${st.currentDesign ? ' - ' + st.currentDesign : ''})\` : '';
+            consoleBox.className = 'console-info';
+            consoleBox.innerText = \`⏳ Syncing \${st.mode === 'catalogue' ? 'Full Catalogue' : 'Prices & Stock'}\${progressText}... Please wait.\`;
+          } else {
+            clearInterval(pollInterval);
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+            if (st.lastResult?.success) {
+              consoleBox.className = 'console-success';
+              consoleBox.innerText = \`✅ Sync completed successfully!\\nDetails: \${JSON.stringify(st.lastResult, null, 2)}\`;
+            } else {
+              consoleBox.className = 'console-error';
+              consoleBox.innerText = \`❌ Sync failed: \${st.lastResult?.error || 'Unknown error'}\`;
+            }
+          }
+        }, 1500);
       } catch (err) {
         consoleBox.className = 'console-error';
         consoleBox.innerText = \`❌ Network Error: \${err.message}\`;
-      } finally {
         btn.innerHTML = originalText;
         btn.disabled = false;
         fetchStats();

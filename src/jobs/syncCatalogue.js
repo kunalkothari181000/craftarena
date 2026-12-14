@@ -8,15 +8,18 @@ import {
 import {
   createShopifyProduct,
   findShopifyProductByDesign,
+  listShopifyProducts,
   bulkUpdateVariantPrices,
   bulkUpdateInventoryQuantities,
   setJewelleryMetafields
 } from '../services/shopifyClient.js';
+import { startSyncState, updateSyncProgress, finishSyncState } from './syncState.js';
 import { config } from '../config/env.js';
 import db from '../db/database.js';
 
 export async function runCatalogueSync() {
   const startTime = Date.now();
+  startSyncState('catalogue', 0);
   console.log(`\n==================================================`);
   console.log(`[Full Catalogue Sync] Starting at ${new Date().toISOString()}...`);
 
@@ -25,12 +28,14 @@ export async function runCatalogueSync() {
     const grouped = groupProductsByDesign(rawItems);
     const diff = findPriceAndStockDiffs(grouped);
 
+    updateSyncProgress(0, diff.newDesigns.length);
     console.log(`[Catalogue Sync] Total designs: ${grouped.length}. Designs missing from local DB: ${diff.newDesigns.length}`);
 
     let createdProducts = 0;
     let relinkedProducts = 0;
+    const relinkPriceUpdates = [];
+    const relinkStockUpdates = [];
 
-    // Check if real Shopify credentials exist before attempting GraphQL calls
     const hasClientCreds = !!(config.shopify.clientId && config.shopify.clientSecret);
     const isPlaceholder = !config.shopify.shopDomain ||
       config.shopify.shopDomain.includes('your-store-name') ||
@@ -46,22 +51,49 @@ export async function runCatalogueSync() {
       }
 
       const duration = ((Date.now() - startTime) / 1000).toFixed(2);
-      return { success: true, mode: 'DRY_RUN_CACHED', designsCached: grouped.length, duration };
+      const res = { success: true, mode: 'DRY_RUN_CACHED', designsCached: grouped.length, duration };
+      finishSyncState(res);
+      return res;
     }
 
-    // Process designs not yet in local DB (check Shopify first to prevent duplicates!)
+    // Build fast batch index of existing Shopify products if any designs are missing from local DB
+    const shopifyByDesignTag = new Map();
+    const shopifyBySku = new Map();
+    if (diff.newDesigns.length > 0) {
+      console.log(`[Catalogue Sync] Indexing existing OptigoSynced products from Shopify...`);
+      const existingList = await listShopifyProducts('tag:OptigoSynced');
+      for (const p of existingList) {
+        for (const tag of (p.tags || [])) {
+          if (tag.startsWith('design:')) {
+            shopifyByDesignTag.set(tag, p);
+          }
+        }
+        for (const v of (p.variants?.nodes || [])) {
+          if (v.sku) shopifyBySku.set(v.sku, p);
+        }
+      }
+      console.log(`[Catalogue Sync] Indexed ${existingList.length} existing Shopify products.`);
+    }
+
+    let processed = 0;
     for (const design of diff.newDesigns) {
+      processed++;
+      updateSyncProgress(processed, diff.newDesigns.length, design.designno);
+
       try {
-        const existingInShopify = await findShopifyProductByDesign(design.designno, design.variants[0]?.sku);
+        let existingInShopify = shopifyByDesignTag.get(`design:${design.designno}`);
+        if (!existingInShopify && design.variants[0]?.sku) {
+          existingInShopify = shopifyBySku.get(design.variants[0].sku);
+        }
+        if (!existingInShopify) {
+          existingInShopify = await findShopifyProductByDesign(design.designno, design.variants[0]?.sku);
+        }
 
         if (existingInShopify) {
           console.log(`[Relinked Existing] Design: ${design.designno} -> ${existingInShopify.id}`);
           persistProductSync(design, existingInShopify.id);
 
           const shopifyVariants = existingInShopify.variants?.nodes || [];
-          const priceUpdates = [];
-          const stockUpdates = [];
-
           for (let i = 0; i < design.variants.length; i++) {
             const v = design.variants[i];
             const matchedNode = shopifyVariants.find(sv => sv.sku === v.sku) || shopifyVariants[i];
@@ -70,29 +102,21 @@ export async function runCatalogueSync() {
 
             persistVariantSync(v, shopifyVariantId, inventoryItemId);
 
-            if (shopifyVariantId) {
-              priceUpdates.push({
+            if (shopifyVariantId && Math.abs(parseFloat(matchedNode.price || '0') - v.price) > 0.01) {
+              relinkPriceUpdates.push({
                 shopifyProductId: existingInShopify.id,
                 shopifyVariantId,
                 newPrice: v.price,
                 compareAtPrice: v.compareAtPrice
               });
             }
-            if (inventoryItemId) {
-              stockUpdates.push({
-                shopifyInventoryItemId: inventoryItemId,
-                newStock: v.stock
-              });
-            }
           }
 
-          if (priceUpdates.length > 0) await bulkUpdateVariantPrices(priceUpdates);
-          if (stockUpdates.length > 0) await bulkUpdateInventoryQuantities(stockUpdates);
           relinkedProducts++;
           continue;
         }
 
-        console.log(`[Creating Product] Design: ${design.designno} - "${design.title}"...`);
+        console.log(`[Creating Product] (${processed}/${diff.newDesigns.length}) Design: ${design.designno} - "${design.title}"...`);
         const created = await createShopifyProduct(design);
         const shopifyProductId = created.id;
 
@@ -130,15 +154,18 @@ export async function runCatalogueSync() {
       }
     }
 
-    // Also apply any price or stock diffs on already-linked designs
+    // Apply any price or stock diffs (both newly relinked diffs & existing DB diffs)
+    const allPriceUpdates = [...relinkPriceUpdates, ...diff.priceUpdates];
+    const allStockUpdates = [...relinkStockUpdates, ...diff.stockUpdates];
+
     let priceUpdatedCount = 0;
     let stockUpdatedCount = 0;
-    if (diff.priceUpdates.length > 0) {
-      const res = await bulkUpdateVariantPrices(diff.priceUpdates);
+    if (allPriceUpdates.length > 0) {
+      const res = await bulkUpdateVariantPrices(allPriceUpdates);
       priceUpdatedCount = res.updatedCount;
     }
-    if (diff.stockUpdates.length > 0) {
-      const res = await bulkUpdateInventoryQuantities(diff.stockUpdates);
+    if (allStockUpdates.length > 0) {
+      const res = await bulkUpdateInventoryQuantities(allStockUpdates);
       stockUpdatedCount = res.updatedCount;
     }
 
@@ -156,7 +183,9 @@ export async function runCatalogueSync() {
       `Created ${createdProducts}, relinked ${relinkedProducts}, price updates ${priceUpdatedCount}, stock updates ${stockUpdatedCount} (${duration}s)`
     );
 
-    return { success: true, createdProducts, relinkedProducts, priceUpdatedCount, stockUpdatedCount, duration };
+    const finalRes = { success: true, createdProducts, relinkedProducts, priceUpdatedCount, stockUpdatedCount, duration };
+    finishSyncState(finalRes);
+    return finalRes;
   } catch (err) {
     console.error(`[Catalogue Sync Error]:`, err);
     db.prepare(`
@@ -164,6 +193,8 @@ export async function runCatalogueSync() {
       VALUES (?, ?, ?, ?, ?)
     `).run('CATALOGUE', 'FAILED', 0, 0, err.message);
 
-    return { success: false, error: err.message };
+    const errRes = { success: false, error: err.message };
+    finishSyncState(errRes);
+    return errRes;
   }
 }

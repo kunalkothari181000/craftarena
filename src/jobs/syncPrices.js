@@ -2,11 +2,13 @@ import { fetchOptigoProducts } from '../services/optigoClient.js';
 import { groupProductsByDesign } from '../services/productGrouper.js';
 import { findPriceAndStockDiffs } from '../services/priceDiffEngine.js';
 import { bulkUpdateVariantPrices, bulkUpdateInventoryQuantities } from '../services/shopifyClient.js';
+import { startSyncState, updateSyncProgress, finishSyncState } from './syncState.js';
 import { config } from '../config/env.js';
 import db from '../db/database.js';
 
 export async function runPriceAndStockSync() {
   const startTime = Date.now();
+  startSyncState('prices', 0);
   console.log(`\n==================================================`);
   console.log(`[Gold Rate & Price Sync] Starting at ${new Date().toISOString()}...`);
 
@@ -15,6 +17,7 @@ export async function runPriceAndStockSync() {
     const grouped = groupProductsByDesign(rawItems);
 
     const diff = findPriceAndStockDiffs(grouped);
+    updateSyncProgress(0, diff.priceUpdates.length + diff.stockUpdates.length);
     console.log(`[Price Sync] Analyzed ${diff.totalDesigns} designs across ${rawItems.length} items.`);
     console.log(`[Price Sync] Found ${diff.priceUpdates.length} price changes, ${diff.stockUpdates.length} stock changes, ${diff.newDesigns.length} new designs.`);
 
@@ -82,13 +85,15 @@ export async function runPriceAndStockSync() {
       `Duration: ${duration}s. Updated: ${updatedPriceCount} prices, ${updatedStockCount} stocks.`
     );
 
-    return {
+    const finalRes = {
       success: true,
       duration,
       priceUpdates: diff.priceUpdates.length,
       stockUpdates: diff.stockUpdates.length,
       updatedCount: totalUpdated
     };
+    finishSyncState(finalRes);
+    return finalRes;
   } catch (err) {
     console.error(`[Price Sync Error]:`, err);
     db.prepare(`
@@ -96,6 +101,8 @@ export async function runPriceAndStockSync() {
       VALUES (?, ?, ?, ?, ?)
     `).run('PRICES', 'FAILED', 0, 0, err.message);
 
-    return { success: false, error: err.message };
+    const errRes = { success: false, error: err.message };
+    finishSyncState(errRes);
+    return errRes;
   }
 }
