@@ -59,7 +59,9 @@ export function groupProductsByDesign(items = []) {
 
     // Determine tags
     const tags = new Set();
-    if (primaryItem.collection) tags.add(`Collection: ${primaryItem.collection.trim()}`);
+    if (primaryItem.collection && primaryItem.collection.trim().toLowerCase() !== 'default') {
+      tags.add(`Collection: ${primaryItem.collection.trim()}`);
+    }
     if (primaryItem.category) tags.add(`Category: ${primaryItem.category.trim()}`);
     if (primaryItem.subcategory) tags.add(`Subcategory: ${primaryItem.subcategory.trim()}`);
     if (primaryItem.style) tags.add(`Style: ${primaryItem.style.trim()}`);
@@ -67,6 +69,7 @@ export function groupProductsByDesign(items = []) {
     if (primaryItem.gender) tags.add(`Gender: ${primaryItem.gender.trim()}`);
     if (primaryItem.producttype) tags.add(primaryItem.producttype.trim());
     if (primaryItem.metaltype) tags.add(primaryItem.metaltype.trim());
+    tags.add(`design:${designNo}`);
     tags.add('OptigoSynced');
 
     // Build variants

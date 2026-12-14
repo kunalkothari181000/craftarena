@@ -1,7 +1,7 @@
 import { fetchOptigoProducts } from '../services/optigoClient.js';
 import { groupProductsByDesign } from '../services/productGrouper.js';
-import { findPriceAndStockDiffs, persistVariantSync } from '../services/priceDiffEngine.js';
-import { bulkUpdateVariantPrices } from '../services/shopifyClient.js';
+import { findPriceAndStockDiffs } from '../services/priceDiffEngine.js';
+import { bulkUpdateVariantPrices, bulkUpdateInventoryQuantities } from '../services/shopifyClient.js';
 import { config } from '../config/env.js';
 import db from '../db/database.js';
 
@@ -18,26 +18,25 @@ export async function runPriceAndStockSync() {
     console.log(`[Price Sync] Analyzed ${diff.totalDesigns} designs across ${rawItems.length} items.`);
     console.log(`[Price Sync] Found ${diff.priceUpdates.length} price changes, ${diff.stockUpdates.length} stock changes, ${diff.newDesigns.length} new designs.`);
 
-    let updatedCount = 0;
+    let updatedPriceCount = 0;
+    let updatedStockCount = 0;
 
-    // Check if real Shopify credentials exist
-    const isPlaceholder = !config.shopify.shopDomain || 
-      config.shopify.shopDomain.includes('your-store-name') || 
-      !config.shopify.accessToken || 
-      config.shopify.accessToken.includes('shpat_xxxx');
+    const hasClientCreds = !!(config.shopify.clientId && config.shopify.clientSecret);
+    const isPlaceholder = !config.shopify.shopDomain ||
+      config.shopify.shopDomain.includes('your-store-name') ||
+      (!hasClientCreds && (!config.shopify.accessToken || config.shopify.accessToken.includes('shpat_xxxx')));
 
     // Apply price updates to Shopify
     if (diff.priceUpdates.length > 0) {
       if (isPlaceholder) {
         console.log(`[Price Sync Dry-Run] Detected ${diff.priceUpdates.length} variants needing price updates.`);
-        updatedCount = diff.priceUpdates.length;
+        updatedPriceCount = diff.priceUpdates.length;
       } else {
         console.log(`[Price Sync] Dispatching ${diff.priceUpdates.length} variant price updates to Shopify GraphQL...`);
         const result = await bulkUpdateVariantPrices(diff.priceUpdates);
-        updatedCount = result.updatedCount;
+        updatedPriceCount = result.updatedCount;
       }
 
-      // Update local DB cache
       const updateDb = db.prepare(`
         UPDATE variants
         SET price = ?, saleprice = ?, goldamount = ?, makingcharge = ?, taxamount = ?, last_synced_at = ?
@@ -49,10 +48,29 @@ export async function runPriceAndStockSync() {
       }
     }
 
-    const duration = ((Date.now() - startTime) / 1000).toFixed(2);
-    console.log(`[Price Sync] Complete in ${duration}s. Updated ${updatedCount} variants.`);
+    // Apply stock updates to Shopify
+    if (diff.stockUpdates.length > 0) {
+      if (isPlaceholder) {
+        updatedStockCount = diff.stockUpdates.length;
+      } else {
+        console.log(`[Stock Sync] Dispatching ${diff.stockUpdates.length} variant inventory updates to Shopify GraphQL...`);
+        const result = await bulkUpdateInventoryQuantities(diff.stockUpdates);
+        updatedStockCount = result.updatedCount;
+      }
 
-    // Record in sync logs
+      const updateStockDb = db.prepare(`
+        UPDATE variants SET stockquantity = ?, last_synced_at = ? WHERE articleno = ?
+      `);
+
+      for (const s of diff.stockUpdates) {
+        updateStockDb.run(s.newStock, new Date().toISOString(), s.articleno);
+      }
+    }
+
+    const totalUpdated = updatedPriceCount + updatedStockCount;
+    const duration = ((Date.now() - startTime) / 1000).toFixed(2);
+    console.log(`[Price Sync] Complete in ${duration}s. Updated ${updatedPriceCount} prices, ${updatedStockCount} stocks.`);
+
     db.prepare(`
       INSERT INTO sync_logs (sync_type, status, total_items, updated_items, details)
       VALUES (?, ?, ?, ?, ?)
@@ -60,8 +78,8 @@ export async function runPriceAndStockSync() {
       'PRICES',
       'SUCCESS',
       rawItems.length,
-      updatedCount,
-      `Duration: ${duration}s. Changed: ${diff.priceUpdates.length} prices, ${diff.stockUpdates.length} stocks.`
+      totalUpdated,
+      `Duration: ${duration}s. Updated: ${updatedPriceCount} prices, ${updatedStockCount} stocks.`
     );
 
     return {
@@ -69,7 +87,7 @@ export async function runPriceAndStockSync() {
       duration,
       priceUpdates: diff.priceUpdates.length,
       stockUpdates: diff.stockUpdates.length,
-      updatedCount
+      updatedCount: totalUpdated
     };
   } catch (err) {
     console.error(`[Price Sync Error]:`, err);

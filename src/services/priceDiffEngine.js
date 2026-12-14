@@ -53,6 +53,7 @@ export function findPriceAndStockDiffs(groupedProducts = []) {
         priceUpdates.push({
           articleno: v.articleno,
           designno: group.designno,
+          shopifyProductId: existingProduct.shopify_product_id,
           shopifyVariantId: dbVar.shopify_variant_id,
           oldPrice: dbVar.saleprice || dbVar.price,
           newPrice: v.price,
@@ -69,6 +70,8 @@ export function findPriceAndStockDiffs(groupedProducts = []) {
       if (stockChanged) {
         stockUpdates.push({
           articleno: v.articleno,
+          designno: group.designno,
+          shopifyProductId: existingProduct.shopify_product_id,
           shopifyInventoryItemId: dbVar.shopify_inventory_item_id,
           oldStock: dbVar.stockquantity,
           newStock: v.stock

@@ -63,8 +63,11 @@ SYNC_TRIGGER_TOKEN=craftarena_optigo_sync_secret_token_2026
 
 # Optigo ERP Configuration
 OPTIGO_API_URL=https://powerapi.optigoapps.com/api/cron/data/v1/daily/<YOUR_INLINE_TOKEN>/1
-OPTIGO_BASE_DOMAIN=https://powerapi.optigoapps.com
+OPTIGO_POST_URL=https://view.optigoapps.com/linkedapp/App/ShopifyApi
+OPTIGO_SP_NO=9
+OPTIGO_SP_VER=Live
 OPTIGO_BEARER_TOKEN=YOUR_OPTIGO_BEARER_TOKEN
+OPTIGO_DEFAULT_CUSTOMER_ID=2098
 
 # Shopify Store Credentials
 SHOPIFY_SHOP_DOMAIN=your-brand.myshopify.com
@@ -106,10 +109,13 @@ npm start
 | `GET` | `/api/status` | Real-time database counts (products, variants, orders) & last 10 sync logs |
 | `GET/POST`| `/api/sync/trigger?token=...&mode=prices` | On-demand gold price update |
 | `GET/POST`| `/api/sync/trigger?token=...&mode=catalogue` | On-demand full catalogue sync |
-| `GET` | `/api/admin/test-optigo` | Real-time diagnostic ping to Optigo ERP API |
+| `GET` | `/api/admin/test-optigo` | Real-time diagnostic ping to Optigo GET Products API |
+| `GET` | `/api/admin/test-optigo-post` | Real-time diagnostic ping to Optigo POST API (`GetCustomer`) |
 | `GET` | `/api/admin/test-shopify` | Real-time diagnostic ping to Shopify Store GraphQL |
 | `POST` | `/api/webhooks/shopify/orders-create` | Shopify webhook listener for new orders |
 | `POST` | `/api/webhooks/shopify/orders-cancel` | Shopify webhook listener for cancelled orders |
+| `POST` | `/api/webhooks/shopify/customers-create` | Shopify webhook listener for new customers |
+| `POST` | `/api/webhooks/shopify/customers-update` | Shopify webhook listener for customer updates |
 
 ---
 
@@ -155,4 +161,12 @@ In **Shopify Admin ➔ Settings ➔ Notifications ➔ Webhooks**:
    - Event: `Order cancellation`
    - Format: `JSON`
    - URL: `https://your-hostinger-domain.com/api/webhooks/shopify/orders-cancel`
+3. **Customer Creation:**
+   - Event: `Customer creation`
+   - Format: `JSON`
+   - URL: `https://your-hostinger-domain.com/api/webhooks/shopify/customers-create`
+4. **Customer Update:**
+   - Event: `Customer update`
+   - Format: `JSON`
+   - URL: `https://your-hostinger-domain.com/api/webhooks/shopify/customers-update`
 

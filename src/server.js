@@ -2,10 +2,10 @@ import express from 'express';
 import cors from 'cors';
 import { config } from './config/env.js';
 import { startScheduler } from './jobs/scheduler.js';
-import { handleOrderCreate, handleOrderCancel } from './routes/webhooks.js';
+import { handleOrderCreate, handleOrderCancel, handleCustomerWebhook } from './routes/webhooks.js';
 import { handleTriggerSync } from './routes/trigger.js';
 import { handleGetStatus } from './routes/status.js';
-import { handleDashboardHtml, handleTestOptigo, handleTestShopify } from './routes/dashboard.js';
+import { handleDashboardHtml, handleTestOptigo, handleTestOptigoPost, handleTestShopify } from './routes/dashboard.js';
 
 const app = express();
 
@@ -25,6 +25,7 @@ app.get('/dashboard', handleDashboardHtml);
 
 // Diagnostics & Control APIs
 app.get('/api/admin/test-optigo', handleTestOptigo);
+app.get('/api/admin/test-optigo-post', handleTestOptigoPost);
 app.get('/api/admin/test-shopify', handleTestShopify);
 
 // Health check
@@ -42,6 +43,8 @@ app.post('/api/sync/trigger', handleTriggerSync);
 // Shopify Webhooks
 app.post('/api/webhooks/shopify/orders-create', handleOrderCreate);
 app.post('/api/webhooks/shopify/orders-cancel', handleOrderCancel);
+app.post('/api/webhooks/shopify/customers-create', (req, res) => handleCustomerWebhook(req, res, 'create'));
+app.post('/api/webhooks/shopify/customers-update', (req, res) => handleCustomerWebhook(req, res, 'update'));
 
 // Start server
 app.listen(config.port, () => {

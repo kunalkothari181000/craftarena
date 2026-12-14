@@ -13,9 +13,12 @@ export const config = {
   syncTriggerToken: process.env.SYNC_TRIGGER_TOKEN || 'craftarena_default_token',
 
   optigo: {
-    apiUrl: process.env.OPTIGO_API_URL || 'https://powerapi.optigoapps.com/api/cron/data/v1/daily/OYlJ6W0EIaPNj0KQhus7Nc4JrwIf01AE/1',
-    baseDomain: process.env.OPTIGO_BASE_DOMAIN || 'https://powerapi.optigoapps.com',
-    bearerToken: process.env.OPTIGO_BEARER_TOKEN || ''
+    apiUrl: process.env.OPTIGO_API_URL || '',
+    postUrl: process.env.OPTIGO_POST_URL || 'https://view.optigoapps.com/linkedapp/App/ShopifyApi',
+    spNo: process.env.OPTIGO_SP_NO || '9',
+    spVer: process.env.OPTIGO_SP_VER || 'Live',
+    bearerToken: process.env.OPTIGO_BEARER_TOKEN || '',
+    defaultCustomerId: parseInt(process.env.OPTIGO_DEFAULT_CUSTOMER_ID || '2098', 10)
   },
 
   shopify: {

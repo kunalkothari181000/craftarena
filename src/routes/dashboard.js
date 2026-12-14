@@ -2,7 +2,7 @@ import db from '../db/database.js';
 import { config } from '../config/env.js';
 import { runPriceAndStockSync } from '../jobs/syncPrices.js';
 import { runCatalogueSync } from '../jobs/syncCatalogue.js';
-import { fetchOptigoProducts } from '../services/optigoClient.js';
+import { fetchOptigoProducts, getOptigoCustomers } from '../services/optigoClient.js';
 import { shopifyGraphQL } from '../services/shopifyClient.js';
 
 /**
@@ -248,7 +248,10 @@ export function handleDashboardHtml(req, res) {
           📦 Full Catalogue Sync
         </button>
         <button class="btn-secondary" id="btnTestOptigo" onclick="testConnection('optigo')">
-          🔍 Test Optigo ERP API
+          🔍 Test Optigo Products API
+        </button>
+        <button class="btn-secondary" id="btnTestOptigoPost" onclick="testConnection('optigo-post')">
+          🔌 Test Optigo Order/Customer API
         </button>
         <button class="btn-secondary" id="btnTestShopify" onclick="testConnection('shopify')">
           🛍️ Test Shopify Store API
@@ -343,7 +346,12 @@ export function handleDashboardHtml(req, res) {
     }
 
     async function testConnection(target) {
-      const btn = target === 'optigo' ? document.getElementById('btnTestOptigo') : document.getElementById('btnTestShopify');
+      const btnMap = {
+        'optigo': document.getElementById('btnTestOptigo'),
+        'optigo-post': document.getElementById('btnTestOptigoPost'),
+        'shopify': document.getElementById('btnTestShopify')
+      };
+      const btn = btnMap[target];
       const originalText = btn.innerHTML;
       btn.innerHTML = '<span class="spinner"></span> Testing...';
       btn.disabled = true;
@@ -354,8 +362,12 @@ export function handleDashboardHtml(req, res) {
       consoleBox.innerText = \`Pinging \${target.toUpperCase()} API endpoint...\`;
 
       try {
-        const endpoint = target === 'optigo' ? '/api/admin/test-optigo' : '/api/admin/test-shopify';
-        const res = await fetch(endpoint);
+        const endpointMap = {
+          'optigo': '/api/admin/test-optigo',
+          'optigo-post': '/api/admin/test-optigo-post',
+          'shopify': '/api/admin/test-shopify'
+        };
+        const res = await fetch(endpointMap[target]);
         const json = await res.json();
 
         if (json.success) {
@@ -408,6 +420,30 @@ export async function handleTestOptigo(req, res) {
 }
 
 /**
+ * Diagnostic endpoint: Test Optigo POST API (GetCustomer)
+ */
+export async function handleTestOptigoPost(req, res) {
+  const startTime = Date.now();
+  try {
+    const result = await getOptigoCustomers();
+    const durationMs = Date.now() - startTime;
+    return res.status(200).json({
+      success: result.success,
+      data: {
+        status: result.success ? 'CONNECTED' : 'ERROR',
+        responseTimeMs: durationMs,
+        totalCustomersInERP: result.totalRecords,
+        endpoint: config.optigo.postUrl,
+        spNo: config.optigo.spNo,
+        spVer: config.optigo.spVer
+      }
+    });
+  } catch (err) {
+    return res.status(500).json({ success: false, error: err.message });
+  }
+}
+
+/**
  * Diagnostic endpoint: Test Shopify Store API
  */
 export async function handleTestShopify(req, res) {
@@ -438,3 +474,4 @@ export async function handleTestShopify(req, res) {
     return res.status(500).json({ success: false, error: err.message });
   }
 }
+

@@ -112,8 +112,6 @@ export async function getPrimaryLocationId() {
       locations(first: 5) {
         nodes {
           id
-          name
-          isPrimary
         }
       }
     }
@@ -121,7 +119,7 @@ export async function getPrimaryLocationId() {
 
   const data = await shopifyGraphQL(query);
   const locations = data?.locations?.nodes || [];
-  const primary = locations.find(l => l.isPrimary) || locations[0];
+  const primary = locations[0];
 
   if (!primary) {
     throw new Error('Could not find any inventory location in Shopify store.');
@@ -129,6 +127,100 @@ export async function getPrimaryLocationId() {
 
   primaryLocationId = primary.id;
   return primaryLocationId;
+}
+
+/**
+ * Find an existing Shopify product by design tag or variant SKU (prevents duplicates on DB reset)
+ */
+export async function findShopifyProductByDesign(designno, firstSku) {
+  const query = `
+    query($q: String!) {
+      products(first: 10, query: $q) {
+        nodes {
+          id
+          handle
+          tags
+          variants(first: 50) {
+            nodes {
+              id
+              sku
+              price
+              inventoryItem {
+                id
+              }
+            }
+          }
+        }
+      }
+    }
+  `;
+
+  if (designno) {
+    const exactTag = `design:${designno}`;
+    const byTag = await shopifyGraphQL(query, { q: `tag:'${exactTag}'` });
+    const foundByTag = (byTag?.products?.nodes || []).find(p => (p.tags || []).includes(exactTag));
+    if (foundByTag) return foundByTag;
+  }
+
+  if (firstSku) {
+    const bySku = await shopifyGraphQL(query, { q: `sku:'${firstSku}'` });
+    const foundBySku = (bySku?.products?.nodes || []).find(p =>
+      (p.variants?.nodes || []).some(v => v.sku === firstSku)
+    );
+    if (foundBySku) return foundBySku;
+  }
+
+  return null;
+}
+
+/**
+ * Bulk update Shopify inventory quantities for variants
+ */
+export async function bulkUpdateInventoryQuantities(stockUpdates = []) {
+  const valid = stockUpdates.filter(s => s.shopifyInventoryItemId && typeof s.newStock === 'number');
+  if (valid.length === 0) return { updatedCount: 0 };
+
+  const locationId = await getPrimaryLocationId();
+  const mutation = `
+    mutation inventorySetQuantities($input: InventorySetQuantitiesInput!) {
+      inventorySetQuantities(input: $input) {
+        inventoryAdjustmentGroup {
+          reason
+        }
+        userErrors {
+          field
+          message
+        }
+      }
+    }
+  `;
+
+  let updatedCount = 0;
+  // Batch in chunks of 100
+  for (let i = 0; i < valid.length; i += 100) {
+    const batch = valid.slice(i, i + 100);
+    const res = await shopifyGraphQL(mutation, {
+      input: {
+        name: 'available',
+        reason: 'correction',
+        ignoreCompareQuantity: true,
+        quantities: batch.map(item => ({
+          inventoryItemId: item.shopifyInventoryItemId,
+          locationId,
+          quantity: Math.max(0, Math.floor(item.newStock))
+        }))
+      }
+    });
+
+    const errors = res?.inventorySetQuantities?.userErrors || [];
+    if (errors.length > 0) {
+      console.error('[Inventory Update Error]:', errors);
+    } else {
+      updatedCount += batch.length;
+    }
+  }
+
+  return { updatedCount };
 }
 
 /**
@@ -220,7 +312,8 @@ export async function createShopifyProduct(groupedProduct) {
     mediaContentType: 'IMAGE'
   }));
 
-  // Build product input
+  // Build product options if multi-variant
+  const isMultiVariant = groupedProduct.variants.length > 1;
   const input = {
     title: groupedProduct.title,
     descriptionHtml: groupedProduct.descriptionHtml,
@@ -230,6 +323,20 @@ export async function createShopifyProduct(groupedProduct) {
     tags: groupedProduct.tags
   };
 
+  if (isMultiVariant) {
+    const colorValues = [...new Set(groupedProduct.variants.map(v => v.color))].map(name => ({ name }));
+    const purityValues = [...new Set(groupedProduct.variants.map(v => v.purity))].map(name => ({ name }));
+    const options = [
+      { name: 'Color', values: colorValues },
+      { name: 'Purity', values: purityValues }
+    ];
+    if (groupedProduct.optionNames.includes('Size')) {
+      const sizeValues = [...new Set(groupedProduct.variants.map(v => v.size || 'Standard'))].map(name => ({ name }));
+      options.push({ name: 'Size', values: sizeValues });
+    }
+    input.productOptions = options;
+  }
+
   const data = await shopifyGraphQL(mutation, { input, media: mediaInput });
   const userErrors = data?.productCreate?.userErrors || [];
 
@@ -238,14 +345,11 @@ export async function createShopifyProduct(groupedProduct) {
   }
 
   const createdProduct = data.productCreate.product;
-  const initialVariant = createdProduct.variants?.nodes?.[0];
 
-  // Configure first variant SKU and Price
-  if (initialVariant && groupedProduct.variants.length > 0) {
-    const firstVar = groupedProduct.variants[0];
-    const updateMutation = `
-      mutation productVariantsBulkUpdate($productId: ID!, $variants: [ProductVariantsBulkInput!]!) {
-        productVariantsBulkUpdate(productId: $productId, variants: $variants) {
+  if (isMultiVariant) {
+    const bulkCreateMutation = `
+      mutation productVariantsBulkCreate($productId: ID!, $strategy: ProductVariantsBulkCreateStrategy, $variants: [ProductVariantsBulkInput!]!) {
+        productVariantsBulkCreate(productId: $productId, strategy: $strategy, variants: $variants) {
           productVariants {
             id
             sku
@@ -262,28 +366,163 @@ export async function createShopifyProduct(groupedProduct) {
       }
     `;
 
-    const bulkUpdateRes = await shopifyGraphQL(updateMutation, {
-      productId: createdProduct.id,
-      variants: [
-        {
-          id: initialVariant.id,
-          price: firstVar.price.toFixed(2),
-          compareAtPrice: firstVar.compareAtPrice ? firstVar.compareAtPrice.toFixed(2) : null,
-          inventoryItem: {
-            sku: firstVar.sku
-          }
+    const variantsInput = groupedProduct.variants.map(v => {
+      const optionValues = [
+        { optionName: 'Color', name: v.color },
+        { optionName: 'Purity', name: v.purity }
+      ];
+      if (groupedProduct.optionNames.includes('Size')) {
+        optionValues.push({ optionName: 'Size', name: v.size || 'Standard' });
+      }
+      return {
+        price: v.price.toFixed(2),
+        compareAtPrice: v.compareAtPrice ? v.compareAtPrice.toFixed(2) : null,
+        optionValues,
+        inventoryItem: {
+          sku: v.sku,
+          tracked: true
         }
-      ]
+      };
     });
 
-    const updatedNode = bulkUpdateRes?.productVariantsBulkUpdate?.productVariants?.[0];
-    if (updatedNode) {
-      initialVariant.sku = updatedNode.sku;
-      initialVariant.price = updatedNode.price;
+    const bulkCreateRes = await shopifyGraphQL(bulkCreateMutation, {
+      productId: createdProduct.id,
+      strategy: 'REMOVE_STANDALONE_VARIANT',
+      variants: variantsInput
+    });
+
+    const bulkErrs = bulkCreateRes?.productVariantsBulkCreate?.userErrors || [];
+    if (bulkErrs.length > 0) {
+      console.warn(`[Multi-Variant Create Warning on ${groupedProduct.designno}]:`, bulkErrs);
+    }
+    if (bulkCreateRes?.productVariantsBulkCreate?.productVariants?.length) {
+      createdProduct.variants.nodes = bulkCreateRes.productVariantsBulkCreate.productVariants;
+    }
+  } else {
+    const initialVariant = createdProduct.variants?.nodes?.[0];
+    if (initialVariant && groupedProduct.variants.length > 0) {
+      const firstVar = groupedProduct.variants[0];
+      const updateMutation = `
+        mutation productVariantsBulkUpdate($productId: ID!, $variants: [ProductVariantsBulkInput!]!) {
+          productVariantsBulkUpdate(productId: $productId, variants: $variants) {
+            productVariants {
+              id
+              sku
+              price
+              inventoryItem {
+                id
+              }
+            }
+            userErrors {
+              field
+              message
+            }
+          }
+        }
+      `;
+
+      const bulkUpdateRes = await shopifyGraphQL(updateMutation, {
+        productId: createdProduct.id,
+        variants: [
+          {
+            id: initialVariant.id,
+            price: firstVar.price.toFixed(2),
+            compareAtPrice: firstVar.compareAtPrice ? firstVar.compareAtPrice.toFixed(2) : null,
+            inventoryItem: {
+              sku: firstVar.sku,
+              tracked: true
+            }
+          }
+        ]
+      });
+
+      const updatedNode = bulkUpdateRes?.productVariantsBulkUpdate?.productVariants?.[0];
+      if (updatedNode) {
+        initialVariant.sku = updatedNode.sku;
+        initialVariant.price = updatedNode.price;
+      }
     }
   }
 
+  // Set initial stock quantities
+  const stockItems = [];
+  const finalNodes = createdProduct.variants?.nodes || [];
+  for (let i = 0; i < groupedProduct.variants.length; i++) {
+    const v = groupedProduct.variants[i];
+    const node = finalNodes.find(n => n.sku === v.sku) || finalNodes[i];
+    if (node?.inventoryItem?.id) {
+      stockItems.push({
+        shopifyInventoryItemId: node.inventoryItem.id,
+        newStock: v.stock
+      });
+    }
+  }
+  if (stockItems.length > 0) {
+    await bulkUpdateInventoryQuantities(stockItems);
+  }
+
   return createdProduct;
+}
+
+/**
+ * List Shopify products matching a query (e.g. "tag:OptigoSynced")
+ */
+export async function listShopifyProducts(searchQuery = 'tag:OptigoSynced') {
+  const products = [];
+  let cursor = null;
+  let hasNext = true;
+
+  const query = `
+    query($q: String!, $cursor: String) {
+      products(first: 100, query: $q, after: $cursor) {
+        pageInfo {
+          hasNextPage
+          endCursor
+        }
+        nodes {
+          id
+          title
+          handle
+          tags
+        }
+      }
+    }
+  `;
+
+  while (hasNext) {
+    const data = await shopifyGraphQL(query, { q: searchQuery, cursor });
+    const conn = data?.products;
+    if (!conn) break;
+    products.push(...(conn.nodes || []));
+    hasNext = conn.pageInfo?.hasNextPage || false;
+    cursor = conn.pageInfo?.endCursor || null;
+  }
+
+  return products;
+}
+
+/**
+ * Delete a Shopify product by ID
+ */
+export async function deleteShopifyProduct(productId) {
+  const mutation = `
+    mutation productDelete($input: ProductDeleteInput!) {
+      productDelete(input: $input) {
+        deletedProductId
+        userErrors {
+          field
+          message
+        }
+      }
+    }
+  `;
+
+  const data = await shopifyGraphQL(mutation, { input: { id: productId } });
+  const errs = data?.productDelete?.userErrors || [];
+  if (errs.length > 0) {
+    throw new Error(`Delete failed for ${productId}: ${errs.map(e => e.message).join(', ')}`);
+  }
+  return data?.productDelete?.deletedProductId;
 }
 
 /**

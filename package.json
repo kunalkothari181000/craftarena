@@ -9,7 +9,8 @@
     "dev": "node --watch src/server.js",
     "test:fetch": "node src/scripts/testFetch.js",
     "sync:prices": "node src/scripts/runSync.js --mode=prices",
-    "sync:catalogue": "node src/scripts/runSync.js --mode=catalogue"
+    "sync:catalogue": "node src/scripts/runSync.js --mode=catalogue",
+    "cleanup:shopify": "node src/scripts/cleanupTestProducts.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
