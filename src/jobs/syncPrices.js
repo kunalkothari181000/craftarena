@@ -3,6 +3,7 @@ import { groupProductsByDesign } from '../services/productGrouper.js';
 import { findPriceAndStockDiffs } from '../services/priceDiffEngine.js';
 import { bulkUpdateVariantPrices, bulkUpdateInventoryQuantities } from '../services/shopifyClient.js';
 import { startSyncState, updateSyncProgress, finishSyncState } from './syncState.js';
+import { runCatalogueSync } from './syncCatalogue.js';
 import { config } from '../config/env.js';
 import db from '../db/database.js';
 
@@ -19,7 +20,13 @@ export async function runPriceAndStockSync() {
     const diff = findPriceAndStockDiffs(grouped);
     updateSyncProgress(0, diff.priceUpdates.length + diff.stockUpdates.length);
     console.log(`[Price Sync] Analyzed ${diff.totalDesigns} designs across ${rawItems.length} items.`);
-    console.log(`[Price Sync] Found ${diff.priceUpdates.length} price changes, ${diff.stockUpdates.length} stock changes, ${diff.newDesigns.length} new designs.`);
+    console.log(`[Price Sync] Found ${diff.priceUpdates.length} price changes, ${diff.stockUpdates.length} stock changes, ${diff.newDesigns.length} new designs, ${diff.productInfoUpdates.length} info updates.`);
+
+    // If new products or product info edits were detected during the 3-hour check, automatically run full catalogue sync
+    if (diff.newDesigns.length > 0 || diff.productInfoUpdates.length > 0) {
+      console.log(`[Price Sync] New designs or product edits detected — delegating to Full Catalogue Sync automatically...`);
+      return await runCatalogueSync();
+    }
 
     let updatedPriceCount = 0;
     let updatedStockCount = 0;

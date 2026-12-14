@@ -13,7 +13,7 @@ export function findPriceAndStockDiffs(groupedProducts = []) {
     variantDbMap.set(row.articleno, row);
   }
 
-  const existingProducts = db.prepare(`SELECT designno, shopify_product_id FROM products`).all();
+  const existingProducts = db.prepare(`SELECT designno, shopify_product_id, title, category, brand, raw_data FROM products`).all();
   const productDbMap = new Map();
   for (const row of existingProducts) {
     productDbMap.set(row.designno, row);
@@ -22,6 +22,7 @@ export function findPriceAndStockDiffs(groupedProducts = []) {
   const priceUpdates = [];
   const stockUpdates = [];
   const newDesigns = [];
+  const productInfoUpdates = [];
   const existingDesignsToUpdate = [];
   let unchangedCount = 0;
 
@@ -34,7 +35,41 @@ export function findPriceAndStockDiffs(groupedProducts = []) {
       continue;
     }
 
-    let hasAnyChange = false;
+    // Check if parent product info (title, description, tags, status, images, specs) changed
+    let oldRaw = {};
+    try {
+      oldRaw = existingProduct.raw_data ? JSON.parse(existingProduct.raw_data) : {};
+    } catch {
+      oldRaw = {};
+    }
+    const oldStatus = oldRaw.published === 'No' ? 'DRAFT' : 'ACTIVE';
+    const infoChanged =
+      existingProduct.title !== group.title ||
+      existingProduct.category !== group.productType ||
+      existingProduct.brand !== group.vendor ||
+      oldStatus !== group.status ||
+      (oldRaw.description || '') !== (group.primaryItem.description || '') ||
+      (oldRaw.collection || '') !== (group.primaryItem.collection || '') ||
+      (oldRaw.subcategory || '') !== (group.primaryItem.subcategory || '') ||
+      (oldRaw.style || '') !== (group.primaryItem.style || '') ||
+      (oldRaw.occassion || '') !== (group.primaryItem.occassion || '') ||
+      (oldRaw.gender || '') !== (group.primaryItem.gender || '') ||
+      (oldRaw.producttype || '') !== (group.primaryItem.producttype || '') ||
+      (oldRaw.imagesrc || '') !== (group.primaryItem.imagesrc || '') ||
+      Number(oldRaw.grosswt || 0) !== Number(group.primaryItem.grosswt || 0) ||
+      Number(oldRaw.metalwt || 0) !== Number(group.primaryItem.metalwt || 0) ||
+      (oldRaw.diamond || '') !== (group.primaryItem.diamond || '') ||
+      (oldRaw.colorstone || '') !== (group.primaryItem.colorstone || '');
+
+    if (infoChanged) {
+      productInfoUpdates.push({
+        design: group,
+        shopifyProductId: existingProduct.shopify_product_id,
+        oldRaw
+      });
+    }
+
+    let hasAnyChange = infoChanged;
 
     for (const v of group.variants) {
       const dbVar = variantDbMap.get(v.articleno);
@@ -93,6 +128,7 @@ export function findPriceAndStockDiffs(groupedProducts = []) {
     priceUpdates,
     stockUpdates,
     newDesigns,
+    productInfoUpdates,
     existingDesignsToUpdate,
     unchangedCount,
     totalDesigns: groupedProducts.length

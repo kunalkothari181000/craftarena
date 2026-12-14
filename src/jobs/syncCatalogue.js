@@ -7,12 +7,14 @@ import {
 } from '../services/priceDiffEngine.js';
 import {
   createShopifyProduct,
+  updateShopifyProduct,
   findShopifyProductByDesign,
   listShopifyProducts,
   bulkUpdateVariantPrices,
   bulkUpdateInventoryQuantities,
   setJewelleryMetafields
 } from '../services/shopifyClient.js';
+import { parseImageUrls } from '../services/normalizer.js';
 import { syncAutomatedCollections } from '../services/collectionSync.js';
 import { startSyncState, updateSyncProgress, finishSyncState } from './syncState.js';
 import { config } from '../config/env.js';
@@ -155,6 +157,25 @@ export async function runCatalogueSync() {
       }
     }
 
+    // Update existing products whose title, description, tags, status, specs, or images changed in Optigo
+    let updatedInfoCount = 0;
+    for (const item of diff.productInfoUpdates) {
+      try {
+        const oldImages = parseImageUrls(item.oldRaw?.imagesrc || '');
+        await updateShopifyProduct(item.shopifyProductId, item.design, oldImages);
+        await setJewelleryMetafields(item.shopifyProductId, [
+          { key: 'design_code', value: item.design.designno, namespace: 'jewellery' },
+          { key: 'hsn_code', value: '71131910', namespace: 'compliance' },
+          { key: 'raw_diamond_specs', value: item.design.variants[0]?.diamond || '', namespace: 'jewellery' }
+        ]);
+        persistProductSync(item.design, item.shopifyProductId);
+        updatedInfoCount++;
+        console.log(`[Product Info Updated] Design: ${item.design.designno}`);
+      } catch (err) {
+        console.error(`[Product Info Update Failed on ${item.design.designno}]:`, err.message);
+      }
+    }
+
     // Apply any price or stock diffs (both newly relinked diffs & existing DB diffs)
     const allPriceUpdates = [...relinkPriceUpdates, ...diff.priceUpdates];
     const allStockUpdates = [...relinkStockUpdates, ...diff.stockUpdates];
@@ -164,17 +185,28 @@ export async function runCatalogueSync() {
     if (allPriceUpdates.length > 0) {
       const res = await bulkUpdateVariantPrices(allPriceUpdates);
       priceUpdatedCount = res.updatedCount;
+      const updateDb = db.prepare(`
+        UPDATE variants SET price = ?, saleprice = ?, goldamount = ?, makingcharge = ?, taxamount = ?, last_synced_at = ?
+        WHERE articleno = ?
+      `);
+      for (const p of diff.priceUpdates) {
+        updateDb.run(p.newPrice, p.newPrice, p.goldamount, p.makingcharge, p.taxamount, new Date().toISOString(), p.articleno);
+      }
     }
     if (allStockUpdates.length > 0) {
       const res = await bulkUpdateInventoryQuantities(allStockUpdates);
       stockUpdatedCount = res.updatedCount;
+      const updateStockDb = db.prepare(`UPDATE variants SET stockquantity = ?, last_synced_at = ? WHERE articleno = ?`);
+      for (const s of diff.stockUpdates) {
+        updateStockDb.run(s.newStock, new Date().toISOString(), s.articleno);
+      }
     }
 
     // Automatically ensure Smart Collections exist for all categories, collections & subcategories
     const collectionStats = await syncAutomatedCollections(grouped);
 
     const duration = ((Date.now() - startTime) / 1000).toFixed(2);
-    console.log(`[Catalogue Sync Complete] Created: ${createdProducts}, Relinked: ${relinkedProducts}, Collections Created: ${collectionStats.createdCount}, Prices Updated: ${priceUpdatedCount}, Stock Updated: ${stockUpdatedCount} in ${duration}s.`);
+    console.log(`[Catalogue Sync Complete] Created: ${createdProducts}, Updated Info: ${updatedInfoCount}, Relinked: ${relinkedProducts}, Collections Created: ${collectionStats.createdCount}, Prices Updated: ${priceUpdatedCount}, Stock Updated: ${stockUpdatedCount} in ${duration}s.`);
 
     db.prepare(`
       INSERT INTO sync_logs (sync_type, status, total_items, updated_items, details)
@@ -183,11 +215,11 @@ export async function runCatalogueSync() {
       'CATALOGUE',
       'SUCCESS',
       grouped.length,
-      createdProducts + relinkedProducts + priceUpdatedCount,
-      `Created ${createdProducts}, relinked ${relinkedProducts}, collections +${collectionStats.createdCount}, price updates ${priceUpdatedCount}, stock updates ${stockUpdatedCount} (${duration}s)`
+      createdProducts + updatedInfoCount + relinkedProducts + priceUpdatedCount,
+      `Created ${createdProducts}, info updated ${updatedInfoCount}, relinked ${relinkedProducts}, collections +${collectionStats.createdCount}, price updates ${priceUpdatedCount}, stock updates ${stockUpdatedCount} (${duration}s)`
     );
 
-    const finalRes = { success: true, createdProducts, relinkedProducts, collectionsCreated: collectionStats.createdCount, priceUpdatedCount, stockUpdatedCount, duration };
+    const finalRes = { success: true, createdProducts, updatedInfoCount, relinkedProducts, collectionsCreated: collectionStats.createdCount, priceUpdatedCount, stockUpdatedCount, duration };
     finishSyncState(finalRes);
     return finalRes;
   } catch (err) {

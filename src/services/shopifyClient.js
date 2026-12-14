@@ -538,6 +538,72 @@ export async function createShopifyProduct(groupedProduct) {
 }
 
 /**
+ * Updates an existing Shopify Product's title, description, tags, status, and adds any new images
+ */
+export async function updateShopifyProduct(shopifyProductId, groupedProduct, oldImageUrls = []) {
+  const mutation = `
+    mutation productUpdate($input: ProductInput!) {
+      productUpdate(input: $input) {
+        product {
+          id
+          title
+          status
+        }
+        userErrors {
+          field
+          message
+        }
+      }
+    }
+  `;
+
+  const input = {
+    id: shopifyProductId,
+    title: groupedProduct.title,
+    descriptionHtml: groupedProduct.descriptionHtml,
+    vendor: groupedProduct.vendor,
+    productType: groupedProduct.productType,
+    status: groupedProduct.status,
+    tags: groupedProduct.tags
+  };
+
+  const data = await shopifyGraphQL(mutation, { input });
+  const userErrors = data?.productUpdate?.userErrors || [];
+  if (userErrors.length > 0) {
+    throw new Error(`Failed to update product ${groupedProduct.designno}: ${userErrors.map(e => e.message).join(', ')}`);
+  }
+
+  // Attach any newly added images that weren't in oldImageUrls
+  const oldSet = new Set(oldImageUrls);
+  const newImages = groupedProduct.images.filter(url => !oldSet.has(url));
+  if (newImages.length > 0) {
+    const mediaMutation = `
+      mutation productCreateMedia($productId: ID!, $media: [CreateMediaInput!]!) {
+        productCreateMedia(productId: $productId, media: $media) {
+          mediaUserErrors {
+            field
+            message
+          }
+        }
+      }
+    `;
+    await shopifyGraphQL(mediaMutation, {
+      productId: shopifyProductId,
+      media: newImages.map(url => ({
+        originalSource: url,
+        mediaContentType: 'IMAGE'
+      }))
+    });
+  }
+
+  if (groupedProduct.status === 'ACTIVE') {
+    await publishProductToOnlineStore(shopifyProductId);
+  }
+
+  return data?.productUpdate?.product;
+}
+
+/**
  * List Shopify products (with variants) matching a query (e.g. "tag:OptigoSynced")
  */
 export async function listShopifyProducts(searchQuery = 'tag:OptigoSynced') {
