@@ -56,8 +56,9 @@ async function ensureOptigoCustomer(customerObj, fallbackAddress) {
     address: customerObj.default_address || fallbackAddress
   });
 
-  if (syncRes.systemId) {
-    erpCustomerId = Number(syncRes.systemId);
+  const resolvedId = Number(syncRes.systemId || syncRes.customerId);
+  if (Number.isFinite(resolvedId) && resolvedId > 0) {
+    erpCustomerId = resolvedId;
     db.prepare(`
       INSERT INTO customers (shopify_customer_id, erp_customer_id, system_id, email, phone, first_name, last_name)
       VALUES (?, ?, ?, ?, ?, ?, ?)
@@ -71,7 +72,7 @@ async function ensureOptigoCustomer(customerObj, fallbackAddress) {
     `).run(
       String(customerObj.id),
       erpCustomerId,
-      syncRes.systemId,
+      syncRes.systemId || resolvedId,
       customerObj.email || '',
       customerObj.phone || '',
       customerObj.first_name || '',
@@ -164,7 +165,7 @@ export async function handleOrderCreate(req, res) {
 
         return {
           tax_type: type,
-          tax_rate: (parseFloat(t.rate) || 0.015) * 100,
+          tax_rate: Number(((parseFloat(t.rate) || 0.015) * 100).toFixed(2)),
           tax_amount: parseFloat(t.price) || 0
         };
       });

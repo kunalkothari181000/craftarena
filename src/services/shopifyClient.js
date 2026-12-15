@@ -392,17 +392,18 @@ export async function createShopifyProduct(groupedProduct) {
   };
 
   if (isMultiVariant) {
-    const colorValues = [...new Set(groupedProduct.variants.map(v => v.color))].map(name => ({ name }));
-    const purityValues = [...new Set(groupedProduct.variants.map(v => v.purity))].map(name => ({ name }));
-    const options = [
-      { name: 'Color', values: colorValues },
-      { name: 'Purity', values: purityValues }
-    ];
-    if (groupedProduct.optionNames.includes('Size')) {
-      const sizeValues = [...new Set(groupedProduct.variants.map(v => v.size || 'Standard'))].map(name => ({ name }));
-      options.push({ name: 'Size', values: sizeValues });
-    }
-    input.productOptions = options;
+    input.productOptions = groupedProduct.optionNames.map(optName => {
+      const uniqueVals = [...new Set(
+        groupedProduct.variants.map(v => {
+          const found = v.optionValues?.find(o => o.optionName === optName);
+          return found ? found.name : 'Standard';
+        })
+      )];
+      return {
+        name: optName,
+        values: uniqueVals.map(name => ({ name }))
+      };
+    });
   }
 
   const data = await shopifyGraphQL(mutation, { input, media: mediaInput });
@@ -434,24 +435,15 @@ export async function createShopifyProduct(groupedProduct) {
       }
     `;
 
-    const variantsInput = groupedProduct.variants.map(v => {
-      const optionValues = [
-        { optionName: 'Color', name: v.color },
-        { optionName: 'Purity', name: v.purity }
-      ];
-      if (groupedProduct.optionNames.includes('Size')) {
-        optionValues.push({ optionName: 'Size', name: v.size || 'Standard' });
+    const variantsInput = groupedProduct.variants.map(v => ({
+      price: v.price.toFixed(2),
+      compareAtPrice: v.compareAtPrice ? v.compareAtPrice.toFixed(2) : null,
+      optionValues: v.optionValues,
+      inventoryItem: {
+        sku: v.sku,
+        tracked: true
       }
-      return {
-        price: v.price.toFixed(2),
-        compareAtPrice: v.compareAtPrice ? v.compareAtPrice.toFixed(2) : null,
-        optionValues,
-        inventoryItem: {
-          sku: v.sku,
-          tracked: true
-        }
-      };
-    });
+    }));
 
     const bulkCreateRes = await shopifyGraphQL(bulkCreateMutation, {
       productId: createdProduct.id,
@@ -601,6 +593,196 @@ export async function updateShopifyProduct(shopifyProductId, groupedProduct, old
   }
 
   return data?.productUpdate?.product;
+}
+
+/**
+ * Syncs missing variants onto an existing Shopify product (handles converting Default Title -> Color/Purity/Diamond/Size)
+ */
+export async function syncExistingProductVariants(shopifyProductId, groupedProduct) {
+  const fetchQuery = `
+    query($id: ID!) {
+      product(id: $id) {
+        id
+        options {
+          id
+          name
+          optionValues {
+            id
+            name
+          }
+        }
+        variants(first: 100) {
+          nodes {
+            id
+            sku
+            price
+            selectedOptions {
+              name
+              value
+            }
+            inventoryItem {
+              id
+            }
+          }
+        }
+      }
+    }
+  `;
+
+  const prodData = await shopifyGraphQL(fetchQuery, { id: shopifyProductId });
+  const liveProd = prodData?.product;
+  if (!liveProd) {
+    throw new Error(`Shopify product ${shopifyProductId} not found for variant sync`);
+  }
+
+  let liveOptions = liveProd.options || [];
+  let liveVariants = liveProd.variants?.nodes || [];
+
+  const existingBySku = new Map();
+  for (const lv of liveVariants) {
+    if (lv.sku) existingBySku.set(lv.sku, lv);
+  }
+
+  const missingVariants = groupedProduct.variants.filter(v => !existingBySku.has(v.sku));
+  if (missingVariants.length === 0) {
+    return { variantNodes: liveVariants, createdCount: 0 };
+  }
+
+  // Ensure product has the required options before creating missing variants
+  const isDefaultTitleOnly = liveOptions.length === 1 && liveOptions[0].name === 'Title';
+  const existingOptNames = new Set(liveOptions.map(o => o.name));
+  const optionsToCreate = isDefaultTitleOnly
+    ? groupedProduct.optionNames
+    : groupedProduct.optionNames.filter(name => !existingOptNames.has(name));
+
+  if (optionsToCreate.length > 0) {
+    // Match the first existing Shopify variant to its Optigo variant so LEAVE_AS_IS assigns its exact option values
+    const firstLive = liveVariants[0];
+    const matchedOptigo = (firstLive?.sku && groupedProduct.variants.find(v => v.sku === firstLive.sku))
+      || groupedProduct.variants[0];
+
+    const optionsInput = optionsToCreate.map(optName => {
+      const preferredVal = matchedOptigo?.optionValues?.find(o => o.optionName === optName)?.name;
+      const allVals = [...new Set(
+        groupedProduct.variants.map(v => v.optionValues?.find(o => o.optionName === optName)?.name || 'Standard')
+      )];
+      const ordered = preferredVal
+        ? [preferredVal, ...allVals.filter(val => val !== preferredVal)]
+        : allVals;
+
+      return {
+        name: optName,
+        values: ordered.map(name => ({ name }))
+      };
+    });
+
+    const optCreateMutation = `
+      mutation productOptionsCreate($productId: ID!, $options: [OptionCreateInput!]!, $variantStrategy: ProductOptionCreateVariantStrategy) {
+        productOptionsCreate(productId: $productId, options: $options, variantStrategy: $variantStrategy) {
+          product {
+            id
+            options {
+              id
+              name
+            }
+          }
+          userErrors {
+            field
+            message
+          }
+        }
+      }
+    `;
+
+    const optRes = await shopifyGraphQL(optCreateMutation, {
+      productId: shopifyProductId,
+      options: optionsInput,
+      variantStrategy: 'LEAVE_AS_IS'
+    });
+
+    const optErrs = optRes?.productOptionsCreate?.userErrors || [];
+    if (optErrs.length > 0) {
+      throw new Error(`Failed to add options on ${groupedProduct.designno}: ${optErrs.map(e => e.message).join(', ')}`);
+    }
+  }
+
+  // Create missing variants
+  const bulkCreateMutation = `
+    mutation productVariantsBulkCreate($productId: ID!, $strategy: ProductVariantsBulkCreateStrategy, $variants: [ProductVariantsBulkInput!]!) {
+      productVariantsBulkCreate(productId: $productId, strategy: $strategy, variants: $variants) {
+        productVariants {
+          id
+          sku
+          price
+          inventoryItem {
+            id
+          }
+        }
+        userErrors {
+          field
+          message
+        }
+      }
+    }
+  `;
+
+  // Also pass any existing option names that weren't in groupedProduct.optionNames (if product already had different options)
+  const refreshedData = await shopifyGraphQL(fetchQuery, { id: shopifyProductId });
+  const activeOptionNames = (refreshedData?.product?.options || []).map(o => o.name).filter(n => n !== 'Title');
+
+  const variantsInput = missingVariants.map(v => {
+    const optionValues = activeOptionNames.map(optName => {
+      const match = v.optionValues?.find(o => o.optionName === optName);
+      return {
+        optionName: optName,
+        name: match ? match.name : 'Standard'
+      };
+    });
+
+    return {
+      price: v.price.toFixed(2),
+      compareAtPrice: v.compareAtPrice ? v.compareAtPrice.toFixed(2) : null,
+      optionValues,
+      inventoryItem: {
+        sku: v.sku,
+        tracked: true
+      }
+    };
+  });
+
+  const bulkRes = await shopifyGraphQL(bulkCreateMutation, {
+    productId: shopifyProductId,
+    strategy: 'PRESERVE_STANDALONE_VARIANT',
+    variants: variantsInput
+  });
+
+  const bulkErrs = bulkRes?.productVariantsBulkCreate?.userErrors || [];
+  if (bulkErrs.length > 0) {
+    throw new Error(`Failed to create new variants on ${groupedProduct.designno}: ${bulkErrs.map(e => e.message).join(', ')}`);
+  }
+
+  const createdNodes = bulkRes?.productVariantsBulkCreate?.productVariants || [];
+
+  // Set stock quantities for newly created variants
+  const stockItems = [];
+  for (const v of missingVariants) {
+    const node = createdNodes.find(n => n.sku === v.sku);
+    if (node?.inventoryItem?.id) {
+      stockItems.push({
+        shopifyInventoryItemId: node.inventoryItem.id,
+        newStock: v.stock
+      });
+    }
+  }
+  if (stockItems.length > 0) {
+    await bulkUpdateInventoryQuantities(stockItems);
+  }
+
+  return {
+    variantNodes: [...liveVariants, ...createdNodes],
+    createdNodes,
+    createdCount: createdNodes.length
+  };
 }
 
 /**

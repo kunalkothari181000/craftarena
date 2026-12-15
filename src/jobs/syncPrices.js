@@ -20,11 +20,11 @@ export async function runPriceAndStockSync() {
     const diff = findPriceAndStockDiffs(grouped);
     updateSyncProgress(0, diff.priceUpdates.length + diff.stockUpdates.length);
     console.log(`[Price Sync] Analyzed ${diff.totalDesigns} designs across ${rawItems.length} items.`);
-    console.log(`[Price Sync] Found ${diff.priceUpdates.length} price changes, ${diff.stockUpdates.length} stock changes, ${diff.newDesigns.length} new designs, ${diff.productInfoUpdates.length} info updates.`);
+    console.log(`[Price Sync] Found ${diff.priceUpdates.length} price changes, ${diff.stockUpdates.length} stock changes, ${diff.newDesigns.length} new designs, ${diff.variantSyncDesigns.length} variant updates, ${diff.productInfoUpdates.length} info updates.`);
 
-    // If new products or product info edits were detected during the 3-hour check, automatically run full catalogue sync
-    if (diff.newDesigns.length > 0 || diff.productInfoUpdates.length > 0) {
-      console.log(`[Price Sync] New designs or product edits detected — delegating to Full Catalogue Sync automatically...`);
+    // If new products, new variants, or product info edits were detected during the 3-hour check, automatically run full catalogue sync
+    if (diff.newDesigns.length > 0 || diff.variantSyncDesigns.length > 0 || diff.productInfoUpdates.length > 0) {
+      console.log(`[Price Sync] New designs, variants, or product edits detected — delegating to Full Catalogue Sync automatically...`);
       return await runCatalogueSync();
     }
 

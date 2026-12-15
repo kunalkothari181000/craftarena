@@ -23,6 +23,7 @@ export function findPriceAndStockDiffs(groupedProducts = []) {
   const stockUpdates = [];
   const newDesigns = [];
   const productInfoUpdates = [];
+  const variantSyncDesigns = [];
   const existingDesignsToUpdate = [];
   let unchangedCount = 0;
 
@@ -70,12 +71,14 @@ export function findPriceAndStockDiffs(groupedProducts = []) {
     }
 
     let hasAnyChange = infoChanged;
+    let hasNewVariant = false;
 
     for (const v of group.variants) {
       const dbVar = variantDbMap.get(v.articleno);
 
-      if (!dbVar) {
+      if (!dbVar || !dbVar.shopify_variant_id) {
         // Variant is new under existing product
+        hasNewVariant = true;
         hasAnyChange = true;
         continue;
       }
@@ -119,6 +122,13 @@ export function findPriceAndStockDiffs(groupedProducts = []) {
       }
     }
 
+    if (hasNewVariant) {
+      variantSyncDesigns.push({
+        design: group,
+        shopifyProductId: existingProduct.shopify_product_id
+      });
+    }
+
     if (hasAnyChange) {
       existingDesignsToUpdate.push(group);
     }
@@ -129,6 +139,7 @@ export function findPriceAndStockDiffs(groupedProducts = []) {
     stockUpdates,
     newDesigns,
     productInfoUpdates,
+    variantSyncDesigns,
     existingDesignsToUpdate,
     unchangedCount,
     totalDesigns: groupedProducts.length

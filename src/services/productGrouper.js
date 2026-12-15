@@ -79,6 +79,10 @@ export function groupProductsByDesign(items = []) {
       const color = normalizeMetalColor(item.metalcolor);
       const purity = normalizeMetalQuality(item.metalquality);
       const size = item.jewllerysize ? item.jewllerysize.trim() : '';
+      const diamondSpec = [item.defaultdiamondquality, item.defaultdiamondcolor]
+        .filter(s => s && String(s).trim())
+        .map(s => String(s).trim())
+        .join(' ');
 
       // Find matching image for variant by color hint if available
       let matchingImage = null;
@@ -105,6 +109,7 @@ export function groupProductsByDesign(items = []) {
         color,
         purity,
         size,
+        diamondSpec,
         price,
         compareAtPrice,
         stock,
@@ -123,13 +128,48 @@ export function groupProductsByDesign(items = []) {
       };
     });
 
-    // Check which options are needed
-    const hasMultipleColors = new Set(variants.map(v => v.color)).size > 1;
-    const hasMultiplePurities = new Set(variants.map(v => v.purity)).size > 1;
+    // Determine dynamic Shopify options (max 3 allowed by Shopify)
+    const distinctDiamonds = new Set(variants.map(v => v.diamondSpec).filter(Boolean));
+    const hasVaryingDiamonds = distinctDiamonds.size > 1;
     const hasSizes = variants.some(v => v.size && v.size.length > 0);
 
-    const optionNames = ['Color', 'Purity'];
-    if (hasSizes) optionNames.push('Size');
+    let optionNames = ['Color', 'Purity'];
+    if (hasVaryingDiamonds && hasSizes) {
+      // Combine Purity & Diamond into Option 2 to stay within Shopify's 3-option limit
+      optionNames = ['Color', 'Purity / Diamond', 'Size'];
+    } else if (hasVaryingDiamonds) {
+      optionNames = ['Color', 'Purity', 'Diamond'];
+    } else if (hasSizes) {
+      optionNames = ['Color', 'Purity', 'Size'];
+    }
+
+    // Assign optionValues to each variant & disambiguate if two articles share identical attributes
+    const seenKeys = new Set();
+    for (const v of variants) {
+      const vals = [];
+      for (const optName of optionNames) {
+        if (optName === 'Color') vals.push({ optionName: 'Color', name: v.color || 'Default' });
+        else if (optName === 'Purity') vals.push({ optionName: 'Purity', name: v.purity || 'Default' });
+        else if (optName === 'Purity / Diamond') {
+          const combined = [v.purity, v.diamondSpec].filter(Boolean).join(' · ') || 'Standard';
+          vals.push({ optionName: 'Purity / Diamond', name: combined });
+        } else if (optName === 'Diamond') {
+          vals.push({ optionName: 'Diamond', name: v.diamondSpec || 'Standard' });
+        } else if (optName === 'Size') {
+          vals.push({ optionName: 'Size', name: v.size || 'Standard' });
+        }
+      }
+
+      let key = vals.map(x => x.name).join('||');
+      if (seenKeys.has(key)) {
+        // Ensure uniqueness in Shopify by appending article code to the last option
+        const last = vals[vals.length - 1];
+        last.name = `${last.name} (${v.articleno})`;
+        key = vals.map(x => x.name).join('||');
+      }
+      seenKeys.add(key);
+      v.optionValues = vals;
+    }
 
     result.push({
       designno: designNo,

@@ -8,6 +8,7 @@ import {
 import {
   createShopifyProduct,
   updateShopifyProduct,
+  syncExistingProductVariants,
   findShopifyProductByDesign,
   listShopifyProducts,
   bulkUpdateVariantPrices,
@@ -97,22 +98,32 @@ export async function runCatalogueSync() {
           persistProductSync(design, existingInShopify.id);
 
           const shopifyVariants = existingInShopify.variants?.nodes || [];
+          let missingInShopify = false;
+
           for (let i = 0; i < design.variants.length; i++) {
             const v = design.variants[i];
-            const matchedNode = shopifyVariants.find(sv => sv.sku === v.sku) || shopifyVariants[i];
+            const matchedNode = shopifyVariants.find(sv => sv.sku === v.sku)
+              || (shopifyVariants.length === 1 && i === 0 ? shopifyVariants[0] : null);
             const shopifyVariantId = matchedNode ? matchedNode.id : null;
             const inventoryItemId = matchedNode?.inventoryItem?.id || null;
 
-            persistVariantSync(v, shopifyVariantId, inventoryItemId);
-
-            if (shopifyVariantId && Math.abs(parseFloat(matchedNode.price || '0') - v.price) > 0.01) {
-              relinkPriceUpdates.push({
-                shopifyProductId: existingInShopify.id,
-                shopifyVariantId,
-                newPrice: v.price,
-                compareAtPrice: v.compareAtPrice
-              });
+            if (!shopifyVariantId) {
+              missingInShopify = true;
+            } else {
+              persistVariantSync(v, shopifyVariantId, inventoryItemId);
+              if (Math.abs(parseFloat(matchedNode.price || '0') - v.price) > 0.01) {
+                relinkPriceUpdates.push({
+                  shopifyProductId: existingInShopify.id,
+                  shopifyVariantId,
+                  newPrice: v.price,
+                  compareAtPrice: v.compareAtPrice
+                });
+              }
             }
+          }
+
+          if (missingInShopify && !diff.variantSyncDesigns.some(x => x.design.designno === design.designno)) {
+            diff.variantSyncDesigns.push({ design, shopifyProductId: existingInShopify.id });
           }
 
           relinkedProducts++;
@@ -154,6 +165,40 @@ export async function runCatalogueSync() {
         createdProducts++;
       } catch (err) {
         console.error(`[Product Sync Failed on ${design.designno}]:`, err.message);
+      }
+    }
+
+    // Sync new variants added under already-existing designs
+    let newVariantsCount = 0;
+    for (const item of diff.variantSyncDesigns) {
+      try {
+        console.log(`[Syncing New Variants] Design: ${item.design.designno} (${item.design.variants.length} total variants in Optigo)...`);
+        const vRes = await syncExistingProductVariants(item.shopifyProductId, item.design);
+        newVariantsCount += vRes.createdCount;
+
+        const allNodes = vRes.variantNodes || [];
+        for (const v of item.design.variants) {
+          const node = allNodes.find(n => n.sku === v.sku);
+          if (node) {
+            persistVariantSync(v, node.id, node.inventoryItem?.id || null);
+            const isNewlyCreated = (vRes.createdNodes || []).some(cn => cn.id === node.id);
+            if (isNewlyCreated) {
+              await setJewelleryMetafields(node.id, [
+                { key: 'gross_weight', value: `${v.grosswt} g`, namespace: 'jewellery' },
+                { key: 'net_gold_weight', value: `${v.metalwt} g`, namespace: 'jewellery' },
+                { key: 'gold_price', value: `₹${v.goldamount}`, namespace: 'jewellery' },
+                { key: 'making_charge', value: `₹${v.makingcharge}`, namespace: 'jewellery' },
+                { key: 'hsn_code', value: '71131910', namespace: 'compliance' }
+              ]);
+            }
+          }
+        }
+
+        // Refresh product description table (Available Purity / Colors)
+        await updateShopifyProduct(item.shopifyProductId, item.design, item.design.images);
+        persistProductSync(item.design, item.shopifyProductId);
+      } catch (err) {
+        console.error(`[Variant Sync Failed on ${item.design.designno}]:`, err.message);
       }
     }
 
@@ -206,7 +251,7 @@ export async function runCatalogueSync() {
     const collectionStats = await syncAutomatedCollections(grouped);
 
     const duration = ((Date.now() - startTime) / 1000).toFixed(2);
-    console.log(`[Catalogue Sync Complete] Created: ${createdProducts}, Updated Info: ${updatedInfoCount}, Relinked: ${relinkedProducts}, Collections Created: ${collectionStats.createdCount}, Prices Updated: ${priceUpdatedCount}, Stock Updated: ${stockUpdatedCount} in ${duration}s.`);
+    console.log(`[Catalogue Sync Complete] Created: ${createdProducts}, New Variants: ${newVariantsCount}, Updated Info: ${updatedInfoCount}, Relinked: ${relinkedProducts}, Collections Created: ${collectionStats.createdCount}, Prices Updated: ${priceUpdatedCount}, Stock Updated: ${stockUpdatedCount} in ${duration}s.`);
 
     db.prepare(`
       INSERT INTO sync_logs (sync_type, status, total_items, updated_items, details)
@@ -215,11 +260,11 @@ export async function runCatalogueSync() {
       'CATALOGUE',
       'SUCCESS',
       grouped.length,
-      createdProducts + updatedInfoCount + relinkedProducts + priceUpdatedCount,
-      `Created ${createdProducts}, info updated ${updatedInfoCount}, relinked ${relinkedProducts}, collections +${collectionStats.createdCount}, price updates ${priceUpdatedCount}, stock updates ${stockUpdatedCount} (${duration}s)`
+      createdProducts + newVariantsCount + updatedInfoCount + relinkedProducts + priceUpdatedCount,
+      `Created ${createdProducts}, +${newVariantsCount} variants, info updated ${updatedInfoCount}, relinked ${relinkedProducts}, collections +${collectionStats.createdCount}, price updates ${priceUpdatedCount}, stock updates ${stockUpdatedCount} (${duration}s)`
     );
 
-    const finalRes = { success: true, createdProducts, updatedInfoCount, relinkedProducts, collectionsCreated: collectionStats.createdCount, priceUpdatedCount, stockUpdatedCount, duration };
+    const finalRes = { success: true, createdProducts, newVariantsCount, updatedInfoCount, relinkedProducts, collectionsCreated: collectionStats.createdCount, priceUpdatedCount, stockUpdatedCount, duration };
     finishSyncState(finalRes);
     return finalRes;
   } catch (err) {
