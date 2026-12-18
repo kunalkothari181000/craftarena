@@ -170,9 +170,14 @@ export async function runCatalogueSync() {
 
     // Sync new variants added under already-existing designs
     let newVariantsCount = 0;
+    const updatedInVariantLoop = new Set();
+    let vIdx = 0;
+    const totalTasks = diff.newDesigns.length + diff.variantSyncDesigns.length;
     for (const item of diff.variantSyncDesigns) {
+      vIdx++;
+      updateSyncProgress(diff.newDesigns.length + vIdx, totalTasks, item.design.designno);
       try {
-        console.log(`[Syncing New Variants] Design: ${item.design.designno} (${item.design.variants.length} total variants in Optigo)...`);
+        console.log(`[Syncing New Variants] (${vIdx}/${diff.variantSyncDesigns.length}) Design: ${item.design.designno} (${item.design.variants.length} total variants in Optigo)...`);
         const vRes = await syncExistingProductVariants(item.shopifyProductId, item.design);
         newVariantsCount += vRes.createdCount;
 
@@ -181,6 +186,14 @@ export async function runCatalogueSync() {
           const node = allNodes.find(n => n.sku === v.sku);
           if (node) {
             persistVariantSync(v, node.id, node.inventoryItem?.id || null);
+            if (Math.abs(parseFloat(node.price || '0') - v.price) > 0.01) {
+              relinkPriceUpdates.push({
+                shopifyProductId: item.shopifyProductId,
+                shopifyVariantId: node.id,
+                newPrice: v.price,
+                compareAtPrice: v.compareAtPrice
+              });
+            }
             const isNewlyCreated = (vRes.createdNodes || []).some(cn => cn.id === node.id);
             if (isNewlyCreated) {
               await setJewelleryMetafields(node.id, [
@@ -197,6 +210,7 @@ export async function runCatalogueSync() {
         // Refresh product description table (Available Purity / Colors)
         await updateShopifyProduct(item.shopifyProductId, item.design, item.design.images);
         persistProductSync(item.design, item.shopifyProductId);
+        updatedInVariantLoop.add(item.design.designno);
       } catch (err) {
         console.error(`[Variant Sync Failed on ${item.design.designno}]:`, err.message);
       }
@@ -205,6 +219,7 @@ export async function runCatalogueSync() {
     // Update existing products whose title, description, tags, status, specs, or images changed in Optigo
     let updatedInfoCount = 0;
     for (const item of diff.productInfoUpdates) {
+      if (updatedInVariantLoop.has(item.design.designno)) continue;
       try {
         const oldImages = parseImageUrls(item.oldRaw?.imagesrc || '');
         await updateShopifyProduct(item.shopifyProductId, item.design, oldImages);

@@ -28,6 +28,8 @@ export function groupProductsByDesign(items = []) {
   const result = [];
 
   for (const [designNo, group] of grouped.entries()) {
+    // Sort articles so -001 comes first and keeps clean option labels
+    group.items.sort((a, b) => (a.articleno || '').localeCompare(b.articleno || '', undefined, { numeric: true }));
     const primaryItem = group.items[0];
     const title = generateProductTitle(primaryItem);
     const descriptionHtml = generateProductDescriptionHtml(primaryItem, group.items);
