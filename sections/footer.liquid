@@ -2,6 +2,9 @@
   <div class="page-width">
     <div class="ca-footer__top">
       <div>
+        <a href="{{ routes.root_url }}" class="ca-footer__brand" aria-label="{{ shop.name }}">
+          {% render 'brand-logo', variant: 'mark', class: 'ca-footer__brand-mark' %}
+        </a>
         <h3 class="ca-footer__nl-heading">
           {{ section.settings.newsletter_heading | default: 'Subscribe for timeless inspiration, new arrivals, and special invitations.' }}
         </h3>
@@ -64,8 +67,15 @@
     </div>
 
     {%- if section.settings.show_monumental_wordmark -%}
+      {%- assign wm_text = section.settings.wordmark_text | default: 'CRAFTARENA' | strip | upcase -%}
       <div class="ca-footer__wordmark-wrap" data-footer-wordmark>
-        <div class="ca-footer__wordmark">{{ section.settings.wordmark_text | default: settings.brand_wordmark | default: shop.name }}</div>
+        <div class="ca-footer__wordmark">
+          {%- if wm_text == 'CRAFTARENA' or wm_text == 'CRAFTARENA JEWELS' -%}
+            {% render 'brand-logo', variant: 'wordmark', class: 'ca-footer__wordmark-svg' %}
+          {%- else -%}
+            {{ section.settings.wordmark_text | default: settings.brand_wordmark | default: shop.name }}
+          {%- endif -%}
+        </div>
       </div>
     {%- endif -%}
   </div>

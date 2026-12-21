@@ -1,6 +1,6 @@
 <section class="ca-parallax" data-parallax-gallery>
   <div class="ca-parallax__sticky">
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" style="margin:0 auto 1.6rem;"><circle cx="12" cy="14" r="7"/><path d="M9 5l3-3 3 3-3 2-3-2z"/></svg>
+    {% render 'brand-logo', variant: 'mark', class: 'ca-parallax__emblem' %}
     <h2 class="h1" style="font-size:clamp(3.2rem, 1.4rem + 3vw, 5.4rem);">
       {{ section.settings.statement | default: "Crafted for life's most brilliant moments, designed to be worn every day" }}
     </h2>

@@ -444,6 +444,51 @@ body.has-transparent-header .ca-header-wrap:not(.is-scrolled):not(.is-mega-open)
   align-items: center;
   justify-content: center;
 }
+.ca-brand-svg {
+  display: block;
+  color: inherit;
+}
+.ca-header__logo-svg {
+  height: 2.9rem;
+  width: auto;
+  max-width: 24rem;
+  transition: opacity 0.25s ease;
+}
+.ca-header__logo-svg--stacked { height: 4.8rem; }
+.ca-header__logo-svg--full { height: 5.4rem; }
+.ca-header__logo:hover .ca-header__logo-svg { opacity: 0.78; }
+@media (max-width: 767px) {
+  .ca-header__logo-svg {
+    height: 2.2rem;
+    max-width: 18rem;
+  }
+}
+.ca-mobile-logo-svg {
+  height: 2.2rem;
+  width: auto;
+  max-width: 19rem;
+}
+.ca-parallax__emblem {
+  height: 3.4rem;
+  width: auto;
+  margin: 0 auto 2rem;
+  opacity: 0.85;
+}
+.ca-footer__brand {
+  display: inline-block;
+  margin-bottom: 2.2rem;
+}
+.ca-footer__brand-mark {
+  height: 3.6rem;
+  width: auto;
+  color: #FFFFFF;
+}
+.ca-footer__wordmark-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  color: #FFFFFF;
+}
 .ca-wordmark {
   font-family: var(--font-heading);
   font-size: 2.8rem;

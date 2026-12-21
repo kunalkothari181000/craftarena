@@ -58,7 +58,9 @@
             <img class="ca-logo-img--light" src="{{ settings.logo | image_url: width: 320 }}" alt="{{ shop.name }}" style="width:{{ settings.logo_width }}px; height:auto; filter: brightness(0) invert(1);">
           {%- endif -%}
         {%- else -%}
-          <span class="ca-wordmark">{{ settings.brand_wordmark | default: shop.name }}</span>
+          {%- assign logo_style = section.settings.logo_style | default: 'horizontal' -%}
+          {%- assign logo_cls = 'ca-header__logo-svg ca-header__logo-svg--' | append: logo_style -%}
+          {% render 'brand-logo', variant: logo_style, class: logo_cls %}
         {%- endif -%}
       </a>
 
@@ -166,7 +168,7 @@
 <!-- Mobile Navigation Drawer -->
 <aside class="ca-mobile-menu" id="caMobileMenu" aria-label="Mobile menu">
   <div class="ca-mobile-menu__head">
-    <span class="ca-wordmark" style="font-size:2.2rem;">{{ settings.brand_wordmark | default: shop.name }}</span>
+    {% render 'brand-logo', variant: 'horizontal', class: 'ca-mobile-logo-svg' %}
     <button type="button" data-close-overlay aria-label="{{ 'general.accessibility.close' | t }}" style="font-size:2rem;">✕</button>
   </div>
   <div class="ca-mobile-menu__body">
@@ -185,6 +187,17 @@
 {
   "name": "Header",
   "settings": [
+    {
+      "type": "select",
+      "id": "logo_style",
+      "label": "Default vector logo layout",
+      "default": "horizontal",
+      "options": [
+        { "value": "horizontal", "label": "Horizontal (Monogram + Wordmark)" },
+        { "value": "stacked", "label": "Stacked (Monogram over Wordmark)" },
+        { "value": "full", "label": "Full Official Emblem (with Jewels)" }
+      ]
+    },
     {
       "type": "text",
       "id": "shop_label",
