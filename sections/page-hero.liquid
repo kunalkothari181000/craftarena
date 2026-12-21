@@ -9,9 +9,12 @@
       <div class="ca-hero__overlay"></div>
     </div>
     <div class="page-width ca-hero__content-wrap" style="justify-content:center; text-align:center;">
-      <div class="ca-hero__content" style="max-width:72rem;">
+      <div class="ca-hero__content" style="max-width:74rem;">
         {%- if section.settings.eyebrow != blank -%}<span class="ca-eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
-        <h1 class="h1">{{ section.settings.heading | default: page.title | default: 'Our <em>Story</em>' }}</h1>
+        <h1 class="h1" style="margin-bottom:{% if section.settings.subtitle != blank %}1.8rem{% else %}0{% endif %};">{{ section.settings.heading | default: page.title | default: 'Our <em>Story</em>' }}</h1>
+        {%- if section.settings.subtitle != blank -%}
+          <p class="ca-page-hero__sub">{{ section.settings.subtitle }}</p>
+        {%- endif -%}
       </div>
     </div>
   </div>
@@ -23,7 +26,8 @@
   "settings": [
     { "type": "image_picker", "id": "image", "label": "Hero background image" },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "ABOUT CRAFTARENA" },
-    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Our <em>Story</em>" }
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Our <em>Story</em>" },
+    { "type": "textarea", "id": "subtitle", "label": "Optional subtitle" }
   ],
   "presets": [
     { "name": "Editorial Page Hero" }

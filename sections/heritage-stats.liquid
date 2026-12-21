@@ -1,0 +1,44 @@
+<section class="ca-heritage-stats ca-reveal">
+  <div class="page-width">
+    <div class="ca-heritage-stats__grid">
+      {%- for block in section.blocks -%}
+        <div class="ca-heritage-stat" {{ block.shopify_attributes }}>
+          <div class="ca-heritage-stat__num">{{ block.settings.number }}</div>
+          <div class="ca-heritage-stat__label">{{ block.settings.label }}</div>
+          {%- if block.settings.sublabel != blank -%}
+            <p class="ca-heritage-stat__sub">{{ block.settings.sublabel }}</p>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Heritage Milestones Bar",
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "milestone",
+      "name": "Milestone",
+      "settings": [
+        { "type": "text", "id": "number", "label": "Big figure / Year", "default": "1962" },
+        { "type": "text", "id": "label", "label": "Title", "default": "Founded in Benares" },
+        { "type": "text", "id": "sublabel", "label": "Subtitle", "default": "Anirudh Kumar Alankar Mandir" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Heritage Milestones Bar",
+      "blocks": [
+        { "type": "milestone", "settings": { "number": "1962", "label": "Founded in Benares", "sublabel": "Anirudh Kumar Alankar Mandir" } },
+        { "type": "milestone", "settings": { "number": "60+", "label": "Years of Legacy", "sublabel": "Six decades of fine jewellery excellence" } },
+        { "type": "milestone", "settings": { "number": "100+", "label": "Man-Years of Craft", "sublabel": "Collective industry & artisan mastery" } },
+        { "type": "milestone", "settings": { "number": "100%", "label": "Factory-Direct", "sublabel": "Responsibly-mined diamonds, fair pricing" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

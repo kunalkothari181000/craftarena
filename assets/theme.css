@@ -2388,6 +2388,65 @@ body.ca-footer-scroll-effect .ca-site-wrap > .shopify-section:has([data-footer-s
 .ca-feature-split__content .h2 { margin-bottom: 1.6rem; }
 .ca-feature-split__content p { color: rgba(28, 27, 26, 0.78); margin-bottom: 2.4rem; line-height: 1.65; }
 
+/* About Page Hero Subtitle & Heritage Milestones Bar */
+.ca-page-hero__sub {
+  font-size: clamp(1.5rem, 1.3rem + 0.35vw, 1.8rem);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.86);
+  max-width: 58rem;
+  margin: 0 auto;
+}
+.ca-heritage-stats {
+  background: var(--color-dark-bg);
+  color: #FFFFFF;
+  padding-block: clamp(5rem, 6.5vw, 8.4rem);
+  border-block: 1px solid var(--color-border-dark);
+}
+.ca-heritage-stats__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3.2rem;
+  text-align: center;
+}
+@media (max-width: 900px) {
+  .ca-heritage-stats__grid { grid-template-columns: repeat(2, 1fr); gap: 2.8rem 2rem; }
+}
+.ca-heritage-stat {
+  position: relative;
+  padding-inline: 1.6rem;
+}
+@media (min-width: 901px) {
+  .ca-heritage-stat:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: -1.6rem;
+    top: 15%;
+    bottom: 15%;
+    width: 1px;
+    background: var(--color-border-dark);
+  }
+}
+.ca-heritage-stat__num {
+  font-family: var(--font-heading);
+  font-size: clamp(4.2rem, 3rem + 2.4vw, 6.4rem);
+  line-height: 1;
+  color: #FFFFFF;
+  margin-bottom: 1rem;
+}
+.ca-heritage-stat__label {
+  font-size: 1.25rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-gold);
+  margin-bottom: 0.5rem;
+}
+.ca-heritage-stat__sub {
+  font-size: 1.35rem;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.45;
+}
+
 /* Contact / Generic Forms */
 .ca-form-wrap { max-width: 66rem; margin: 0 auto; text-align: center; }
 .ca-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin-top: 3.2rem; text-align: left; }

@@ -2,36 +2,134 @@
   "sections": {
     "hero": {
       "type": "page-hero",
-      "settings": { "eyebrow": "ABOUT CRAFTARENA", "heading": "Our <em>Story</em>" }
+      "settings": {
+        "eyebrow": "EST. 1962 • BENARES",
+        "heading": "A Legacy of <em>Brilliance</em>",
+        "subtitle": "From Anirudh Kumar Alankar Mandir in Benares to a contemporary house of authentic, factory-direct diamond luxury."
+      }
     },
     "philosophy": {
       "type": "scrub-statement",
       "settings": {
-        "part_1": "Rooted in fine craftsmanship, we create",
-        "part_2": "timeless pieces that honor heritage, natural brilliance, and",
-        "part_3": "everyday elegance designed for generations.",
+        "part_1": "Every legend begins with a spark — ours ignited in 1962 in Benares, uniting",
+        "part_2": "over six decades of heirloom mastery with",
+        "part_3": "responsibly-mined diamonds crafted for generations.",
         "link_label": "EXPLORE THE COLLECTION",
         "link_url": "/collections/all-jewellery"
       }
     },
+    "heritage_stats": {
+      "type": "heritage-stats",
+      "blocks": {
+        "m1": {
+          "type": "milestone",
+          "settings": {
+            "number": "1962",
+            "label": "Founded in Benares",
+            "sublabel": "Under Anirudh Kumar Alankar Mandir"
+          }
+        },
+        "m2": {
+          "type": "milestone",
+          "settings": {
+            "number": "60+",
+            "label": "Years of Legacy",
+            "sublabel": "Six decades redefining fine jewellery"
+          }
+        },
+        "m3": {
+          "type": "milestone",
+          "settings": {
+            "number": "100+",
+            "label": "Man-Years of Craft",
+            "sublabel": "Collective industry & artisan mastery"
+          }
+        },
+        "m4": {
+          "type": "milestone",
+          "settings": {
+            "number": "100%",
+            "label": "Factory-Direct",
+            "sublabel": "Fair pricing & responsibly-mined stones"
+          }
+        }
+      },
+      "block_order": ["m1", "m2", "m3", "m4"]
+    },
     "split_1": {
       "type": "editorial-split",
-      "settings": { "reverse": false, "eyebrow": "THE ATELIER", "heading": "Built for Lifetime <em>Elegance</em>", "button_label": "SHOP SOLITAIRES", "button_link": "/collections/soulitaire" }
+      "settings": {
+        "reverse": false,
+        "fallback_asset": "ca-hero-3.jpg",
+        "eyebrow": "EST. 1962 • BENARES",
+        "heading": "A Regal <em>Heritage</em>",
+        "body": "Every legend begins with a spark — and ours ignited in 1962 under the banner of Anirudh Kumar Alankar Mandir in Benares. Born from passion and precision, CraftArena has grown into a revered house of luxury, redefining jewellery for generations. With a wealth of industry knowledge, over 100 man-years of collective experience, and a legacy spanning more than six decades, our journey is deeply rooted in craftsmanship, innovation, artistic expression, and a commitment to excellence.",
+        "button_label": "EXPLORE SOLITAIRES",
+        "button_link": "/collections/soulitaire"
+      }
     },
     "split_2": {
       "type": "editorial-split",
-      "settings": { "reverse": true, "eyebrow": "HALLMARKED PURITY", "heading": "Stories Set in <em>Gold</em>", "body": "Every ring is cast in BIS hallmarked 18K and 14K gold with transparent net weights and live ERP pricing.", "button_label": "SHOP RINGS", "button_link": "/collections/ladies-ring" }
+      "settings": {
+        "reverse": true,
+        "fallback_asset": "ca-editorial-engagement.jpg",
+        "eyebrow": "OUR MISSION",
+        "heading": "Diamond Dreams, <em>Made Real</em>",
+        "body": "We're on a mission to democratize brilliance ownership in India, one diamond at a time. Our unique model connects consumers with authentic, factory-direct diamond jewellery through our trusted partner jewellers right in their neighborhood. We are committed to fair, transparent pricing and the use of responsibly-mined diamonds, turning timeless luxury into an attainable reality. With a collection crafted to suit every style, we have something for everyone.",
+        "button_label": "DISCOVER ALL DESIGNS",
+        "button_link": "/collections/all-jewellery"
+      }
+    },
+    "split_3": {
+      "type": "editorial-split",
+      "settings": {
+        "reverse": false,
+        "fallback_asset": "ca-split-sculpted.jpg",
+        "eyebrow": "THE CRAFTARENA PROMISE",
+        "heading": "Factory-Direct, <em>Neighborhood Trust</em>",
+        "body": "Each piece is sculpted in BIS hallmarked 18K and 14K Yellow, Rose, and White Gold and set with certified natural diamonds — uniting six decades of family-jeweller trust with transparent, direct-from-atelier pricing.",
+        "button_label": "GET IN TOUCH",
+        "button_link": "/pages/contact"
+      }
     },
     "trust": {
       "type": "trust-bar",
       "blocks": {
-        "t1": { "type": "pillar", "settings": { "icon": "shield", "title": "BIS Hallmarked", "subtitle": "Certified 18K & 14K purity guarantee" } },
-        "t2": { "type": "pillar", "settings": { "icon": "return", "title": "Insured Delivery", "subtitle": "Complimentary doorstep transit insurance" } },
-        "t3": { "type": "pillar", "settings": { "icon": "diamond", "title": "Natural Diamonds", "subtitle": "Ethically sourced & lab-certified stones" } },
-        "t4": { "type": "pillar", "settings": { "icon": "percent", "title": "Transparent Pricing", "subtitle": "Live ERP gold & diamond rate breakup" } }
+        "t1": {
+          "type": "pillar",
+          "settings": {
+            "icon": "shield",
+            "title": "Heritage Since 1962",
+            "subtitle": "Born at Anirudh Kumar Alankar Mandir, Benares"
+          }
+        },
+        "t2": {
+          "type": "pillar",
+          "settings": {
+            "icon": "diamond",
+            "title": "Responsibly Mined",
+            "subtitle": "Authentic, ethically sourced natural diamonds"
+          }
+        },
+        "t3": {
+          "type": "pillar",
+          "settings": {
+            "icon": "percent",
+            "title": "Factory-Direct Value",
+            "subtitle": "Fair, transparent pricing via trusted partners"
+          }
+        },
+        "t4": {
+          "type": "pillar",
+          "settings": {
+            "icon": "return",
+            "title": "BIS Hallmarked Gold",
+            "subtitle": "Certified 18K & 14K purity & insured delivery"
+          }
+        }
       },
       "block_order": ["t1", "t2", "t3", "t4"]
     }
   },
-  "order": ["hero", "philosophy", "split_1", "split_2", "trust"]
+  "order": ["hero", "philosophy", "heritage_stats", "split_1", "split_2", "split_3", "trust"]
 }

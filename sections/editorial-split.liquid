@@ -2,6 +2,8 @@
   <div class="ca-feature-split__media ca-media-zoom">
     {%- if section.settings.image != blank -%}
       <img src="{{ section.settings.image | image_url: width: 1400 }}" alt="{{ section.settings.heading | strip_html | escape }}" loading="lazy">
+    {%- elsif section.settings.fallback_asset != blank -%}
+      <img src="{{ section.settings.fallback_asset | asset_url }}" alt="{{ section.settings.heading | strip_html | escape }}" loading="lazy">
     {%- elsif section.settings.reverse -%}
       <img src="{{ 'ca-editorial-engagement.jpg' | asset_url }}" alt="{{ section.settings.heading | strip_html | escape }}" loading="lazy">
     {%- else -%}
@@ -29,6 +31,20 @@
   "settings": [
     { "type": "checkbox", "id": "reverse", "label": "Image on right side", "default": false },
     { "type": "image_picker", "id": "image", "label": "Editorial image" },
+    {
+      "type": "select",
+      "id": "fallback_asset",
+      "label": "Built-in editorial photo (used if no image uploaded)",
+      "default": "ca-hero-3.jpg",
+      "options": [
+        { "value": "ca-hero-3.jpg", "label": "Solitaire Velvet Atelier" },
+        { "value": "ca-editorial-engagement.jpg", "label": "Diamond Engagement Edit" },
+        { "value": "ca-split-sculpted.jpg", "label": "Sculpted Gold & Diamonds" },
+        { "value": "ca-split-sunlit.jpg", "label": "Sunlit Solitaire" },
+        { "value": "ca-editorial-solitaire.jpg", "label": "Signature Solitaire Portrait" },
+        { "value": "ca-editorial-gents.jpg", "label": "Gents Gold Atelier" }
+      ]
+    },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "CRAFTED WITH PURPOSE" },
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Built for Lifetime <em>Elegance</em>" },
     { "type": "textarea", "id": "body", "label": "Paragraph", "default": "Every creation begins with ethically sourced natural diamonds and BIS hallmarked gold, sculpted by master artisans for heirloom durability and radiant comfort." },
