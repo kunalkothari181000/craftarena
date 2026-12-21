@@ -1,12 +1,15 @@
-<section class="ca-floating-band ca-reveal">
-  {%- if section.settings.bg_image != blank -%}
-    <img class="ca-floating-band__bg" src="{{ section.settings.bg_image | image_url: width: 2200 }}" alt="" loading="lazy">
-  {%- else -%}
-    <img class="ca-floating-band__bg" src="{{ 'ca-botanical-bg.jpg' | asset_url }}" alt="" loading="lazy">
-  {%- endif -%}
+<section class="ca-floating-band" data-sticky-band>
+  <div class="ca-floating-band__sticky-bg" aria-hidden="true">
+    {%- if section.settings.bg_image != blank -%}
+      <img class="ca-floating-band__bg" src="{{ section.settings.bg_image | image_url: width: 2200 }}" alt="" loading="lazy">
+    {%- else -%}
+      <img class="ca-floating-band__bg" src="{{ 'ca-crown-bg.jpg' | asset_url }}" alt="" loading="lazy">
+    {%- endif -%}
+    <div class="ca-floating-band__scrim"></div>
+  </div>
 
   <div class="page-width">
-    <div class="ca-floating-box">
+    <div class="ca-floating-box ca-reveal">
       <div style="text-align:center;">
         <h2 class="h2">{{ section.settings.heading | default: 'The Art of the <em>Solitaire</em>' }}</h2>
       </div>

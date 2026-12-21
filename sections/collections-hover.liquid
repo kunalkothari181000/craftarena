@@ -8,6 +8,7 @@
       <img class="ca-hover-cols__bg {% if forloop.first %}is-active{% endif %}" src="{{ hc_imgs[forloop.index0] | default: 'ca-hero-3.jpg' | asset_url }}" alt="" data-hover-col-bg="{{ forloop.index0 }}" loading="lazy">
     {%- endif -%}
   {%- endfor -%}
+  <div class="ca-hover-cols__scrim" aria-hidden="true"></div>
 
   <div class="page-width ca-hover-cols__list">
     {%- for block in section.blocks -%}

@@ -23,7 +23,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     1. Header Scroll-Up Reveal & Transparent State + Mega Menu
+     1. Header Scroll-Up Reveal & Transparent State + Glitch-Free Mega Menu
      ------------------------------------------------------------------------ */
   const headerWrap = document.querySelector('[data-ca-header]');
   let lastScrollY = window.scrollY;
@@ -48,29 +48,40 @@
 
   const megaTriggers = document.querySelectorAll('[data-mega-trigger]');
   const megaMenu = document.querySelector('[data-mega-menu]');
+  const otherNavItems = document.querySelectorAll('.ca-nav-item:not([data-mega-trigger])');
   let megaCloseTimer = null;
 
   function openMega() {
     if (!megaMenu) return;
     clearTimeout(megaCloseTimer);
+    headerWrap?.classList.remove('is-hidden');
     megaMenu.classList.add('is-open');
     headerWrap?.classList.add('is-mega-open');
     backdrop?.classList.add('is-open');
   }
+
+  function closeMegaNow() {
+    if (!megaMenu) return;
+    clearTimeout(megaCloseTimer);
+    megaMenu.classList.remove('is-open');
+    headerWrap?.classList.remove('is-mega-open');
+    if (!document.querySelector('.ca-drawer.is-open, .ca-modal.is-open, .ca-mobile-menu.is-open, .ca-filter-sidebar.is-open')) {
+      backdrop?.classList.remove('is-open');
+    }
+  }
+
   function scheduleCloseMega() {
     if (!megaMenu) return;
-    megaCloseTimer = setTimeout(() => {
-      megaMenu.classList.remove('is-open');
-      headerWrap?.classList.remove('is-mega-open');
-      if (!document.querySelector('.ca-drawer.is-open, .ca-modal.is-open, .ca-mobile-menu.is-open')) {
-        backdrop?.classList.remove('is-open');
-      }
-    }, 180);
+    clearTimeout(megaCloseTimer);
+    megaCloseTimer = setTimeout(closeMegaNow, 150);
   }
 
   megaTriggers.forEach(t => {
     t.addEventListener('mouseenter', openMega);
     t.addEventListener('mouseleave', scheduleCloseMega);
+  });
+  otherNavItems.forEach(item => {
+    item.addEventListener('mouseenter', closeMegaNow);
   });
   if (megaMenu) {
     megaMenu.addEventListener('mouseenter', () => clearTimeout(megaCloseTimer));
@@ -78,52 +89,11 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Announcement Bar Carousel
+     2-6. Dynamic Sections & Unified Scroll Motion Engine (Customizer-Safe)
      ------------------------------------------------------------------------ */
-  document.querySelectorAll('[data-announcement]').forEach(bar => {
-    const slides = bar.querySelectorAll('.ca-announcement__slide');
-    if (slides.length <= 1) return;
-    let idx = 0;
-    const show = i => {
-      idx = (i + slides.length) % slides.length;
-      slides.forEach((s, n) => s.classList.toggle('is-active', n === idx));
-    };
-    bar.querySelector('[data-ann-prev]')?.addEventListener('click', () => show(idx - 1));
-    bar.querySelector('[data-ann-next]')?.addEventListener('click', () => show(idx + 1));
-    setInterval(() => show(idx + 1), 5000);
-  });
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const scrubInstances = [];
 
-  /* ------------------------------------------------------------------------
-     3. Full-Screen Hero Slideshow with Progress Bars
-     ------------------------------------------------------------------------ */
-  document.querySelectorAll('[data-hero-slider]').forEach(hero => {
-    const slides = hero.querySelectorAll('.ca-hero__slide');
-    const bars = hero.querySelectorAll('.ca-hero__bar');
-    if (slides.length <= 1) return;
-    const duration = parseInt(hero.dataset.duration || '6000', 10);
-    hero.style.setProperty('--hero-duration', `${duration}ms`);
-    let idx = 0;
-    let timer = null;
-
-    function go(nextIdx) {
-      idx = (nextIdx + slides.length) % slides.length;
-      slides.forEach((s, i) => s.classList.toggle('is-active', i === idx));
-      bars.forEach((b, i) => {
-        b.classList.remove('is-active');
-        void b.offsetWidth;
-        if (i === idx) b.classList.add('is-active');
-      });
-      clearTimeout(timer);
-      timer = setTimeout(() => go(idx + 1), duration);
-    }
-
-    bars.forEach((b, i) => b.addEventListener('click', () => go(i)));
-    go(0);
-  });
-
-  /* ------------------------------------------------------------------------
-     4. Scroll Reveal + Scroll-Scrubbed Brand Statement
-     ------------------------------------------------------------------------ */
   const revealObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -131,148 +101,296 @@
         revealObserver.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.ca-reveal').forEach(el => revealObserver.observe(el));
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
-  document.querySelectorAll('[data-scrub-statement]').forEach(container => {
-    const textEl = container.querySelector('.ca-statement__text');
-    if (!textEl) return;
-    const nodes = Array.from(textEl.childNodes);
-    const items = [];
-    textEl.innerHTML = '';
-
-    nodes.forEach(node => {
-      if (node.nodeType === Node.TEXT_NODE) {
-        for (const ch of node.textContent) {
-          const span = document.createElement('span');
-          span.className = 'ca-statement__char';
-          span.textContent = ch;
-          textEl.appendChild(span);
-          items.push(span);
-        }
-      } else {
-        textEl.appendChild(node);
-        items.push(node);
+  const wordmarkObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-revealed');
       }
     });
+  }, { threshold: 0.18 });
 
-    function updateScrub() {
+  function initDynamicSections(root = document) {
+    // Announcement Bar Carousel
+    root.querySelectorAll('[data-announcement]').forEach(bar => {
+      if (bar.dataset.caInit) return;
+      bar.dataset.caInit = '1';
+      const slides = bar.querySelectorAll('.ca-announcement__slide');
+      if (slides.length <= 1) return;
+      let idx = 0;
+      const show = i => {
+        idx = (i + slides.length) % slides.length;
+        slides.forEach((s, n) => s.classList.toggle('is-active', n === idx));
+      };
+      bar.querySelector('[data-ann-prev]')?.addEventListener('click', () => show(idx - 1));
+      bar.querySelector('[data-ann-next]')?.addEventListener('click', () => show(idx + 1));
+      setInterval(() => show(idx + 1), 5000);
+    });
+
+    // Full-Screen Hero Slideshow with Progress Bars
+    root.querySelectorAll('[data-hero-slider]').forEach(hero => {
+      if (hero.dataset.caInit) return;
+      hero.dataset.caInit = '1';
+      const slides = hero.querySelectorAll('.ca-hero__slide');
+      const bars = hero.querySelectorAll('.ca-hero__bar');
+      if (slides.length <= 1) return;
+      const duration = parseInt(hero.dataset.duration || '6000', 10);
+      hero.style.setProperty('--hero-duration', `${duration}ms`);
+      let idx = 0;
+      let timer = null;
+
+      function go(nextIdx) {
+        idx = (nextIdx + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle('is-active', i === idx));
+        bars.forEach((b, i) => {
+          b.classList.remove('is-active');
+          void b.offsetWidth;
+          if (i === idx) b.classList.add('is-active');
+        });
+        clearTimeout(timer);
+        timer = setTimeout(() => go(idx + 1), duration);
+      }
+
+      bars.forEach((b, i) => b.addEventListener('click', () => go(i)));
+      go(0);
+    });
+
+    // Scroll Reveal Observers
+    root.querySelectorAll('.ca-reveal').forEach(el => {
+      if (el.dataset.caRevealInit) return;
+      el.dataset.caRevealInit = '1';
+      revealObserver.observe(el);
+    });
+
+    // Footer Monumental Wordmark Reveal
+    root.querySelectorAll('[data-footer-wordmark]').forEach(el => {
+      if (el.dataset.caInit) return;
+      el.dataset.caInit = '1';
+      wordmarkObserver.observe(el);
+    });
+
+    // Scroll-Scrubbed Brand Statement
+    root.querySelectorAll('[data-scrub-statement]').forEach(container => {
+      if (container.dataset.caInit) return;
+      container.dataset.caInit = '1';
+      const textEl = container.querySelector('.ca-statement__text');
+      if (!textEl) return;
+      const nodes = Array.from(textEl.childNodes);
+      const items = [];
+      textEl.innerHTML = '';
+
+      nodes.forEach(node => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          for (const ch of node.textContent) {
+            const span = document.createElement('span');
+            span.className = 'ca-statement__char';
+            span.textContent = ch;
+            textEl.appendChild(span);
+            items.push(span);
+          }
+        } else {
+          textEl.appendChild(node);
+          items.push(node);
+        }
+      });
+
+      scrubInstances.push({ container, items });
+    });
+
+    // Horizontal Carousels + Progress Bars
+    root.querySelectorAll('[data-carousel-wrap]').forEach(wrap => {
+      if (wrap.dataset.caInit) return;
+      wrap.dataset.caInit = '1';
+      const track = wrap.querySelector('[data-carousel-track]');
+      const prev = wrap.querySelector('[data-carousel-prev]');
+      const next = wrap.querySelector('[data-carousel-next]');
+      const bar = wrap.querySelector('[data-carousel-progress]');
+      if (!track) return;
+
+      const scrollStep = () => Math.max(280, track.clientWidth * 0.75);
+      prev?.addEventListener('click', () => track.scrollBy({ left: -scrollStep(), behavior: 'smooth' }));
+      next?.addEventListener('click', () => track.scrollBy({ left: scrollStep(), behavior: 'smooth' }));
+
+      function syncProgress() {
+        if (!bar) return;
+        const maxScroll = track.scrollWidth - track.clientWidth;
+        if (maxScroll <= 0) {
+          bar.style.width = '100%';
+          bar.style.left = '0%';
+          return;
+        }
+        const ratio = track.scrollLeft / maxScroll;
+        bar.style.width = '30%';
+        bar.style.left = `${ratio * 70}%`;
+      }
+      track.addEventListener('scroll', syncProgress, { passive: true });
+      syncProgress();
+    });
+
+    // Product Tabs
+    root.querySelectorAll('[data-tabs-section]').forEach(section => {
+      if (section.dataset.caInit) return;
+      section.dataset.caInit = '1';
+      const buttons = section.querySelectorAll('[data-tab-btn]');
+      const panels = section.querySelectorAll('[data-tab-panel]');
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tabBtn;
+          buttons.forEach(b => b.classList.toggle('is-active', b === btn));
+          panels.forEach(p => p.classList.toggle('is-active', p.dataset.tabPanel === target));
+        });
+      });
+    });
+
+    // Dark Crown Jewels 3D Center-Spotlight Carousel
+    root.querySelectorAll('[data-crown-showcase]').forEach(sec => {
+      if (sec.dataset.caInit) return;
+      sec.dataset.caInit = '1';
+      const items = Array.from(sec.querySelectorAll('[data-crown-item]'));
+      const metas = Array.from(sec.querySelectorAll('[data-crown-meta]'));
+      const len = items.length;
+      if (!len) return;
+      let idx = Math.floor(len / 2);
+
+      function activate(i) {
+        idx = ((i % len) + len) % len;
+        items.forEach((el, n) => {
+          let offset = n - idx;
+          if (offset > len / 2) offset -= len;
+          if (offset < -len / 2) offset += len;
+          el.style.setProperty('--slot', String(offset));
+          el.classList.toggle('is-active', n === idx);
+        });
+        metas.forEach((el, n) => el.classList.toggle('is-active', n === idx));
+      }
+      items.forEach((el, i) => el.addEventListener('click', () => activate(i)));
+      sec.querySelector('[data-crown-prev]')?.addEventListener('click', () => activate(idx - 1));
+      sec.querySelector('[data-crown-next]')?.addEventListener('click', () => activate(idx + 1));
+      activate(idx);
+    });
+
+    // Press Quotes Carousel
+    root.querySelectorAll('[data-press-section]').forEach(sec => {
+      if (sec.dataset.caInit) return;
+      sec.dataset.caInit = '1';
+      const quotes = sec.querySelectorAll('.ca-press__quote');
+      const logos = sec.querySelectorAll('.ca-press__logo');
+      logos.forEach((logo, i) => {
+        logo.addEventListener('click', () => {
+          logos.forEach((l, n) => l.classList.toggle('is-active', n === i));
+          quotes.forEach((q, n) => q.classList.toggle('is-active', n === i));
+        });
+      });
+    });
+
+    // Before/After Comparison Slider
+    root.querySelectorAll('[data-compare-slider]').forEach(slider => {
+      if (slider.dataset.caInit) return;
+      slider.dataset.caInit = '1';
+      const range = slider.querySelector('.ca-compare-slider__range');
+      if (!range) return;
+      const update = () => slider.style.setProperty('--pos', `${range.value}%`);
+      range.addEventListener('input', update);
+      update();
+    });
+
+    // Shop the Look Hotspots
+    root.querySelectorAll('[data-shop-look]').forEach(sec => {
+      if (sec.dataset.caInit) return;
+      sec.dataset.caInit = '1';
+      const dots = sec.querySelectorAll('[data-hotspot]');
+      const slides = sec.querySelectorAll('[data-look-slide]');
+      function select(i) {
+        dots.forEach((d, n) => d.classList.toggle('is-active', n === i));
+        slides.forEach((s, n) => s.classList.toggle('is-active', n === i));
+      }
+      dots.forEach((d, i) => d.addEventListener('click', () => select(i)));
+      select(0);
+    });
+
+    // Collections Hover Background Crossfade
+    root.querySelectorAll('[data-hover-cols]').forEach(sec => {
+      if (sec.dataset.caInit) return;
+      sec.dataset.caInit = '1';
+      const links = sec.querySelectorAll('[data-hover-col-link]');
+      const bgs = sec.querySelectorAll('[data-hover-col-bg]');
+      links.forEach((link, i) => {
+        link.addEventListener('mouseenter', () => {
+          links.forEach((l, n) => l.classList.toggle('is-active', n === i));
+          bgs.forEach((b, n) => b.classList.toggle('is-active', n === i));
+        });
+      });
+    });
+  }
+
+  // Smooth rAF Scroll Motion Engine (Hero Parallax, Scrub Statement, Sticky Band BG, 3-Col Parallax Gallery)
+  let scrollRafId = null;
+  function runScrollMotion() {
+    scrollRafId = null;
+    const vh = window.innerHeight || 800;
+    const vw = window.innerWidth || 1280;
+
+    // 1. Scroll-Scrubbed Brand Statement
+    scrubInstances.forEach(({ container, items }) => {
+      if (!container.isConnected) return;
       const rect = container.getBoundingClientRect();
-      const vh = window.innerHeight;
       const progress = Math.min(1, Math.max(0, (vh * 0.85 - rect.top) / (vh * 0.65)));
       const litCount = Math.floor(progress * items.length);
       items.forEach((item, i) => item.classList.toggle('is-lit', i <= litCount));
+    });
+
+    if (prefersReducedMotion) return;
+
+    // 2. Hero Scroll Parallax
+    const hero = document.querySelector('[data-hero-slider]');
+    if (hero) {
+      const rect = hero.getBoundingClientRect();
+      if (rect.bottom > 0 && rect.top < vh) {
+        const shift = Math.max(-90, Math.min(90, -rect.top * 0.24));
+        hero.style.setProperty('--hero-parallax', `${shift.toFixed(1)}px`);
+      }
     }
 
-    window.addEventListener('scroll', updateScrub, { passive: true });
-    updateScrub();
-  });
+    // 3. Sticky Full-Bleed Background Windows Subtle Parallax
+    document.querySelectorAll('[data-sticky-band]').forEach(band => {
+      const rect = band.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > vh) return;
+      const totalTravel = rect.height + vh;
+      const progress = Math.min(1, Math.max(0, (vh - rect.top) / Math.max(1, totalTravel)));
+      const shift = (progress - 0.5) * -54;
+      band.style.setProperty('--band-parallax', `${shift.toFixed(1)}px`);
+    });
 
-  /* ------------------------------------------------------------------------
-     5. Carousels (Collections, Product Tabs, Journal) + Progress Bars
-     ------------------------------------------------------------------------ */
-  document.querySelectorAll('[data-carousel-wrap]').forEach(wrap => {
-    const track = wrap.querySelector('[data-carousel-track]');
-    const prev = wrap.querySelector('[data-carousel-prev]');
-    const next = wrap.querySelector('[data-carousel-next]');
-    const bar = wrap.querySelector('[data-carousel-progress]');
-    if (!track) return;
-
-    const scrollStep = () => Math.max(280, track.clientWidth * 0.75);
-    prev?.addEventListener('click', () => track.scrollBy({ left: -scrollStep(), behavior: 'smooth' }));
-    next?.addEventListener('click', () => track.scrollBy({ left: scrollStep(), behavior: 'smooth' }));
-
-    function syncProgress() {
-      if (!bar) return;
-      const maxScroll = track.scrollWidth - track.clientWidth;
-      if (maxScroll <= 0) {
-        bar.style.width = '100%';
-        bar.style.left = '0%';
+    // 4. Staggered 3-Column Parallax Gallery
+    document.querySelectorAll('[data-parallax-gallery]').forEach(gallery => {
+      const cols = gallery.querySelectorAll('[data-parallax-col]');
+      if (vw < 768) {
+        cols.forEach(col => { col.style.transform = ''; });
         return;
       }
-      const ratio = track.scrollLeft / maxScroll;
-      bar.style.width = '30%';
-      bar.style.left = `${ratio * 70}%`;
-    }
-    track.addEventListener('scroll', syncProgress, { passive: true });
-    syncProgress();
-  });
-
-  // Product Tabs
-  document.querySelectorAll('[data-tabs-section]').forEach(section => {
-    const buttons = section.querySelectorAll('[data-tab-btn]');
-    const panels = section.querySelectorAll('[data-tab-panel]');
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.tabBtn;
-        buttons.forEach(b => b.classList.toggle('is-active', b === btn));
-        panels.forEach(p => p.classList.toggle('is-active', p.dataset.tabPanel === target));
+      const rect = gallery.getBoundingClientRect();
+      if (rect.bottom < -200 || rect.top > vh + 200) return;
+      const centerOffset = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
+      cols.forEach(col => {
+        const speed = parseFloat(col.dataset.parallaxCol || '0.3');
+        const shift = Math.max(-140, Math.min(140, centerOffset * speed * 140));
+        col.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
       });
     });
-  });
+  }
 
-  /* ------------------------------------------------------------------------
-     6. Dark Crown Jewels Showcase + Press Quotes + Shop the Look + Hover Cols
-     ------------------------------------------------------------------------ */
-  document.querySelectorAll('[data-crown-showcase]').forEach(sec => {
-    const items = sec.querySelectorAll('[data-crown-item]');
-    const metas = sec.querySelectorAll('[data-crown-meta]');
-    if (!items.length) return;
-    let idx = Math.floor(items.length / 2);
+  function scheduleScrollMotion() {
+    if (!scrollRafId) scrollRafId = requestAnimationFrame(runScrollMotion);
+  }
 
-    function activate(i) {
-      idx = (i + items.length) % items.length;
-      items.forEach((el, n) => el.classList.toggle('is-active', n === idx));
-      metas.forEach((el, n) => (el.style.display = n === idx ? 'block' : 'none'));
-    }
-    items.forEach((el, i) => el.addEventListener('click', () => activate(i)));
-    sec.querySelector('[data-crown-prev]')?.addEventListener('click', () => activate(idx - 1));
-    sec.querySelector('[data-crown-next]')?.addEventListener('click', () => activate(idx + 1));
-    activate(idx);
-  });
-
-  document.querySelectorAll('[data-press-section]').forEach(sec => {
-    const quotes = sec.querySelectorAll('.ca-press__quote');
-    const logos = sec.querySelectorAll('.ca-press__logo');
-    logos.forEach((logo, i) => {
-      logo.addEventListener('click', () => {
-        logos.forEach((l, n) => l.classList.toggle('is-active', n === i));
-        quotes.forEach((q, n) => q.classList.toggle('is-active', n === i));
-      });
-    });
-  });
-
-  // Before/After Comparison Slider
-  document.querySelectorAll('[data-compare-slider]').forEach(slider => {
-    const range = slider.querySelector('.ca-compare-slider__range');
-    if (!range) return;
-    const update = () => slider.style.setProperty('--pos', `${range.value}%`);
-    range.addEventListener('input', update);
-    update();
-  });
-
-  // Shop the Look Hotspots
-  document.querySelectorAll('[data-shop-look]').forEach(sec => {
-    const dots = sec.querySelectorAll('[data-hotspot]');
-    const slides = sec.querySelectorAll('[data-look-slide]');
-    function select(i) {
-      dots.forEach((d, n) => d.classList.toggle('is-active', n === i));
-      slides.forEach((s, n) => s.classList.toggle('is-active', n === i));
-    }
-    dots.forEach((d, i) => d.addEventListener('click', () => select(i)));
-    select(0);
-  });
-
-  // Collections Hover Background Crossfade
-  document.querySelectorAll('[data-hover-cols]').forEach(sec => {
-    const links = sec.querySelectorAll('[data-hover-col-link]');
-    const bgs = sec.querySelectorAll('[data-hover-col-bg]');
-    links.forEach((link, i) => {
-      link.addEventListener('mouseenter', () => {
-        links.forEach((l, n) => l.classList.toggle('is-active', n === i));
-        bgs.forEach((b, n) => b.classList.toggle('is-active', n === i));
-      });
-    });
+  initDynamicSections(document);
+  runScrollMotion();
+  window.addEventListener('scroll', scheduleScrollMotion, { passive: true });
+  window.addEventListener('resize', scheduleScrollMotion, { passive: true });
+  document.addEventListener('shopify:section:load', e => {
+    initDynamicSections(e.target);
+    scheduleScrollMotion();
   });
 
   /* ------------------------------------------------------------------------
@@ -297,6 +415,7 @@
      8. Unified Overlay / Drawer / Modal Controller
      ------------------------------------------------------------------------ */
   function closeAllOverlays() {
+    closeMegaNow();
     document.querySelectorAll('.ca-drawer.is-open, .ca-modal.is-open, .ca-mobile-menu.is-open, .ca-filter-sidebar.is-open, .ca-lightbox.is-open')
       .forEach(el => el.classList.remove('is-open'));
     backdrop?.classList.remove('is-open');

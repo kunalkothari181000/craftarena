@@ -64,7 +64,7 @@
     </div>
 
     {%- if section.settings.show_monumental_wordmark -%}
-      <div class="ca-footer__wordmark-wrap">
+      <div class="ca-footer__wordmark-wrap" data-footer-wordmark>
         <div class="ca-footer__wordmark">{{ section.settings.wordmark_text | default: settings.brand_wordmark | default: shop.name }}</div>
       </div>
     {%- endif -%}

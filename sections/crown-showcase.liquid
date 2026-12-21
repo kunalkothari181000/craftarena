@@ -6,6 +6,7 @@
   {%- else -%}
     <img class="ca-crown__bg" src="{{ 'ca-crown-bg.jpg' | asset_url }}" alt="" loading="lazy">
   {%- endif -%}
+  <div class="ca-crown__vignette" aria-hidden="true"></div>
 
   <div class="page-width ca-crown__inner">
     {%- if section.settings.eyebrow != blank -%}
@@ -16,6 +17,7 @@
     {%- assign showcase_products = section.settings.collection.products | default: collections['soulitaire'].products -%}
 
     <div class="ca-crown__stage">
+      <div class="ca-crown__halo" aria-hidden="true"></div>
       {%- for prod in showcase_products limit: 3 -%}
         <div class="ca-crown__item {% if forloop.index == 2 %}is-active{% endif %}" data-crown-item>
           {%- if prod.featured_image -%}
@@ -25,13 +27,15 @@
       {%- endfor -%}
     </div>
 
-    {%- for prod in showcase_products limit: 3 -%}
-      <div class="ca-crown__meta" data-crown-meta style="{% unless forloop.index == 2 %}display:none;{% endunless %}">
-        <h3 class="h3">{{ prod.title }}</h3>
-        <p>{{ prod.description | strip_html | truncate: 120 | default: 'Precision-set natural diamonds in BIS hallmarked gold, sculpted for timeless radiance.' }}</p>
-        <a href="{{ prod.url }}" class="ca-link-underline">VIEW DETAILS</a>
-      </div>
-    {%- endfor -%}
+    <div class="ca-crown__metas">
+      {%- for prod in showcase_products limit: 3 -%}
+        <div class="ca-crown__meta {% if forloop.index == 2 %}is-active{% endif %}" data-crown-meta>
+          <h3 class="h3">{{ prod.title }}</h3>
+          <p>{{ prod.description | strip_html | truncate: 120 | default: 'Precision-set natural diamonds in BIS hallmarked gold, sculpted for timeless radiance.' }}</p>
+          <a href="{{ prod.url }}" class="ca-link-underline">VIEW DETAILS</a>
+        </div>
+      {%- endfor -%}
+    </div>
 
     <div class="ca-crown__controls">
       <button type="button" class="ca-circle-btn" data-crown-prev aria-label="Previous">←</button>

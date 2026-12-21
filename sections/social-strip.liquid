@@ -1,5 +1,5 @@
 <section class="ca-section ca-section--tight ca-reveal">
-  <div class="page-width" style="text-align:center; margin-bottom:2.4rem;">
+  <div class="page-width" style="text-align:center; margin-bottom:2.8rem;">
     <span class="ca-eyebrow">{{ section.settings.eyebrow | default: 'JOIN US' }}</span>
     <h2 class="h2">
       {{ section.settings.heading_prefix | default: 'Follow us on Instagram' }}
@@ -9,18 +9,37 @@
     </h2>
   </div>
 
-  <div class="ca-social-strip" style="padding-inline: var(--page-pad);">
-    {%- assign fallback_prods = collections['all-jewellery'].products -%}
-    {%- for block in section.blocks -%}
-      {%- if block.type == 'callout' -%}
-        <div class="ca-social-callout" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
-      {%- else -%}
-        {%- assign img = block.settings.image | default: fallback_prods[forloop.index0].featured_image -%}
-        <a href="{{ section.settings.social_url | default: settings.social_instagram | default: '#' }}" target="_blank" rel="noopener" class="ca-social-tile" {{ block.shopify_attributes }}>
-          {%- if img -%}<img src="{{ img | image_url: width: 520 }}" alt="" loading="lazy">{%- endif -%}
-        </a>
-      {%- endif -%}
-    {%- endfor -%}
+  {%- assign editorial_assets = 'ca-editorial-solitaire.jpg,ca-split-sunlit.jpg,ca-editorial-engagement.jpg,ca-editorial-gents.jpg,ca-split-sculpted.jpg,ca-review-lifestyle.jpg,ca-hero-3.jpg' | split: ',' -%}
+  {%- assign fallback_prods = collections['all-jewellery'].products -%}
+
+  <div class="ca-social-marquee">
+    <div class="ca-social-marquee__track">
+      {%- for copy in (1..2) -%}
+        <div class="ca-social-marquee__group" {% if copy == 2 %}aria-hidden="true"{% endif %}>
+          {%- assign img_idx = 0 -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'callout' -%}
+              <div class="ca-social-callout" {% if copy == 1 %}{{ block.shopify_attributes }}{% endif %}>{{ block.settings.text }}</div>
+            {%- else -%}
+              {%- assign offset_mod = img_idx | modulo: 2 -%}
+              <a href="{{ section.settings.social_url | default: settings.social_instagram | default: '#' }}" target="_blank" rel="noopener" class="ca-social-tile {% if offset_mod == 1 %}ca-social-tile--down{% else %}ca-social-tile--up{% endif %}" {% if copy == 1 %}{{ block.shopify_attributes }}{% endif %}>
+                {%- if block.settings.image != blank -%}
+                  <img src="{{ block.settings.image | image_url: width: 520 }}" alt="" loading="lazy">
+                {%- else -%}
+                  {%- assign ed_asset = editorial_assets[img_idx] -%}
+                  {%- if ed_asset != blank -%}
+                    <img src="{{ ed_asset | asset_url }}" alt="" loading="lazy">
+                  {%- elsif fallback_prods[img_idx].featured_image -%}
+                    <img src="{{ fallback_prods[img_idx].featured_image | image_url: width: 520 }}" alt="" loading="lazy">
+                  {%- endif -%}
+                {%- endif -%}
+              </a>
+              {%- assign img_idx = img_idx | plus: 1 -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endfor -%}
+    </div>
   </div>
 </section>
 

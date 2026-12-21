@@ -1,4 +1,4 @@
-<section class="ca-parallax">
+<section class="ca-parallax" data-parallax-gallery>
   <div class="ca-parallax__sticky">
     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" style="margin:0 auto 1.6rem;"><circle cx="12" cy="14" r="7"/><path d="M9 5l3-3 3 3-3 2-3-2z"/></svg>
     <h2 class="h1" style="font-size:clamp(3.2rem, 1.4rem + 3vw, 5.4rem);">
@@ -8,7 +8,7 @@
 
   {%- assign default_p_imgs = 'ca-editorial-solitaire.jpg,ca-editorial-gents.jpg,ca-split-sunlit.jpg,ca-editorial-engagement.jpg,ca-split-sculpted.jpg,ca-hero-3.jpg' | split: ',' -%}
   <div class="page-width ca-parallax__grid">
-    <div class="ca-parallax__col">
+    <div class="ca-parallax__col" data-parallax-col="0.28">
       {%- for block in section.blocks -%}
         {%- assign mod = forloop.index0 | modulo: 3 -%}
         {%- if mod == 0 -%}
@@ -23,7 +23,7 @@
       {%- endfor -%}
     </div>
 
-    <div class="ca-parallax__col">
+    <div class="ca-parallax__col" data-parallax-col="0.62">
       {%- for block in section.blocks -%}
         {%- assign mod = forloop.index0 | modulo: 3 -%}
         {%- if mod == 1 -%}
@@ -38,7 +38,7 @@
       {%- endfor -%}
     </div>
 
-    <div class="ca-parallax__col">
+    <div class="ca-parallax__col" data-parallax-col="0.42">
       {%- for block in section.blocks -%}
         {%- assign mod = forloop.index0 | modulo: 3 -%}
         {%- if mod == 2 -%}

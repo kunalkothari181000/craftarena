@@ -9,6 +9,7 @@
       {%- else -%}
         <img src="{{ default_split | asset_url }}" alt="{{ block.settings.heading | strip_html | escape }}" loading="lazy">
       {%- endif -%}
+      <div class="ca-split-card__scrim" aria-hidden="true"></div>
       <div class="ca-split-card__content">
         {%- if block.settings.eyebrow != blank -%}
           <span class="ca-eyebrow">{{ block.settings.eyebrow }}</span>
