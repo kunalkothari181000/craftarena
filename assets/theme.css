@@ -1701,25 +1701,52 @@ body.has-transparent-header .ca-header-wrap:not(.is-scrolled):not(.is-mega-open)
 @media (max-width: 767px) { .ca-reviews-grid { grid-template-columns: 1fr; } }
 .ca-review-card__media {
   position: relative;
-  aspect-ratio: 4 / 4.2;
-  overflow: hidden;
+  min-height: clamp(50rem, 74vh, 72rem);
+  overflow: clip;
   background: var(--color-surface);
   margin-bottom: 2.2rem;
 }
-.ca-review-card__media > img { width: 100%; height: 100%; object-fit: cover; }
-.ca-glass-pill {
+.ca-review-card__img-wrap {
   position: absolute;
-  left: 1.6rem;
-  bottom: 1.6rem;
-  right: 1.6rem;
-  max-width: 34rem;
-  background: rgba(255, 255, 255, 0.84);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  padding: 1rem;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ca-review-card__img-wrap > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+.ca-review-card__sticky-track {
+  position: relative;
+  z-index: 2;
+  min-height: clamp(50rem, 74vh, 72rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2rem;
+  pointer-events: none;
+}
+.ca-glass-pill {
+  position: sticky;
+  bottom: 2.4rem;
+  width: 100%;
+  max-width: 36rem;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 1rem 1.2rem;
   display: flex;
   align-items: center;
   gap: 1.2rem;
+  box-shadow: 0 12px 32px rgba(28, 27, 26, 0.14);
+  pointer-events: auto;
+}
+@media (max-width: 767px) {
+  .ca-review-card__media,
+  .ca-review-card__sticky-track { min-height: 44rem; }
+  .ca-glass-pill { position: relative; bottom: auto; max-width: none; }
 }
 .ca-glass-pill img { width: 5.4rem; height: 5.4rem; object-fit: cover; background: #FFFFFF; flex-shrink: 0; }
 .ca-glass-pill__info { flex: 1; min-width: 0; overflow: hidden; }
