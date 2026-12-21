@@ -1,3 +1,14 @@
+{%- assign active_filter_count = 0 -%}
+{%- for filter in collection.filters -%}
+  {%- if filter.type == 'price_range' -%}
+    {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}
+      {%- assign active_filter_count = active_filter_count | plus: 1 -%}
+    {%- endif -%}
+  {%- else -%}
+    {%- assign active_filter_count = active_filter_count | plus: filter.active_values.size -%}
+  {%- endif -%}
+{%- endfor -%}
+
 <section class="ca-col-banner">
   {%- assign banner_img = section.settings.custom_banner | default: collection.image | default: collection.products.first.featured_image -%}
   {%- if banner_img -%}
@@ -19,127 +30,275 @@
 <section class="ca-section ca-section--tight">
   <div class="page-width">
     <div class="ca-col-toolbar">
-      <div style="display:flex; align-items:center; gap:1.6rem;">
-        <button type="button" class="ca-btn ca-btn--primary" data-open-filters style="min-height:3.8rem; padding:0 1.6rem;">
-          Filter
+      <div class="ca-col-toolbar__left">
+        <button type="button" class="ca-btn ca-btn--outline ca-filter-trigger" data-open-filters aria-controls="caFilterDrawer" aria-expanded="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2" fill="#fff"/>
+            <line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2" fill="#fff"/>
+            <line x1="4" y1="18" x2="20" y2="18"/><circle cx="11" cy="18" r="2" fill="#fff"/>
+          </svg>
+          <span>Filter &amp; Sort{% if active_filter_count > 0 %} ({{ active_filter_count }}){% endif %}</span>
         </button>
-        <span style="font-size:1.35rem; opacity:0.65;">{{ collection.products_count }} items</span>
+        <span class="ca-col-count" data-collection-count>{{ collection.products_count }} items</span>
       </div>
 
-      <div style="display:flex; align-items:center; gap:2rem; flex-wrap:wrap;">
-        <form method="get" style="display:inline-flex; align-items:center; gap:0.8rem;">
-          <label for="caSortBy" style="font-size:1.2rem; text-transform:uppercase; letter-spacing:0.06em; opacity:0.7;">Sort by</label>
-          <select id="caSortBy" name="sort_by" class="ca-field" style="width:auto; min-height:3.8rem; padding:0 1.2rem;" onchange="this.form.submit()">
+      <div class="ca-col-toolbar__right">
+        <div class="ca-sort-inline">
+          <label for="caSortBy" class="ca-sort-inline__label">Sort by</label>
+          <div class="ca-select-wrap">
             {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
-            {%- for option in collection.sort_options -%}
-              <option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>{{ option.name }}</option>
-            {%- endfor -%}
-          </select>
-        </form>
+            <select id="caSortBy" class="ca-field ca-select ca-sort-select" data-toolbar-sort aria-label="Sort products">
+              {%- for option in collection.sort_options -%}
+                <option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>{{ option.name }}</option>
+              {%- endfor -%}
+            </select>
+            <svg class="ca-select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+        </div>
 
         <div class="ca-view-switcher" aria-label="Grid columns">
-          <span style="font-size:1.2rem; opacity:0.6; margin-right:0.4rem;">View:</span>
-          <button type="button" class="ca-view-btn" data-view-cols="3">3</button>
-          <button type="button" class="ca-view-btn is-active" data-view-cols="4">4</button>
-          <button type="button" class="ca-view-btn" data-view-cols="5">5</button>
+          <span class="ca-view-switcher__label">View</span>
+          <button type="button" class="ca-view-btn {% if section.settings.default_columns == '3' %}is-active{% endif %}" data-view-cols="3">3</button>
+          <button type="button" class="ca-view-btn {% if section.settings.default_columns == '4' or section.settings.default_columns == blank %}is-active{% endif %}" data-view-cols="4">4</button>
+          <button type="button" class="ca-view-btn {% if section.settings.default_columns == '5' %}is-active{% endif %}" data-view-cols="5">5</button>
         </div>
       </div>
     </div>
 
-    <div class="ca-col-layout">
-      <!-- Left Persistent Filter Sidebar (Desktop) / Slide-In Drawer (Mobile) -->
-      <aside class="ca-filter-sidebar" aria-label="Collection filters">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.2rem;">
-          <h2 class="h4">Filters</h2>
-          <button type="button" data-close-overlay style="font-size:1.8rem;" aria-label="Close filters">✕</button>
-        </div>
-
-        <form id="caFilterForm" method="get">
-          {%- if collection.filters.size > 0 -%}
-            {%- for filter in collection.filters -%}
-              <details class="ca-filter-group" open>
-                <summary>{{ filter.label }} <span>−</span></summary>
-                <div class="ca-filter-list">
-                  {%- case filter.type -%}
-                    {%- when 'list', 'boolean' -%}
-                      {%- for val in filter.values -%}
-                        <div class="ca-filter-opt">
-                          <label>
-                            <input type="checkbox" name="{{ val.param_name }}" value="{{ val.value }}" {% if val.active %}checked{% endif %} onchange="this.form.submit()">
-                            <span>{{ val.label }}</span>
-                          </label>
-                          <span style="opacity:0.5; font-size:1.2rem;">({{ val.count }})</span>
-                        </div>
-                      {%- endfor -%}
-                    {%- when 'price_range' -%}
-                      <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.8rem;">
-                        <input type="number" name="{{ filter.min_value.param_name }}" value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}" placeholder="Min" class="ca-field" style="min-height:3.8rem;">
-                        <input type="number" name="{{ filter.max_value.param_name }}" value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}" placeholder="Max" class="ca-field" style="min-height:3.8rem;">
-                      </div>
-                      <button type="submit" class="ca-btn ca-btn--outline ca-btn--full" style="min-height:3.6rem; margin-top:0.8rem;">Apply Price</button>
-                  {%- endcase -%}
-                </div>
-              </details>
-            {%- endfor -%}
-            <div style="margin-top:1.8rem;">
-              <a href="{{ collection.url }}" class="ca-link-underline">Clear All Filters</a>
-            </div>
+    {%- if active_filter_count > 0 -%}
+      <div class="ca-active-filters">
+        {%- for filter in collection.filters -%}
+          {%- if filter.type == 'price_range' -%}
+            {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}
+              <a href="{{ filter.url_to_remove }}" class="ca-active-pill">
+                <span>{{ filter.min_value.value | default: 0 | money_without_trailing_zeros }} – {{ filter.max_value.value | default: filter.range_max | money_without_trailing_zeros }}</span>
+                <span aria-hidden="true">✕</span>
+              </a>
+            {%- endif -%}
           {%- else -%}
-            <div class="ca-filter-group">
-              <div style="font-family:var(--font-heading); font-size:2rem; margin-bottom:1.2rem;">Browse Collections</div>
-              <div class="ca-filter-list">
-                <a href="/collections/ladies-ring">Ladies Rings</a>
-                <a href="/collections/gents-ring">Gents Rings</a>
-                <a href="/collections/soulitaire">Solitaires</a>
-                <a href="/collections/engagement">Engagement</a>
-                <a href="/collections/daily-wear">Daily Wear</a>
-                <a href="/collections/cocktail">Cocktail</a>
-              </div>
-            </div>
-          {%- endif -%}
-        </form>
-      </aside>
-
-      <!-- Main Product Grid + In-Grid Editorial Promo -->
-      <div>
-        {%- paginate collection.products by section.settings.products_per_page -%}
-          <div class="ca-product-grid" style="--cols: {{ section.settings.default_columns | default: 4 }};">
-            {%- for product in collection.products -%}
-              {%- if section.settings.show_promo_card and forloop.index == section.settings.promo_position -%}
-                <a href="{{ section.settings.promo_link | default: '/collections/soulitaire' }}" class="ca-promo-grid-card">
-                  {%- if section.settings.promo_image != blank -%}
-                    <img src="{{ section.settings.promo_image | image_url: width: 1000 }}" alt="" loading="lazy">
-                  {%- else -%}
-                    <img src="{{ 'ca-split-sculpted.jpg' | asset_url }}" alt="" loading="lazy">
-                  {%- endif -%}
-                  <div class="ca-promo-grid-card__body">
-                    <span class="ca-eyebrow">{{ section.settings.promo_eyebrow | default: 'SIGNATURE OFFER' }}</span>
-                    <h3 class="h2" style="margin-bottom:1.6rem;">{{ section.settings.promo_heading | default: 'Curate Your Set' }}</h3>
-                    <span class="ca-btn ca-btn--white">{{ section.settings.promo_button | default: 'EXPLORE NOW' }}</span>
-                  </div>
-                </a>
-              {%- endif -%}
-
-              {% render 'product-card', product: product %}
+            {%- for val in filter.active_values -%}
+              <a href="{{ val.url_to_remove }}" class="ca-active-pill">
+                <span>{{ filter.label }}: {{ val.label }}</span>
+                <span aria-hidden="true">✕</span>
+              </a>
             {%- endfor -%}
-          </div>
-
-          {%- if paginate.pages > 1 -%}
-            <nav style="display:flex; justify-content:center; gap:1rem; margin-top:5rem;" aria-label="Pagination">
-              {%- if paginate.previous -%}
-                <a href="{{ paginate.previous.url }}" class="ca-btn ca-btn--outline">← Previous</a>
-              {%- endif -%}
-              <span class="ca-btn ca-btn--secondary">Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
-              {%- if paginate.next -%}
-                <a href="{{ paginate.next.url }}" class="ca-btn ca-btn--outline">Next →</a>
-              {%- endif -%}
-            </nav>
           {%- endif -%}
-        {%- endpaginate -%}
+        {%- endfor -%}
+        <a href="{{ collection.url }}" class="ca-link-underline" style="margin-left:0.8rem;">Clear all</a>
       </div>
-    </div>
+    {%- endif -%}
+
+    <!-- Full-Width Product Grid + In-Grid Editorial Promo -->
+    {%- paginate collection.products by section.settings.products_per_page -%}
+      {%- if collection.products.size > 0 -%}
+        <div class="ca-product-grid" style="--cols: {{ section.settings.default_columns | default: 4 }};">
+          {%- for product in collection.products -%}
+            {%- if section.settings.show_promo_card and forloop.index == section.settings.promo_position and active_filter_count == 0 -%}
+              <a href="{{ section.settings.promo_link | default: '/collections/soulitaire' }}" class="ca-promo-grid-card">
+                {%- if section.settings.promo_image != blank -%}
+                  <img src="{{ section.settings.promo_image | image_url: width: 1000 }}" alt="" loading="lazy">
+                {%- else -%}
+                  <img src="{{ 'ca-split-sculpted.jpg' | asset_url }}" alt="" loading="lazy">
+                {%- endif -%}
+                <div class="ca-promo-grid-card__body">
+                  <span class="ca-eyebrow">{{ section.settings.promo_eyebrow | default: 'SIGNATURE EDIT' }}</span>
+                  <h3 class="h2" style="margin-bottom:1.6rem;">{{ section.settings.promo_heading | default: 'Curate Your Set' }}</h3>
+                  <span class="ca-btn ca-btn--white">{{ section.settings.promo_button | default: 'EXPLORE NOW' }}</span>
+                </div>
+              </a>
+            {%- endif -%}
+
+            {% render 'product-card', product: product %}
+          {%- endfor -%}
+        </div>
+      {%- else -%}
+        <div style="text-align:center; padding:8rem 2rem;">
+          <h2 class="h3" style="margin-bottom:1.2rem;">No jewellery matches your selected filters</h2>
+          <p style="opacity:0.7; margin-bottom:2.8rem;">Try adjusting your price range or clearing filters to explore all designs.</p>
+          <a href="{{ collection.url }}" class="ca-btn ca-btn--primary">CLEAR FILTERS</a>
+        </div>
+      {%- endif -%}
+
+      {%- if paginate.pages > 1 -%}
+        <nav style="display:flex; justify-content:center; gap:1rem; margin-top:5rem;" aria-label="Pagination">
+          {%- if paginate.previous -%}
+            <a href="{{ paginate.previous.url }}" class="ca-btn ca-btn--outline">← Previous</a>
+          {%- endif -%}
+          <span class="ca-btn ca-btn--secondary">Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+          {%- if paginate.next -%}
+            <a href="{{ paginate.next.url }}" class="ca-btn ca-btn--outline">Next →</a>
+          {%- endif -%}
+        </nav>
+      {%- endif -%}
+    {%- endpaginate -%}
   </div>
 </section>
+
+<!-- Elvara Floating Left Slide-In Filter & Sort Drawer -->
+<aside class="ca-filter-drawer" id="caFilterDrawer" aria-label="Filter and sort">
+  <div class="ca-filter-drawer__head">
+    <h2 class="ca-filter-drawer__title">Filter and sort</h2>
+    <button type="button" class="ca-filter-drawer__close" data-close-overlay aria-label="Close filters">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+    </button>
+  </div>
+
+  <div class="ca-filter-drawer__body">
+    <form id="caFilterForm" method="get" action="{{ collection.url }}" data-filter-form>
+      {%- if collection.filters.size > 0 -%}
+        {%- for filter in collection.filters -%}
+          {%- assign f_label_down = filter.label | downcase -%}
+          {%- assign is_color_filter = false -%}
+          {%- if f_label_down contains 'color' or f_label_down contains 'colour' or f_label_down contains 'metal' -%}
+            {%- assign is_color_filter = true -%}
+          {%- endif -%}
+
+          <details class="ca-filter-group" open>
+            <summary class="ca-filter-group__summary">
+              <span>{{ filter.label }}</span>
+              <span class="ca-filter-toggle-icon" aria-hidden="true"></span>
+            </summary>
+
+            <div class="ca-filter-list">
+              {%- case filter.type -%}
+                {%- when 'list', 'boolean' -%}
+                  {%- for val in filter.values -%}
+                    {%- assign is_disabled = false -%}
+                    {%- if val.count == 0 and val.active == false -%}
+                      {%- assign is_disabled = true -%}
+                    {%- endif -%}
+                    <label class="ca-filter-opt {% if is_disabled %}is-disabled{% endif %}">
+                      <span class="ca-filter-opt__left">
+                        <input
+                          type="checkbox"
+                          class="ca-filter-check-input"
+                          name="{{ val.param_name }}"
+                          value="{{ val.value }}"
+                          {% if val.active %}checked{% endif %}
+                          {% if is_disabled %}disabled{% endif %}
+                        >
+                        {%- if is_color_filter -%}
+                          {%- assign v_down = val.label | downcase -%}
+                          {%- assign chip_bg = '#D9D6D0' -%}
+                          {%- if val.swatch.color != blank -%}
+                            {%- assign chip_bg = val.swatch.color -%}
+                          {%- elsif v_down contains 'rose' -%}
+                            {%- assign chip_bg = '#E0A99B' -%}
+                          {%- elsif v_down contains 'yellow' or v_down contains 'gold' -%}
+                            {%- assign chip_bg = '#D9A726' -%}
+                          {%- elsif v_down contains 'white' or v_down contains 'platinum' or v_down contains 'silver' -%}
+                            {%- assign chip_bg = '#E2E4E6' -%}
+                          {%- elsif v_down contains 'blue' -%}
+                            {%- assign chip_bg = '#6B8CAE' -%}
+                          {%- elsif v_down contains 'green' or v_down contains 'emerald' -%}
+                            {%- assign chip_bg = '#428A68' -%}
+                          {%- elsif v_down contains 'purple' or v_down contains 'violet' -%}
+                            {%- assign chip_bg = '#C6B3CC' -%}
+                          {%- elsif v_down contains 'red' or v_down contains 'ruby' -%}
+                            {%- assign chip_bg = '#9A3D32' -%}
+                          {%- elsif v_down contains 'black' or v_down contains 'onyx' -%}
+                            {%- assign chip_bg = '#1C1B1A' -%}
+                          {%- endif -%}
+                          <span class="ca-filter-swatch" style="background: {{ chip_bg }};"></span>
+                        {%- else -%}
+                          <span class="ca-filter-box" aria-hidden="true"></span>
+                        {%- endif -%}
+                        <span class="ca-filter-opt__label">{{ val.label }}</span>
+                      </span>
+                      <span class="ca-filter-opt__count">({{ val.count }})</span>
+                    </label>
+                  {%- endfor -%}
+
+                {%- when 'price_range' -%}
+                  {%- assign range_max_int = filter.range_max | divided_by: 100.0 | ceil -%}
+                  {%- if range_max_int < 100 -%}{%- assign range_max_int = 100000 -%}{%- endif -%}
+                  {%- assign cur_min = filter.min_value.value | default: 0 | divided_by: 100.0 | floor -%}
+                  {%- assign cur_max = filter.max_value.value | default: filter.range_max | divided_by: 100.0 | ceil -%}
+                  <div class="ca-price-range" data-price-range data-max="{{ range_max_int }}">
+                    <div class="ca-price-slider">
+                      <div class="ca-price-slider__track"></div>
+                      <div class="ca-price-slider__fill" data-range-fill></div>
+                      <input type="range" min="0" max="{{ range_max_int }}" value="{{ cur_min }}" step="1" class="ca-price-slider__input" data-range-min aria-label="Minimum price">
+                      <input type="range" min="0" max="{{ range_max_int }}" value="{{ cur_max }}" step="1" class="ca-price-slider__input" data-range-max aria-label="Maximum price">
+                    </div>
+
+                    <div class="ca-price-inputs">
+                      <div class="ca-price-field">
+                        <span class="ca-price-field__sym">{{ cart.currency.symbol }}</span>
+                        <input
+                          type="number"
+                          name="{{ filter.min_value.param_name }}"
+                          value="{% if filter.min_value.value != nil %}{{ cur_min }}{% else %}0{% endif %}"
+                          min="0"
+                          max="{{ range_max_int }}"
+                          data-price-min-input
+                          aria-label="Minimum price value"
+                        >
+                      </div>
+                      <span class="ca-price-inputs__to">to</span>
+                      <div class="ca-price-field">
+                        <span class="ca-price-field__sym">{{ cart.currency.symbol }}</span>
+                        <input
+                          type="number"
+                          name="{{ filter.max_value.param_name }}"
+                          value="{{ cur_max }}"
+                          min="0"
+                          max="{{ range_max_int }}"
+                          data-price-max-input
+                          aria-label="Maximum price value"
+                        >
+                      </div>
+                    </div>
+                  </div>
+              {%- endcase -%}
+            </div>
+          </details>
+        {%- endfor -%}
+      {%- else -%}
+        <details class="ca-filter-group" open>
+          <summary class="ca-filter-group__summary">
+            <span>Collections</span>
+            <span class="ca-filter-toggle-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="ca-filter-list">
+            <a href="/collections/all-jewellery" class="ca-filter-link">All Jewellery</a>
+            <a href="/collections/ladies-ring" class="ca-filter-link">Ladies Rings</a>
+            <a href="/collections/gents-ring" class="ca-filter-link">Gents Rings</a>
+            <a href="/collections/soulitaire" class="ca-filter-link">Solitaires</a>
+            <a href="/collections/engagement" class="ca-filter-link">Engagement</a>
+            <a href="/collections/daily-wear" class="ca-filter-link">Daily Wear</a>
+            <a href="/collections/cocktail" class="ca-filter-link">Cocktail</a>
+          </div>
+        </details>
+      {%- endif -%}
+
+      <details class="ca-filter-group" open>
+        <summary class="ca-filter-group__summary">
+          <span>Sort by</span>
+          <span class="ca-filter-toggle-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="ca-filter-list">
+          <div class="ca-select-wrap">
+            {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+            <select name="sort_by" class="ca-field ca-select" data-drawer-sort aria-label="Sort products">
+              {%- for option in collection.sort_options -%}
+                <option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>{{ option.name }}</option>
+              {%- endfor -%}
+            </select>
+            <svg class="ca-select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+        </div>
+      </details>
+    </form>
+  </div>
+
+  <div class="ca-filter-drawer__foot">
+    <a href="{{ collection.url }}" class="ca-btn ca-btn--outline ca-filter-clear">CLEAR FILTERS</a>
+    <button type="submit" form="caFilterForm" class="ca-btn ca-btn--primary" data-filter-submit>
+      VIEW {{ collection.products_count }} ITEMS
+    </button>
+  </div>
+</aside>
 
 {% schema %}
 {

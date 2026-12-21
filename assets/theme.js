@@ -65,7 +65,7 @@
     clearTimeout(megaCloseTimer);
     megaMenu.classList.remove('is-open');
     headerWrap?.classList.remove('is-mega-open');
-    if (!document.querySelector('.ca-drawer.is-open, .ca-modal.is-open, .ca-mobile-menu.is-open, .ca-filter-sidebar.is-open')) {
+    if (!document.querySelector('.ca-drawer.is-open, .ca-modal.is-open, .ca-mobile-menu.is-open, .ca-filter-drawer.is-open')) {
       backdrop?.classList.remove('is-open');
     }
   }
@@ -446,8 +446,9 @@
      ------------------------------------------------------------------------ */
   function closeAllOverlays() {
     closeMegaNow();
-    document.querySelectorAll('.ca-drawer.is-open, .ca-modal.is-open, .ca-mobile-menu.is-open, .ca-filter-sidebar.is-open, .ca-lightbox.is-open')
+    document.querySelectorAll('.ca-drawer.is-open, .ca-modal.is-open, .ca-mobile-menu.is-open, .ca-filter-drawer.is-open, .ca-lightbox.is-open')
       .forEach(el => el.classList.remove('is-open'));
+    document.querySelectorAll('[data-open-filters]').forEach(b => b.setAttribute('aria-expanded', 'false'));
     backdrop?.classList.remove('is-open');
     body.style.overflow = '';
   }
@@ -485,7 +486,117 @@
     });
   });
   document.querySelectorAll('[data-open-filters]').forEach(btn => {
-    btn.addEventListener('click', () => openOverlay(document.querySelector('.ca-filter-sidebar')));
+    btn.addEventListener('click', () => {
+      const drawer = document.getElementById('caFilterDrawer');
+      if (!drawer) return;
+      openOverlay(drawer);
+      btn.setAttribute('aria-expanded', 'true');
+    });
+  });
+
+  /* Collection Filter Drawer: Dual-Thumb Price Range Slider + Live Count Preview + Toolbar Sort Sync */
+  const filterForm = document.querySelector('[data-filter-form]');
+  const filterSubmitBtn = document.querySelector('[data-filter-submit]');
+  const toolbarSort = document.querySelector('[data-toolbar-sort]');
+  const drawerSort = document.querySelector('[data-drawer-sort]');
+
+  if (toolbarSort) {
+    toolbarSort.addEventListener('change', () => {
+      const url = new URL(window.location.href);
+      url.searchParams.set('sort_by', toolbarSort.value);
+      window.location.href = url.toString();
+    });
+  }
+
+  let filterPreviewTimer = null;
+  function previewFilterCount() {
+    if (!filterForm || !filterSubmitBtn) return;
+    clearTimeout(filterPreviewTimer);
+    filterPreviewTimer = setTimeout(async () => {
+      try {
+        const params = new URLSearchParams(new FormData(filterForm));
+        // Avoid sending 0 / max default price if untouched so URL stays clean
+        const pr = filterForm.querySelector('[data-price-range]');
+        if (pr) {
+          const maxLimit = parseInt(pr.dataset.max || '0', 10);
+          const minIn = pr.querySelector('[data-price-min-input]');
+          const maxIn = pr.querySelector('[data-price-max-input]');
+          if (minIn && parseInt(minIn.value || '0', 10) <= 0) params.delete(minIn.name);
+          if (maxIn && parseInt(maxIn.value || '0', 10) >= maxLimit) params.delete(maxIn.name);
+        }
+        const url = `${filterForm.getAttribute('action') || window.location.pathname}?${params.toString()}`;
+        const res = await fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+        if (!res.ok) return;
+        const html = await res.text();
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const nextBtn = doc.querySelector('[data-filter-submit]');
+        if (nextBtn) filterSubmitBtn.textContent = nextBtn.textContent.trim();
+      } catch {
+        // Silent fallback on network interruption
+      }
+    }, 220);
+  }
+
+  if (filterForm) {
+    filterForm.addEventListener('change', previewFilterCount);
+    filterForm.addEventListener('submit', e => {
+      const pr = filterForm.querySelector('[data-price-range]');
+      if (!pr) return;
+      const maxLimit = parseInt(pr.dataset.max || '0', 10);
+      const minIn = pr.querySelector('[data-price-min-input]');
+      const maxIn = pr.querySelector('[data-price-max-input]');
+      if (minIn && parseInt(minIn.value || '0', 10) <= 0) minIn.disabled = true;
+      if (maxIn && parseInt(maxIn.value || '0', 10) >= maxLimit) maxIn.disabled = true;
+    });
+    if (drawerSort && toolbarSort) {
+      drawerSort.addEventListener('change', () => { toolbarSort.value = drawerSort.value; });
+    }
+  }
+
+  document.querySelectorAll('[data-price-range]').forEach(wrap => {
+    const maxLimit = Math.max(1, parseInt(wrap.dataset.max || '100000', 10));
+    const minRange = wrap.querySelector('[data-range-min]');
+    const maxRange = wrap.querySelector('[data-range-max]');
+    const minInput = wrap.querySelector('[data-price-min-input]');
+    const maxInput = wrap.querySelector('[data-price-max-input]');
+    const fill = wrap.querySelector('[data-range-fill]');
+    if (!minRange || !maxRange || !minInput || !maxInput || !fill) return;
+
+    function syncVisual(minVal, maxVal) {
+      const lo = Math.max(0, Math.min(minVal, maxVal));
+      const hi = Math.min(maxLimit, Math.max(minVal, maxVal));
+      minRange.value = lo;
+      maxRange.value = hi;
+      minInput.value = lo;
+      maxInput.value = hi;
+      const leftPct = (lo / maxLimit) * 100;
+      const rightPct = 100 - (hi / maxLimit) * 100;
+      fill.style.left = `${leftPct}%`;
+      fill.style.right = `${rightPct}%`;
+    }
+
+    minRange.addEventListener('input', () => {
+      const v = Math.min(parseInt(minRange.value, 10), parseInt(maxRange.value, 10));
+      syncVisual(v, parseInt(maxRange.value, 10));
+      previewFilterCount();
+    });
+    maxRange.addEventListener('input', () => {
+      const v = Math.max(parseInt(maxRange.value, 10), parseInt(minRange.value, 10));
+      syncVisual(parseInt(minRange.value, 10), v);
+      previewFilterCount();
+    });
+    minInput.addEventListener('input', () => {
+      const v = Math.max(0, Math.min(parseInt(minInput.value || '0', 10), parseInt(maxInput.value || maxLimit, 10)));
+      syncVisual(v, parseInt(maxInput.value || maxLimit, 10));
+      previewFilterCount();
+    });
+    maxInput.addEventListener('input', () => {
+      const v = Math.min(maxLimit, Math.max(parseInt(maxInput.value || maxLimit, 10), parseInt(minInput.value || '0', 10)));
+      syncVisual(parseInt(minInput.value || '0', 10), v);
+      previewFilterCount();
+    });
+
+    syncVisual(parseInt(minRange.value || '0', 10), parseInt(maxRange.value || maxLimit, 10));
   });
 
   /* ------------------------------------------------------------------------
