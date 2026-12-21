@@ -1,17 +1,19 @@
 <section class="ca-section" data-scrub-statement>
   <div class="page-width ca-statement">
-    {%- assign pill1 = section.settings.pill_image_1 | default: collections['soulitaire'].products.first.featured_image -%}
-    {%- assign pill2 = section.settings.pill_image_2 | default: collections['engagement'].products.first.featured_image -%}
     <p class="ca-statement__text">
       {{ section.settings.part_1 | default: 'We craft' }}
-      {%- if pill1 -%}
-        <img class="ca-statement__pill" src="{{ pill1 | image_url: width: 300 }}" alt="" loading="lazy">
+      {%- if section.settings.pill_image_1 != blank -%}
+        <img class="ca-statement__pill" src="{{ section.settings.pill_image_1 | image_url: width: 300 }}" alt="" loading="lazy">
+      {%- else -%}
+        <img class="ca-statement__pill" src="{{ 'ca-split-sunlit.jpg' | asset_url }}" alt="" loading="lazy">
       {%- endif -%}
       {{ section.settings.part_2 | default: 'meaningful fine jewellery that celebrates heritage, brilliance, and the beauty of' }}
-      {%- if pill2 -%}
-        <img class="ca-statement__pill" src="{{ pill2 | image_url: width: 300 }}" alt="" loading="lazy">
+      {%- if section.settings.pill_image_2 != blank -%}
+        <img class="ca-statement__pill" src="{{ section.settings.pill_image_2 | image_url: width: 300 }}" alt="" loading="lazy">
+      {%- else -%}
+        <img class="ca-statement__pill" src="{{ 'ca-split-sculpted.jpg' | asset_url }}" alt="" loading="lazy">
       {%- endif -%}
-      {{ section.settings.part_3 | default: 'certified natural diamonds & hallmarked gold.' }}
+      {{ section.settings.part_3 | default: 'certified natural diamonds & BIS hallmarked gold.' }}
     </p>
     {%- if section.settings.link_label != blank -%}
       <a href="{{ section.settings.link_url | default: '/pages/about-us' }}" class="ca-link-underline">

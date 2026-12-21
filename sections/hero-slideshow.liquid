@@ -7,12 +7,11 @@
         {%- elsif block.settings.image != blank -%}
           <img src="{{ block.settings.image | image_url: width: 2200 }}" alt="{{ block.settings.heading | strip_html | escape }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
         {%- else -%}
-          {%- assign fallback_prod = collections['all-jewellery'].products[forloop.index0] -%}
-          {%- if fallback_prod.featured_image -%}
-            <img src="{{ fallback_prod.featured_image | image_url: width: 2000 }}" alt="{{ block.settings.heading | strip_html | escape }}" style="filter: brightness(0.65);">
-          {%- else -%}
-            <div style="width:100%; height:100%; background: radial-gradient(circle at 70% 45%, #3d342b 0%, #1C1B1A 75%);"></div>
+          {%- assign default_hero_asset = 'ca-hero-1.jpg' -%}
+          {%- if forloop.index == 2 -%}{%- assign default_hero_asset = 'ca-hero-2.jpg' -%}
+          {%- elsif forloop.index == 3 -%}{%- assign default_hero_asset = 'ca-hero-3.jpg' -%}
           {%- endif -%}
+          <img src="{{ default_hero_asset | asset_url }}" alt="{{ block.settings.heading | strip_html | escape }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
         {%- endif -%}
         <div class="ca-hero__overlay"></div>
       </div>

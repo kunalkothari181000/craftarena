@@ -1,9 +1,10 @@
 <section class="ca-section ca-reveal" data-shop-look>
   <div class="page-width ca-look">
     <div class="ca-look__media">
-      {%- assign look_img = section.settings.image | default: collections['ladies-ring'].products.first.featured_image -%}
-      {%- if look_img -%}
-        <img src="{{ look_img | image_url: width: 1200 }}" alt="{{ section.settings.heading | escape }}" loading="lazy">
+      {%- if section.settings.image != blank -%}
+        <img src="{{ section.settings.image | image_url: width: 1200 }}" alt="{{ section.settings.heading | escape }}" loading="lazy">
+      {%- else -%}
+        <img src="{{ 'ca-review-lifestyle.jpg' | asset_url }}" alt="{{ section.settings.heading | escape }}" style="object-position: 72% center;" loading="lazy">
       {%- endif -%}
 
       {%- for block in section.blocks -%}

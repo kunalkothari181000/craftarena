@@ -1,10 +1,13 @@
 <section class="ca-split-2 ca-reveal">
   {%- for block in section.blocks -%}
     {%- assign col = block.settings.collection -%}
-    {%- assign img = block.settings.image | default: col.image | default: col.products.first.featured_image -%}
+    {%- assign default_split = 'ca-split-sunlit.jpg' -%}
+    {%- if forloop.index == 2 -%}{%- assign default_split = 'ca-split-sculpted.jpg' -%}{%- endif -%}
     <a href="{{ block.settings.link | default: col.url | default: '/collections/all-jewellery' }}" class="ca-split-card" {{ block.shopify_attributes }}>
-      {%- if img -%}
-        <img src="{{ img | image_url: width: 1300 }}" alt="{{ block.settings.heading | strip_html | escape }}" loading="lazy">
+      {%- if block.settings.image != blank -%}
+        <img src="{{ block.settings.image | image_url: width: 1300 }}" alt="{{ block.settings.heading | strip_html | escape }}" loading="lazy">
+      {%- else -%}
+        <img src="{{ default_split | asset_url }}" alt="{{ block.settings.heading | strip_html | escape }}" loading="lazy">
       {%- endif -%}
       <div class="ca-split-card__content">
         {%- if block.settings.eyebrow != blank -%}

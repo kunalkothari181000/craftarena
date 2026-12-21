@@ -1,13 +1,9 @@
 <section class="ca-floating-band ca-reveal">
   {%- if section.settings.bg_image != blank -%}
     <img class="ca-floating-band__bg" src="{{ section.settings.bg_image | image_url: width: 2200 }}" alt="" loading="lazy">
+  {%- else -%}
+    <img class="ca-floating-band__bg" src="{{ 'ca-botanical-bg.jpg' | asset_url }}" alt="" loading="lazy">
   {%- endif -%}
-
-  {%- assign sol_prods = collections['soulitaire'].products -%}
-  {%- assign left_img = section.settings.left_image | default: sol_prods[0].featured_image -%}
-  {%- assign before_img = section.settings.before_image | default: sol_prods[1].featured_image | default: sol_prods[0].featured_image -%}
-  {%- assign after_img = section.settings.after_image | default: sol_prods[2].featured_image | default: sol_prods[0].images[1] -%}
-  {%- assign right_img = section.settings.right_image | default: sol_prods[3].featured_image | default: sol_prods[0].featured_image -%}
 
   <div class="page-width">
     <div class="ca-floating-box">
@@ -17,26 +13,38 @@
 
       <div class="ca-compare-layout">
         <div class="ca-compare-side">
-          {%- if left_img -%}<img src="{{ left_img | image_url: width: 600 }}" alt="{{ section.settings.left_title }}" loading="lazy">{%- endif -%}
+          {%- if section.settings.left_image != blank -%}
+            <img src="{{ section.settings.left_image | image_url: width: 600 }}" alt="{{ section.settings.left_title }}" loading="lazy">
+          {%- else -%}
+            <img src="{{ 'ca-editorial-solitaire.jpg' | asset_url }}" alt="{{ section.settings.left_title | default: 'Effortless Daily Wear' }}" loading="lazy">
+          {%- endif -%}
           <h3 class="h4">{{ section.settings.left_title | default: 'Effortless Daily Wear' }}</h3>
         </div>
 
         <div class="ca-compare-slider" data-compare-slider>
-          {%- if before_img -%}
-            <img class="ca-compare-slider__img" src="{{ before_img | image_url: width: 1100 }}" alt="{{ section.settings.before_label }}" loading="lazy">
+          {%- if section.settings.before_image != blank -%}
+            <img class="ca-compare-slider__img" src="{{ section.settings.before_image | image_url: width: 1100 }}" alt="{{ section.settings.before_label }}" loading="lazy">
+          {%- else -%}
+            <img class="ca-compare-slider__img" src="{{ 'ca-solitaire-macro.jpg' | asset_url }}" alt="{{ section.settings.before_label | default: '18K Yellow Gold' }}" style="filter: hue-rotate(18deg) saturate(1.25) brightness(1.02);" loading="lazy">
           {%- endif -%}
-          {%- if after_img -%}
-            <img class="ca-compare-slider__img ca-compare-slider__after" src="{{ after_img | image_url: width: 1100 }}" alt="{{ section.settings.after_label }}" loading="lazy" style="filter: saturate(0.75) brightness(1.06);">
+          {%- if section.settings.after_image != blank -%}
+            <img class="ca-compare-slider__img ca-compare-slider__after" src="{{ section.settings.after_image | image_url: width: 1100 }}" alt="{{ section.settings.after_label }}" loading="lazy">
+          {%- else -%}
+            <img class="ca-compare-slider__img ca-compare-slider__after" src="{{ 'ca-solitaire-macro.jpg' | asset_url }}" alt="{{ section.settings.after_label | default: '18K Rose Gold' }}" loading="lazy">
           {%- endif -%}
           <div class="ca-compare-slider__line"></div>
           <div class="ca-compare-slider__handle">|||</div>
-          <span class="ca-compare-label ca-compare-label--left">{{ section.settings.before_label | default: 'Yellow Gold' }}</span>
-          <span class="ca-compare-label ca-compare-label--right">{{ section.settings.after_label | default: 'Rose / White Gold' }}</span>
+          <span class="ca-compare-label ca-compare-label--left">{{ section.settings.before_label | default: '18K Yellow Gold' }}</span>
+          <span class="ca-compare-label ca-compare-label--right">{{ section.settings.after_label | default: '18K Rose Gold' }}</span>
           <input type="range" min="5" max="95" value="50" class="ca-compare-slider__range" aria-label="Compare metal finishes">
         </div>
 
         <div class="ca-compare-side">
-          {%- if right_img -%}<img src="{{ right_img | image_url: width: 600 }}" alt="{{ section.settings.right_title }}" loading="lazy">{%- endif -%}
+          {%- if section.settings.right_image != blank -%}
+            <img src="{{ section.settings.right_image | image_url: width: 600 }}" alt="{{ section.settings.right_title }}" loading="lazy">
+          {%- else -%}
+            <img src="{{ 'ca-split-sunlit.jpg' | asset_url }}" alt="{{ section.settings.right_title | default: 'Captured in Light' }}" loading="lazy">
+          {%- endif -%}
           <h3 class="h4">{{ section.settings.right_title | default: 'Captured in Light' }}</h3>
         </div>
       </div>

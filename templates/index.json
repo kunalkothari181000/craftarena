@@ -6,26 +6,26 @@
         "slide_1": {
           "type": "slide",
           "settings": {
-            "eyebrow": "THE NEW COLLECTION",
-            "heading": "The Art of Being Beautifully <em>Seen</em>",
-            "button_label": "SHOP NOW",
-            "button_link": "/collections/all-jewellery"
+            "eyebrow": "THE SOLITAIRE ATELIER",
+            "heading": "The Art of Effortless <em>Radiance</em>",
+            "button_label": "EXPLORE SOLITAIRES",
+            "button_link": "/collections/soulitaire"
           }
         },
         "slide_2": {
           "type": "slide",
           "settings": {
-            "eyebrow": "LUXURY ESSENTIALS",
-            "heading": "Shine with Effortless <em>Elegance</em>",
-            "button_label": "EXPLORE SOLITAIRES",
-            "button_link": "/collections/soulitaire"
+            "eyebrow": "18K & 14K HALLMARKED GOLD",
+            "heading": "Sculpted for Every <em>Chapter</em>",
+            "button_label": "SHOP LADIES RINGS",
+            "button_link": "/collections/ladies-ring"
           }
         },
         "slide_3": {
           "type": "slide",
           "settings": {
-            "eyebrow": "ENDURING CRAFT",
-            "heading": "Memories Set in <em>Diamonds</em>",
+            "eyebrow": "NATURAL VVS E-F DIAMONDS",
+            "heading": "Promises Set in <em>Light</em>",
             "button_label": "SHOP ENGAGEMENT",
             "button_link": "/collections/engagement"
           }
@@ -43,88 +43,148 @@
         "c4": { "type": "collection_circle", "settings": { "collection": "engagement", "title": "Engagement" } },
         "c5": { "type": "collection_circle", "settings": { "collection": "daily-wear", "title": "Daily Wear" } },
         "c6": { "type": "collection_circle", "settings": { "collection": "cocktail", "title": "Cocktail" } },
-        "c7": { "type": "collection_circle", "settings": { "collection": "band", "title": "Bands" } }
+        "c7": { "type": "collection_circle", "settings": { "collection": "toi-et-moi", "title": "Toi Et Moi" } },
+        "c8": { "type": "collection_circle", "settings": { "collection": "astrological", "title": "Astrological" } }
       },
-      "block_order": ["c1", "c2", "c3", "c4", "c5", "c6", "c7"]
+      "block_order": ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"]
     },
     "statement": {
       "type": "scrub-statement",
-      "settings": {}
+      "settings": {
+        "part_1": "At CraftArena Jewels, we sculpt",
+        "part_2": "heirloom diamond rings that honor tradition, precision, and the brilliance of",
+        "part_3": "BIS hallmarked gold & natural VVS diamonds.",
+        "link_label": "DISCOVER OUR ATELIER",
+        "link_url": "/pages/about-us"
+      }
     },
     "editorial_3": {
       "type": "editorial-banners",
       "blocks": {
-        "b1": { "type": "banner", "settings": { "collection": "soulitaire", "eyebrow": "SIGNATURE EDIT", "heading": "Most Coveted" } },
-        "b2": { "type": "banner", "settings": { "collection": "engagement", "eyebrow": "NATURAL BRILLIANCE", "heading": "Timeless Diamonds" } },
-        "b3": { "type": "banner", "settings": { "collection": "ladies-ring", "eyebrow": "SCULPTURAL GOLD", "heading": "Modern Rings" } }
+        "b1": { "type": "banner", "settings": { "collection": "soulitaire", "eyebrow": "SIGNATURE SOLITAIRES", "heading": "Most Coveted", "button_label": "SHOP SOLITAIRES" } },
+        "b2": { "type": "banner", "settings": { "collection": "engagement", "eyebrow": "BRIDAL & TOI ET MOI", "heading": "Timeless Diamonds", "button_label": "SHOP ENGAGEMENT" } },
+        "b3": { "type": "banner", "settings": { "collection": "gents-ring", "eyebrow": "GENTS ATELIER", "heading": "Sculpted in Gold", "button_label": "SHOP GENTS RINGS" } }
       },
       "block_order": ["b1", "b2", "b3"]
     },
     "product_tabs": {
       "type": "product-tabs",
       "blocks": {
-        "t1": { "type": "tab", "settings": { "tab_title": "Trending Now", "collection": "soulitaire" } },
-        "t2": { "type": "tab", "settings": { "tab_title": "New Arrivals", "collection": "engagement" } },
-        "t3": { "type": "tab", "settings": { "tab_title": "Best Sellers", "collection": "daily-wear" } }
+        "t1": { "type": "tab", "settings": { "tab_title": "Solitaires", "collection": "soulitaire" } },
+        "t2": { "type": "tab", "settings": { "tab_title": "Cocktail", "collection": "cocktail" } },
+        "t3": { "type": "tab", "settings": { "tab_title": "Engagement", "collection": "engagement" } },
+        "t4": { "type": "tab", "settings": { "tab_title": "Gents Rings", "collection": "gents-ring" } }
       },
-      "block_order": ["t1", "t2", "t3"],
-      "settings": { "products_limit": 8 }
+      "block_order": ["t1", "t2", "t3", "t4"],
+      "settings": {
+        "products_limit": 8,
+        "view_all_label": "VIEW ALL 67 DESIGNS",
+        "view_all_link": "/collections/all-jewellery"
+      }
     },
     "crown": {
       "type": "crown-showcase",
-      "settings": { "collection": "soulitaire" }
+      "settings": {
+        "eyebrow": "HIGH JEWELLERY",
+        "heading": "The Crown <em>Solitaires</em>",
+        "collection": "cocktail"
+      }
     },
     "press": {
       "type": "press-quotes",
       "blocks": {
-        "p1": { "type": "press_quote", "settings": { "publication": "VOGUE", "quote": "Modern heirloom rings crafted with extraordinary diamond brilliance and effortless daily wearability." } },
-        "p2": { "type": "press_quote", "settings": { "publication": "BAZAAR", "quote": "CraftArena Jewels brings fine studio craftsmanship to contemporary solitaires and sculptural gold." } },
-        "p3": { "type": "press_quote", "settings": { "publication": "ELLE", "quote": "Every piece feels intimate, architectural, and designed to be treasured across generations." } }
+        "p1": { "type": "press_quote", "settings": { "publication": "VOGUE INDIA", "quote": "Architectural goldwork paired with VVS E-F natural diamonds — CraftArena Jewels redefines contemporary heirloom rings." } },
+        "p2": { "type": "press_quote", "settings": { "publication": "HARPER'S BAZAAR", "quote": "From luminous solitaires to sculptural gents signets, every piece balances ceremonial grandeur with effortless wearability." } },
+        "p3": { "type": "press_quote", "settings": { "publication": "ELLE INDIA", "quote": "Transparent live-gold pricing and meticulous micro-setting make CraftArena a standout in modern Indian fine jewellery." } }
       },
       "block_order": ["p1", "p2", "p3"]
     },
     "essentials": {
       "type": "floating-essentials",
-      "settings": { "collection": "daily-wear" }
+      "settings": {
+        "eyebrow": "EFFORTLESS FINE GOLD",
+        "heading": "The Everyday <em>Essentials</em>",
+        "subtext": "Delicate diamond bands and luminous daily-wear rings cast in certified 18K & 14K Yellow, Rose, and White Gold.",
+        "collection": "daily-wear",
+        "button_label": "EXPLORE DAILY WEAR",
+        "button_link": "/collections/daily-wear"
+      }
     },
     "solitaire": {
       "type": "solitaire-compare",
-      "settings": {}
+      "settings": {
+        "heading": "The Art of the <em>Solitaire</em>",
+        "left_title": "Effortless Daily Wear",
+        "before_label": "18K Yellow Gold",
+        "after_label": "18K Rose Gold",
+        "right_title": "Captured in Light",
+        "story_eyebrow": "THE ATELIER",
+        "story_text": "Every CraftArena solitaire is curated in 18K and 14K BIS hallmarked gold across warm Yellow, blush Rose, and crisp White finishes — letting you tailor both metal and diamond clarity (VVS E-F or SI I-J) to your personal signature.",
+        "craft_eyebrow": "CERTIFICATION",
+        "craft_text": "Synchronized directly with our jewellery ERP master records, every ring arrives with verified gross weight, net gold weight, HSN 71131910 GST invoice, and certified natural diamond grading.",
+        "button_label": "EXPLORE THE SOULITAIRE EDIT",
+        "button_link": "/collections/soulitaire"
+      }
     },
     "shop_look": {
       "type": "shop-the-look",
+      "settings": {
+        "eyebrow": "CURATED STACKING",
+        "heading": "Shop the Look"
+      },
       "blocks": {
-        "h1": { "type": "hotspot", "settings": { "pos_x": 42, "pos_y": 38 } },
-        "h2": { "type": "hotspot", "settings": { "pos_x": 58, "pos_y": 54 } },
-        "h3": { "type": "hotspot", "settings": { "pos_x": 35, "pos_y": 68 } }
+        "h1": { "type": "hotspot", "settings": { "product": "craftarena-jewels-ladies-ring-cj5954slr", "pos_x": 76, "pos_y": 69 } },
+        "h2": { "type": "hotspot", "settings": { "product": "craftarena-jewels-ladies-ring-cj5996slr", "pos_x": 74, "pos_y": 76 } },
+        "h3": { "type": "hotspot", "settings": { "product": "craftarena-jewels-ladies-ring-cj6045slr", "pos_x": 72, "pos_y": 85 } }
       },
       "block_order": ["h1", "h2", "h3"]
     },
     "split_2": {
       "type": "split-banners",
       "blocks": {
-        "s1": { "type": "split_banner", "settings": { "collection": "soulitaire", "eyebrow": "RADIANT CUTS", "heading": "Sunlit <em>Solitaires</em>" } },
-        "s2": { "type": "split_banner", "settings": { "collection": "cocktail", "eyebrow": "ARTISANAL SHAPES", "heading": "Sculpted <em>Silhouettes</em>" } }
+        "s1": { "type": "split_banner", "settings": { "collection": "soulitaire", "eyebrow": "VVS E-F BRILLIANCE", "heading": "Sunlit <em>Solitaires</em>", "button_label": "SHOP NOW" } },
+        "s2": { "type": "split_banner", "settings": { "collection": "cocktail", "eyebrow": "EVENING STATEMENTS", "heading": "Sculpted <em>Cocktail</em>", "button_label": "SHOP NOW" } }
       },
       "block_order": ["s1", "s2"]
     },
     "parallax": {
       "type": "parallax-gallery",
+      "settings": {
+        "statement": "Crafted for life's most radiant milestones, designed to be worn effortlessly every day"
+      },
       "blocks": {
-        "g1": { "type": "photo" },
-        "g2": { "type": "photo" },
-        "g3": { "type": "photo" },
-        "g4": { "type": "photo" },
-        "g5": { "type": "photo" },
-        "g6": { "type": "photo" }
+        "g1": { "type": "photo", "settings": { "link": "/collections/soulitaire" } },
+        "g2": { "type": "photo", "settings": { "link": "/collections/gents-ring" } },
+        "g3": { "type": "photo", "settings": { "link": "/collections/daily-wear" } },
+        "g4": { "type": "photo", "settings": { "link": "/collections/engagement" } },
+        "g5": { "type": "photo", "settings": { "link": "/collections/cocktail" } },
+        "g6": { "type": "photo", "settings": { "link": "/collections/toi-et-moi" } }
       },
       "block_order": ["g1", "g2", "g3", "g4", "g5", "g6"]
     },
     "reviews": {
       "type": "marquee-reviews",
+      "settings": {
+        "show_marquee": true,
+        "marquee_text": "BIS HALLMARKED 18K & 14K GOLD • NATURAL VVS E-F DIAMONDS • INSURED DOORSTEP DELIVERY • LIVE TRANSPARENT PRICING"
+      },
       "blocks": {
-        "r1": { "type": "review", "settings": { "author": "Ananya M.", "quote": "The diamond brilliance and finish exceeded every expectation. It feels lightweight yet unmistakably luxurious." } },
-        "r2": { "type": "review", "settings": { "author": "Rohan K.", "quote": "Transparent weight and diamond specifications made choosing our engagement solitaire effortless." } }
+        "r1": {
+          "type": "review",
+          "settings": {
+            "product": "craftarena-jewels-ladies-ring-cj5954slr",
+            "author": "Aanya Sharma",
+            "quote": "The fire in the VVS solitaire is extraordinary in natural sunlight. Seeing exact gold weight and diamond clarity right on the page gave me complete confidence."
+          }
+        },
+        "r2": {
+          "type": "review",
+          "settings": {
+            "product": "craftarena-jewels-gents-ring-cj3247sgr-b",
+            "author": "Vikramaditya Mehta",
+            "quote": "Finding an understated, architectural 18K gold gents ring is rare. The weight, balance, and bespoke packaging felt truly world-class."
+          }
+        }
       },
       "block_order": ["r1", "r2"]
     },
@@ -134,22 +194,31 @@
         "hc1": { "type": "collection_item", "settings": { "collection": "soulitaire", "title": "Soulitaire" } },
         "hc2": { "type": "collection_item", "settings": { "collection": "engagement", "title": "Engagement" } },
         "hc3": { "type": "collection_item", "settings": { "collection": "cocktail", "title": "Cocktail" } },
-        "hc4": { "type": "collection_item", "settings": { "collection": "toi-et-moi", "title": "Toi Et Moi" } },
-        "hc5": { "type": "collection_item", "settings": { "collection": "astrological", "title": "Astrological" } }
+        "hc4": { "type": "collection_item", "settings": { "collection": "gents-ring", "title": "Gents Rings" } },
+        "hc5": { "type": "collection_item", "settings": { "collection": "toi-et-moi", "title": "Toi Et Moi" } }
       },
       "block_order": ["hc1", "hc2", "hc3", "hc4", "hc5"]
     },
     "journal": {
       "type": "journal-carousel",
+      "settings": {
+        "eyebrow": "THE JOURNAL",
+        "heading": "Stories & Craftsmanship"
+      },
       "blocks": {
-        "j1": { "type": "story", "settings": { "title": "Understanding VVS Natural Diamonds & Brilliance", "meta": "Diamond Guide • CraftArena" } },
-        "j2": { "type": "story", "settings": { "title": "18K vs 14K Hallmarked Gold: Choosing Your Setting", "meta": "Metal Craft • CraftArena" } },
-        "j3": { "type": "story", "settings": { "title": "How to Care for Fine Studded Rings at Home", "meta": "Jewellery Care • CraftArena" } }
+        "j1": { "type": "story", "settings": { "title": "VVS E-F vs SI I-J: Choosing Your Ideal Natural Diamond", "meta": "Diamond Guide • CraftArena Atelier", "link": "/pages/about-us" } },
+        "j2": { "type": "story", "settings": { "title": "18K Yellow Gold vs 18K Rose Gold: Finding Your Tone", "meta": "Metal Craft • CraftArena Atelier", "link": "/collections/soulitaire" } },
+        "j3": { "type": "story", "settings": { "title": "The Meaning Behind Toi Et Moi & Engagement Rings", "meta": "Bridal Edit • CraftArena Atelier", "link": "/collections/toi-et-moi" } }
       },
       "block_order": ["j1", "j2", "j3"]
     },
     "social": {
       "type": "social-strip",
+      "settings": {
+        "eyebrow": "JOIN THE ATELIER",
+        "heading_prefix": "Follow us on Instagram",
+        "handle": "@CRAFTARENAJEWELS"
+      },
       "blocks": {
         "so1": { "type": "image" },
         "so2": { "type": "image" },
@@ -164,10 +233,10 @@
     "trust": {
       "type": "trust-bar",
       "blocks": {
-        "tr1": { "type": "pillar", "settings": { "icon": "shield", "title": "BIS Hallmarked", "subtitle": "Certified 18K & 14K purity guarantee" } },
-        "tr2": { "type": "pillar", "settings": { "icon": "return", "title": "Insured Delivery", "subtitle": "Complimentary doorstep transit insurance" } },
-        "tr3": { "type": "pillar", "settings": { "icon": "diamond", "title": "Natural Diamonds", "subtitle": "Ethically sourced & lab-certified stones" } },
-        "tr4": { "type": "pillar", "settings": { "icon": "percent", "title": "Transparent Pricing", "subtitle": "Live ERP gold & diamond rate breakup" } }
+        "tr1": { "type": "pillar", "settings": { "icon": "shield", "title": "BIS Hallmarked", "subtitle": "Certified 18K & 14K gold purity guarantee" } },
+        "tr2": { "type": "pillar", "settings": { "icon": "return", "title": "Insured Shipping", "subtitle": "100% complimentary transit insurance" } },
+        "tr3": { "type": "pillar", "settings": { "icon": "diamond", "title": "Natural Diamonds", "subtitle": "Certified VVS E-F & SI I-J natural stones" } },
+        "tr4": { "type": "pillar", "settings": { "icon": "percent", "title": "Live ERP Pricing", "subtitle": "Transparent real-time bullion & stone rates" } }
       },
       "block_order": ["tr1", "tr2", "tr3", "tr4"]
     }

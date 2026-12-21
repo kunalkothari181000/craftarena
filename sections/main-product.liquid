@@ -1,4 +1,12 @@
 {%- assign current_variant = product.selected_or_first_available_variant -%}
+{%- if product.selected_variant == nil and current_variant.price == 0 -%}
+  {%- for v in product.variants -%}
+    {%- if v.price > 0 -%}
+      {%- assign current_variant = v -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
 
 <section class="ca-section ca-section--tight" data-pdp-root>
   <div class="page-width">

@@ -1,6 +1,8 @@
 <section class="ca-floating-band ca-reveal">
   {%- if section.settings.bg_image != blank -%}
     <img class="ca-floating-band__bg" src="{{ section.settings.bg_image | image_url: width: 2200 }}" alt="" loading="lazy">
+  {%- else -%}
+    <img class="ca-floating-band__bg" src="{{ 'ca-botanical-bg.jpg' | asset_url }}" alt="" loading="lazy">
   {%- endif -%}
 
   <div class="page-width">

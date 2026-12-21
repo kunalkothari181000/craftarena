@@ -1,9 +1,11 @@
 <section class="ca-hover-cols" data-hover-cols>
+  {%- assign hc_imgs = 'ca-split-sunlit.jpg,ca-editorial-engagement.jpg,ca-split-sculpted.jpg,ca-editorial-gents.jpg,ca-hero-3.jpg' | split: ',' -%}
   {%- for block in section.blocks -%}
     {%- assign col = block.settings.collection -%}
-    {%- assign bg = block.settings.bg_image | default: col.image | default: col.products.first.featured_image -%}
-    {%- if bg -%}
-      <img class="ca-hover-cols__bg {% if forloop.first %}is-active{% endif %}" src="{{ bg | image_url: width: 1800 }}" alt="" data-hover-col-bg="{{ forloop.index0 }}" loading="lazy">
+    {%- if block.settings.bg_image != blank -%}
+      <img class="ca-hover-cols__bg {% if forloop.first %}is-active{% endif %}" src="{{ block.settings.bg_image | image_url: width: 1800 }}" alt="" data-hover-col-bg="{{ forloop.index0 }}" loading="lazy">
+    {%- else -%}
+      <img class="ca-hover-cols__bg {% if forloop.first %}is-active{% endif %}" src="{{ hc_imgs[forloop.index0] | default: 'ca-hero-3.jpg' | asset_url }}" alt="" data-hover-col-bg="{{ forloop.index0 }}" loading="lazy">
     {%- endif -%}
   {%- endfor -%}
 

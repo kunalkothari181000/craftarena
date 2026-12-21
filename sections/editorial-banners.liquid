@@ -1,10 +1,15 @@
 <section class="ca-editorial-3 ca-reveal">
   {%- for block in section.blocks -%}
     {%- assign col = block.settings.collection -%}
-    {%- assign bg = block.settings.image | default: col.image | default: col.products.first.featured_image -%}
+    {%- assign default_ed = 'ca-editorial-solitaire.jpg' -%}
+    {%- if forloop.index == 2 -%}{%- assign default_ed = 'ca-editorial-engagement.jpg' -%}
+    {%- elsif forloop.index == 3 -%}{%- assign default_ed = 'ca-editorial-gents.jpg' -%}
+    {%- endif -%}
     <a href="{{ block.settings.link | default: col.url | default: '/collections/all-jewellery' }}" class="ca-editorial-card" {{ block.shopify_attributes }}>
-      {%- if bg -%}
-        <img class="ca-editorial-card__bg" src="{{ bg | image_url: width: 1100 }}" alt="{{ block.settings.heading | escape }}" loading="lazy">
+      {%- if block.settings.image != blank -%}
+        <img class="ca-editorial-card__bg" src="{{ block.settings.image | image_url: width: 1100 }}" alt="{{ block.settings.heading | escape }}" loading="lazy">
+      {%- else -%}
+        <img class="ca-editorial-card__bg" src="{{ default_ed | asset_url }}" alt="{{ block.settings.heading | escape }}" loading="lazy">
       {%- endif -%}
       <div class="ca-editorial-card__shade"></div>
       <div class="ca-editorial-card__top">

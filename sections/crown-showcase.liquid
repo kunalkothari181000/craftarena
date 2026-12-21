@@ -3,6 +3,8 @@
     <div class="ca-crown__bg">{{ section.settings.bg_video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true }}</div>
   {%- elsif section.settings.bg_image != blank -%}
     <img class="ca-crown__bg" src="{{ section.settings.bg_image | image_url: width: 2000 }}" alt="" loading="lazy">
+  {%- else -%}
+    <img class="ca-crown__bg" src="{{ 'ca-crown-bg.jpg' | asset_url }}" alt="" loading="lazy">
   {%- endif -%}
 
   <div class="page-width ca-crown__inner">

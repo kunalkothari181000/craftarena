@@ -1,21 +1,34 @@
 {%- comment -%}
-  Renders a luxury jewellery product card matching Elvara architecture.
-  Parameters: product (Product object), badge_text (optional string)
+  Luxury jewellery product card with smart non-zero variant pricing & metal color swatches.
 {%- endcomment -%}
 {%- assign first_var = product.selected_or_first_available_variant -%}
+{%- assign min_nonzero_price = 0 -%}
+{%- assign priced_var = nil -%}
+{%- for v in product.variants -%}
+  {%- if v.price > 0 -%}
+    {%- if priced_var == nil -%}{%- assign priced_var = v -%}{%- endif -%}
+    {%- if min_nonzero_price == 0 or v.price < min_nonzero_price -%}
+      {%- assign min_nonzero_price = v.price -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if priced_var != nil -%}{%- assign first_var = priced_var -%}{%- endif -%}
+
 {%- assign primary_img = product.featured_image -%}
 {%- assign secondary_img = product.images[1] -%}
 
 <article class="ca-card">
   <div class="ca-card__media">
-    {%- if product.compare_at_price > product.price -%}
+    {%- if first_var.compare_at_price > first_var.price and first_var.price > 0 -%}
       <span class="ca-card__badge ca-card__badge--sale">Sale</span>
     {%- elsif badge_text != blank -%}
       <span class="ca-card__badge">{{ badge_text }}</span>
     {%- elsif product.tags contains 'Collection: Soulitaire' -%}
       <span class="ca-card__badge">Signature</span>
     {%- elsif product.tags contains 'Subcategory: Engagement' -%}
-      <span class="ca-card__badge">New Edition</span>
+      <span class="ca-card__badge">Bridal Edit</span>
+    {%- elsif product.tags contains 'Subcategory: Cocktail' -%}
+      <span class="ca-card__badge">Atelier</span>
     {%- endif -%}
 
     <button type="button" class="ca-card__quickview" data-quick-view="{{ product.handle }}" aria-label="{{ 'general.product.quick_view' | t }}">
@@ -47,19 +60,20 @@
   <div class="ca-card__info">
     <a href="{{ product.url }}" class="ca-card__title">{{ product.title }}</a>
     <div class="ca-card__price">
-      {%- if product.price_varies -%}
-        <span>From {{ product.price_min | money }}</span>
-      {%- elsif product.compare_at_price > product.price -%}
-        <span class="ca-card__price--sale">{{ product.price | money }}</span>
-        <span class="ca-card__price--compare">{{ product.compare_at_price | money }}</span>
-      {%- elsif product.price > 0 -%}
-        <span>{{ product.price | money }}</span>
+      {%- if min_nonzero_price > 0 -%}
+        {%- if product.variants.size > 1 -%}
+          <span>From {{ min_nonzero_price | money }}</span>
+        {%- elsif first_var.compare_at_price > first_var.price -%}
+          <span class="ca-card__price--sale">{{ first_var.price | money }}</span>
+          <span class="ca-card__price--compare">{{ first_var.compare_at_price | money }}</span>
+        {%- else -%}
+          <span>{{ min_nonzero_price | money }}</span>
+        {%- endif -%}
       {%- else -%}
         <span style="opacity:0.65;">Price on Request</span>
       {%- endif -%}
     </div>
 
-    {%- comment -%} Horizontal Flat Rectangular Metal Color Swatches {%- endcomment -%}
     {%- assign color_option = nil -%}
     {%- for opt in product.options_with_values -%}
       {%- assign opt_down = opt.name | downcase -%}

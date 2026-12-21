@@ -107,8 +107,11 @@
             {%- for product in collection.products -%}
               {%- if section.settings.show_promo_card and forloop.index == section.settings.promo_position -%}
                 <a href="{{ section.settings.promo_link | default: '/collections/soulitaire' }}" class="ca-promo-grid-card">
-                  {%- assign promo_bg = section.settings.promo_image | default: collections['soulitaire'].products.first.featured_image -%}
-                  {%- if promo_bg -%}<img src="{{ promo_bg | image_url: width: 1000 }}" alt="" loading="lazy">{%- endif -%}
+                  {%- if section.settings.promo_image != blank -%}
+                    <img src="{{ section.settings.promo_image | image_url: width: 1000 }}" alt="" loading="lazy">
+                  {%- else -%}
+                    <img src="{{ 'ca-split-sculpted.jpg' | asset_url }}" alt="" loading="lazy">
+                  {%- endif -%}
                   <div class="ca-promo-grid-card__body">
                     <span class="ca-eyebrow">{{ section.settings.promo_eyebrow | default: 'SIGNATURE OFFER' }}</span>
                     <h3 class="h2" style="margin-bottom:1.6rem;">{{ section.settings.promo_heading | default: 'Curate Your Set' }}</h3>

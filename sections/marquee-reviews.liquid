@@ -11,24 +11,28 @@
 <section class="ca-section ca-reveal">
   <div class="page-width">
     <div class="ca-reviews-grid">
-      {%- assign fallback_prods = collections['all-jewellery'].products -%}
+      {%- assign fallback_prods = collections['soulitaire'].products -%}
+      {%- assign rev_imgs = 'ca-hero-1.jpg,ca-editorial-gents.jpg' | split: ',' -%}
       {%- for block in section.blocks -%}
         {%- assign prod = block.settings.product | default: fallback_prods[forloop.index0] -%}
-        {%- assign photo = block.settings.image | default: prod.images[1] | default: prod.featured_image -%}
         <article class="ca-review-card" {{ block.shopify_attributes }}>
           <div class="ca-review-card__media">
-            {%- if photo -%}
-              <img src="{{ photo | image_url: width: 1000 }}" alt="{{ block.settings.author | escape }}" loading="lazy">
+            {%- if block.settings.image != blank -%}
+              <img src="{{ block.settings.image | image_url: width: 1000 }}" alt="{{ block.settings.author | escape }}" loading="lazy">
+            {%- else -%}
+              <img src="{{ rev_imgs[forloop.index0] | default: 'ca-hero-1.jpg' | asset_url }}" alt="{{ block.settings.author | escape }}" loading="lazy">
             {%- endif -%}
 
             {%- if prod != blank -%}
+              {%- assign p_min = 0 -%}
+              {%- for pv in prod.variants -%}{%- if pv.price > 0 and (p_min == 0 or pv.price < p_min) -%}{%- assign p_min = pv.price -%}{%- endif -%}{%- endfor -%}
               <div class="ca-glass-pill">
                 {%- if prod.featured_image -%}
                   <img src="{{ prod.featured_image | image_url: width: 160 }}" alt="{{ prod.title | escape }}" loading="lazy">
                 {%- endif -%}
                 <div class="ca-glass-pill__info">
                   <a href="{{ prod.url }}" class="ca-glass-pill__title">{{ prod.title }}</a>
-                  <div class="ca-glass-pill__price">{{ prod.price | money }}</div>
+                  <div class="ca-glass-pill__price">{%- if p_min > 0 -%}From {{ p_min | money }}{%- else -%}Price on Request{%- endif -%}</div>
                 </div>
                 <button type="button" class="ca-glass-pill__bag" data-quick-view="{{ prod.handle }}" aria-label="Shop item">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>

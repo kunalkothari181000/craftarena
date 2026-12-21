@@ -27,12 +27,15 @@
             </article>
           {%- endfor -%}
         {%- else -%}
-          {%- assign fallback_prods = collections['all-jewellery'].products -%}
+          {%- assign j_imgs = 'ca-hero-3.jpg,ca-solitaire-macro.jpg,ca-editorial-engagement.jpg' | split: ',' -%}
           {%- for block in section.blocks -%}
-            {%- assign img = block.settings.image | default: fallback_prods[forloop.index0].featured_image -%}
             <article class="ca-journal-card" {{ block.shopify_attributes }}>
               <a href="{{ block.settings.link | default: '/pages/about-us' }}" class="ca-journal-card__img" style="display:block;">
-                {%- if img -%}<img src="{{ img | image_url: width: 800 }}" alt="{{ block.settings.title | escape }}" loading="lazy">{%- endif -%}
+                {%- if block.settings.image != blank -%}
+                  <img src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.title | escape }}" loading="lazy">
+                {%- else -%}
+                  <img src="{{ j_imgs[forloop.index0] | default: 'ca-hero-3.jpg' | asset_url }}" alt="{{ block.settings.title | escape }}" loading="lazy">
+                {%- endif -%}
               </a>
               <h3 class="h4"><a href="{{ block.settings.link | default: '/pages/about-us' }}">{{ block.settings.title }}</a></h3>
               <div class="ca-journal-card__meta">{{ block.settings.meta }}</div>

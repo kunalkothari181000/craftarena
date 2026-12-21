@@ -19,8 +19,8 @@
     <div class="ca-nl-modal__img">
       {%- if settings.popup_image != blank -%}
         <img src="{{ settings.popup_image | image_url: width: 900 }}" alt="CraftArena Jewels" loading="lazy">
-      {%- elsif collections['all-jewellery'].products.first.featured_image -%}
-        <img src="{{ collections['all-jewellery'].products.first.featured_image | image_url: width: 900 }}" alt="CraftArena Jewels" loading="lazy">
+      {%- else -%}
+        <img src="{{ 'ca-editorial-solitaire.jpg' | asset_url }}" alt="CraftArena Jewels" loading="lazy">
       {%- endif -%}
     </div>
   </div>

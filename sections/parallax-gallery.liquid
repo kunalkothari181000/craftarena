@@ -6,15 +6,18 @@
     </h2>
   </div>
 
-  {%- assign fallback_prods = collections['all-jewellery'].products -%}
+  {%- assign default_p_imgs = 'ca-editorial-solitaire.jpg,ca-editorial-gents.jpg,ca-split-sunlit.jpg,ca-editorial-engagement.jpg,ca-split-sculpted.jpg,ca-hero-3.jpg' | split: ',' -%}
   <div class="page-width ca-parallax__grid">
     <div class="ca-parallax__col">
       {%- for block in section.blocks -%}
         {%- assign mod = forloop.index0 | modulo: 3 -%}
         {%- if mod == 0 -%}
-          {%- assign img = block.settings.image | default: fallback_prods[forloop.index0].featured_image -%}
           <a href="{{ block.settings.link | default: '/collections/all-jewellery' }}" class="ca-parallax__item" {{ block.shopify_attributes }}>
-            {%- if img -%}<img src="{{ img | image_url: width: 800 }}" alt="" loading="lazy">{%- endif -%}
+            {%- if block.settings.image != blank -%}
+              <img src="{{ block.settings.image | image_url: width: 800 }}" alt="" loading="lazy">
+            {%- else -%}
+              <img src="{{ default_p_imgs[forloop.index0] | default: 'ca-editorial-solitaire.jpg' | asset_url }}" alt="" loading="lazy">
+            {%- endif -%}
           </a>
         {%- endif -%}
       {%- endfor -%}
@@ -24,9 +27,12 @@
       {%- for block in section.blocks -%}
         {%- assign mod = forloop.index0 | modulo: 3 -%}
         {%- if mod == 1 -%}
-          {%- assign img = block.settings.image | default: fallback_prods[forloop.index0].featured_image -%}
           <a href="{{ block.settings.link | default: '/collections/all-jewellery' }}" class="ca-parallax__item" {{ block.shopify_attributes }}>
-            {%- if img -%}<img src="{{ img | image_url: width: 800 }}" alt="" loading="lazy">{%- endif -%}
+            {%- if block.settings.image != blank -%}
+              <img src="{{ block.settings.image | image_url: width: 800 }}" alt="" loading="lazy">
+            {%- else -%}
+              <img src="{{ default_p_imgs[forloop.index0] | default: 'ca-editorial-gents.jpg' | asset_url }}" alt="" loading="lazy">
+            {%- endif -%}
           </a>
         {%- endif -%}
       {%- endfor -%}
@@ -36,9 +42,12 @@
       {%- for block in section.blocks -%}
         {%- assign mod = forloop.index0 | modulo: 3 -%}
         {%- if mod == 2 -%}
-          {%- assign img = block.settings.image | default: fallback_prods[forloop.index0].featured_image -%}
           <a href="{{ block.settings.link | default: '/collections/all-jewellery' }}" class="ca-parallax__item" {{ block.shopify_attributes }}>
-            {%- if img -%}<img src="{{ img | image_url: width: 800 }}" alt="" loading="lazy">{%- endif -%}
+            {%- if block.settings.image != blank -%}
+              <img src="{{ block.settings.image | image_url: width: 800 }}" alt="" loading="lazy">
+            {%- else -%}
+              <img src="{{ default_p_imgs[forloop.index0] | default: 'ca-split-sunlit.jpg' | asset_url }}" alt="" loading="lazy">
+            {%- endif -%}
           </a>
         {%- endif -%}
       {%- endfor -%}

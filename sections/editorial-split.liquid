@@ -1,8 +1,11 @@
 <section class="ca-feature-split {% if section.settings.reverse %}ca-feature-split--reverse{% endif %} ca-reveal">
   <div class="ca-feature-split__media ca-media-zoom">
-    {%- assign img = section.settings.image | default: collections['soulitaire'].products.first.featured_image -%}
-    {%- if img -%}
-      <img src="{{ img | image_url: width: 1400 }}" alt="{{ section.settings.heading | strip_html | escape }}" loading="lazy">
+    {%- if section.settings.image != blank -%}
+      <img src="{{ section.settings.image | image_url: width: 1400 }}" alt="{{ section.settings.heading | strip_html | escape }}" loading="lazy">
+    {%- elsif section.settings.reverse -%}
+      <img src="{{ 'ca-editorial-engagement.jpg' | asset_url }}" alt="{{ section.settings.heading | strip_html | escape }}" loading="lazy">
+    {%- else -%}
+      <img src="{{ 'ca-hero-3.jpg' | asset_url }}" alt="{{ section.settings.heading | strip_html | escape }}" loading="lazy">
     {%- endif -%}
   </div>
 

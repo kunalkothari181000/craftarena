@@ -150,8 +150,8 @@
       <a href="{{ section.settings.mega_promo_link | default: '/collections/soulitaire' }}" class="ca-mega__promo">
         {%- if section.settings.mega_promo_image != blank -%}
           <img src="{{ section.settings.mega_promo_image | image_url: width: 800 }}" alt="{{ section.settings.mega_promo_title }}" loading="lazy">
-        {%- elsif collections['soulitaire'].products.first.featured_image -%}
-          <img src="{{ collections['soulitaire'].products.first.featured_image | image_url: width: 800 }}" alt="Featured Collection" loading="lazy">
+        {%- else -%}
+          <img src="{{ 'ca-split-sculpted.jpg' | asset_url }}" alt="{{ section.settings.mega_promo_title | default: 'Curate Your Signature' }}" loading="lazy">
         {%- endif -%}
         <div class="ca-mega__promo-content">
           <h3>{{ section.settings.mega_promo_title | default: 'Curate Your Signature' }}</h3>
