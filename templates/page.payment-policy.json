@@ -1,0 +1,85 @@
+{
+  "sections": {
+    "policy": {
+      "type": "policy-page",
+      "settings": {
+        "eyebrow": "CRAFTARENA JEWELS • SECURE CHECKOUT",
+        "heading": "Payment <em>Policy</em>",
+        "intro": "At Craftarena Jewels, we provide a secure and seamless online payment experience to make your jewellery shopping convenient and hassle-free. All orders placed on our website must be prepaid. We do not accept Cash on Delivery (COD) payments.",
+        "updated_note": "100% Prepaid Orders • Encrypted Payment Gateway • INR Billing",
+        "show_support_box": true,
+        "support_eyebrow": "10 • PAYMENT SUPPORT",
+        "support_heading": "Craftarena Jewels — Customer Support",
+        "support_text": "For any payment-related queries, failed transactions, duplicate deductions, or refund assistance, please reach out to our support team with your transaction ID and payment reference. We appreciate your trust in Craftarena Jewels and look forward to making your jewellery shopping experience secure, seamless, and memorable.",
+        "closing_note": "Craftarena Jewels — A Legacy of Trust & Craftsmanship."
+      },
+      "blocks": {
+        "p1": {
+          "type": "clause",
+          "settings": {
+            "title": "Accepted Payment Methods",
+            "content": "<p>Customers can make payments through the following payment methods, subject to availability at checkout:</p><ul><li><strong>Credit Cards:</strong> Visa, Mastercard, RuPay, and other supported cards.</li><li><strong>Debit Cards:</strong> All major supported bank debit cards.</li><li><strong>UPI Payments:</strong> Google Pay, PhonePe, Paytm, BHIM, and other supported UPI applications.</li><li><strong>Net Banking:</strong> Payments through supported Indian banks.</li><li><strong>Digital Wallets:</strong> Supported wallets available through our payment gateway.</li><li><strong>EMI Options:</strong> Available only if enabled through our payment gateway and eligible for the transaction.</li></ul>"
+          }
+        },
+        "p2": {
+          "type": "clause",
+          "settings": {
+            "title": "100% Advance Payment – No Cash on Delivery",
+            "content": "<p>Craftarena Jewels operates on a <strong>100% prepaid order basis</strong>:</p><ul><li>Cash on Delivery (COD) is not available.</li><li>All orders must be paid in full at the time of placing the order.</li><li>Orders will be confirmed and processed only after successful payment verification.</li><li>Orders cannot be dispatched until the payment has been successfully received.</li></ul><p>This policy helps us maintain the highest standards of security, authenticity, and service for our customers.</p>"
+          }
+        },
+        "p3": {
+          "type": "clause",
+          "settings": {
+            "title": "Secure Payment Processing",
+            "content": "<p>All online transactions are processed through a secure third-party payment gateway. We use secure payment processing systems to protect customer payment information and facilitate safe transactions.</p><p>Craftarena Jewels does not store customers' complete credit or debit card details, CVV numbers, or UPI PINs on its website. Customers are advised <strong>never to share their OTP, CVV, UPI PIN, or banking passwords</strong> with anyone.</p>"
+          }
+        },
+        "p4": {
+          "type": "clause",
+          "settings": {
+            "title": "Payment Confirmation",
+            "content": "<p>Once your payment is successfully completed:</p><ul><li>An order confirmation will be sent to your registered email address.</li><li>An order confirmation notification may also be sent to your registered mobile number.</li><li>Your order will be processed after payment verification.</li></ul><p>Please ensure that your contact details are accurate while placing an order.</p>"
+          }
+        },
+        "p5": {
+          "type": "clause",
+          "settings": {
+            "title": "Failed or Pending Transactions",
+            "content": "<p>In case your payment is deducted but the order confirmation is not received:</p><ul><li>Please allow some time for the payment status to be updated.</li><li>If the order is not confirmed, contact our customer support team with your transaction ID and payment reference.</li><li>If the payment is unsuccessful, any amount debited will be refunded by the bank or payment service provider as per its applicable processing timelines.</li></ul><p>Please do not place multiple orders for the same product until the payment status has been verified.</p>"
+          }
+        },
+        "p6": {
+          "type": "clause",
+          "settings": {
+            "title": "Duplicate Payments",
+            "content": "<p>If you are charged more than once for the same order due to a technical error, please contact our customer support team with the relevant transaction details.</p><p>After verification, the excess amount will be refunded to the original payment source.</p>"
+          }
+        },
+        "p7": {
+          "type": "clause",
+          "settings": {
+            "title": "Refunds",
+            "content": "<ul><li>Approved refunds will be processed only after the applicable return, cancellation, or refund conditions have been fulfilled.</li><li>Refunds will be initiated to the original payment method used while placing the order.</li><li>The time taken for the refunded amount to reflect in your account may vary depending on your bank or payment provider.</li></ul>"
+          }
+        },
+        "p8": {
+          "type": "clause",
+          "settings": {
+            "title": "Order Cancellation",
+            "content": "<p>Orders may be cancelled subject to our Return, Exchange &amp; Refund Policy. Once an order has entered the manufacturing, customisation, or dispatch process, cancellation may not be permitted.</p><p>For customised, made-to-order, or specially manufactured jewellery, additional cancellation restrictions may apply as disclosed at the time of purchase.</p>"
+          }
+        },
+        "p9": {
+          "type": "clause",
+          "settings": {
+            "title": "Pricing and Taxes",
+            "content": "<ul><li>All product prices displayed on the website are in <strong>Indian Rupees (INR)</strong>, unless otherwise specified.</li><li>Applicable taxes, including <strong>GST</strong>, will be displayed during checkout or reflected in the final invoice.</li><li>Any applicable shipping or other charges will be communicated before the customer completes the payment.</li></ul>"
+          }
+        }
+      },
+      "block_order": ["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8", "p9"]
+    }
+  },
+  "order": ["policy"]
+}

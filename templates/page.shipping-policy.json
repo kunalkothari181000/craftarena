@@ -1,0 +1,64 @@
+{
+  "sections": {
+    "policy": {
+      "type": "policy-page",
+      "settings": {
+        "eyebrow": "CRAFTARENA JEWELS • LOGISTICS & CARE",
+        "heading": "Shipping &amp; <em>Delivery Policy</em>",
+        "intro": "Every Craftarena Jewels creation travels from our Surat atelier to your doorstep in tamper-evident packaging, backed by 100% transit insurance and verified signature delivery across serviceable PIN codes in India.",
+        "updated_note": "100% Insured Transit • Tamper-Evident Packaging • Signature Verification",
+        "show_support_box": true,
+        "support_eyebrow": "SHIPPING ASSISTANCE",
+        "support_heading": "Craftarena Jewels — Dispatch & Delivery Desk",
+        "support_text": "Need to check PIN-code serviceability, expedite a milestone gift, or track an active shipment? Contact our concierge team with your order number.",
+        "closing_note": "Craftarena Jewels — A Legacy of Trust & Craftsmanship."
+      },
+      "blocks": {
+        "s1": {
+          "type": "clause",
+          "settings": {
+            "title": "100% Insured Transit & Secure Logistics",
+            "content": "<p>Every shipment dispatched by Craftarena Jewels is <strong>100% insured during transit</strong> until it is safely delivered and signed for at your delivery address.</p><ul><li>Orders are shipped exclusively through trusted, specialised high-value jewellery logistics partners.</li><li>Each piece arrives in signature Craftarena presentation boxes sealed inside tamper-evident outer packaging along with your tax invoice and authenticity certificates.</li></ul>"
+          }
+        },
+        "s2": {
+          "type": "clause",
+          "settings": {
+            "title": "Processing & Dispatch Timelines",
+            "content": "<p>Because every piece undergoes rigorous multi-stage quality verification before dispatch, processing timelines vary by availability:</p><ul><li><strong>Ready-to-Ship Designs:</strong> Generally dispatched within 2–4 working days after payment verification.</li><li><strong>Made-to-Order / Custom Purity, Color &amp; Size Pieces:</strong> Crafted fresh at our Surat manufacturing facility (CraftArena Stellar) and generally dispatched within 10–18 working days, depending on design complexity.</li></ul><p>Estimated dispatch timelines are communicated upon order confirmation. Public holidays, regional restrictions, or unforeseen logistics events may occasionally affect transit times.</p>"
+          }
+        },
+        "s3": {
+          "type": "clause",
+          "settings": {
+            "title": "Delivery Timelines & Serviceability",
+            "content": "<ul><li>Once dispatched, metro and Tier-1 cities generally receive deliveries within <strong>3–5 working days</strong>, while other serviceable PIN codes across India typically take <strong>5–8 working days</strong>.</li><li>Tracking details are shared via email and/or SMS/WhatsApp as soon as your shipment leaves our facility.</li><li>If a delivery address falls outside insured courier coverage, our team will coordinate delivery to the nearest serviceable hub or trusted partner jeweller location.</li></ul>"
+          }
+        },
+        "s4": {
+          "type": "clause",
+          "settings": {
+            "title": "Identity Verification & Recipient Signature",
+            "content": "<p>To safeguard high-value diamond jewellery, our logistics partners require a <strong>government-issued photo ID and signature</strong> (and OTP verification, where applicable) from the recipient at the time of delivery.</p><p>Please ensure that the recipient name and phone number entered at checkout match the person receiving the shipment. Shipments will not be left unattended at doorsteps or security desks.</p>"
+          }
+        },
+        "s5": {
+          "type": "clause",
+          "settings": {
+            "title": "Tampered Packages & Unboxing Video Guideline",
+            "content": "<ul><li>Before accepting the parcel, please inspect the outer tamper-evident seal carefully. If the package appears tampered with, torn, or unsealed, <strong>please refuse delivery</strong> and immediately contact our support team.</li><li>We strongly recommend recording a continuous, unedited <strong>unboxing video</strong> showing the shipping label and seal before opening the package. This enables swift resolution in the rare event of transit damage or discrepancy.</li></ul>"
+          }
+        },
+        "s6": {
+          "type": "clause",
+          "settings": {
+            "title": "Shipping Charges & Address Modifications",
+            "content": "<ul><li>Complimentary insured shipping applies to eligible orders as displayed at checkout; any applicable shipping charges are clearly shown before payment completion.</li><li>Delivery address changes can only be accommodated <strong>before dispatch</strong> and may require additional identity verification. Once dispatched, shipments cannot be redirected for security and insurance reasons.</li></ul>"
+          }
+        }
+      },
+      "block_order": ["s1", "s2", "s3", "s4", "s5", "s6"]
+    }
+  },
+  "order": ["policy"]
+}

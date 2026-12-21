@@ -1,0 +1,78 @@
+{
+  "sections": {
+    "policy": {
+      "type": "policy-page",
+      "settings": {
+        "eyebrow": "CRAFTARENA JEWELS • CUSTOMER CARE",
+        "heading": "Return, Exchange &amp; <em>Refund Policy</em>",
+        "intro": "At Craftarena Jewels, every piece of jewellery is carefully crafted and quality-checked before dispatch. We take utmost care to ensure that your jewellery reaches you in perfect condition. Your trust and satisfaction are important to us. Please read our Return, Exchange & Refund Policy before placing an order.",
+        "updated_note": "Craftarena Jewels • 24-Hour Return Window • Quality Verified",
+        "show_support_box": true,
+        "support_eyebrow": "09 • CONTACT US",
+        "support_heading": "Craftarena Jewels — Customer Support",
+        "support_text": "For return, exchange, or refund assistance, please contact our official customer support team via email or WhatsApp before shipping any jewellery back.",
+        "closing_note": "Craftarena Jewels — A Legacy of Trust & Craftsmanship."
+      },
+      "blocks": {
+        "c1": {
+          "type": "clause",
+          "settings": {
+            "title": "Return Policy – 24 Hours",
+            "content": "<p>Customers may request a return within <strong>24 hours</strong> of receiving the order.</p><ul><li>The return request must be raised by contacting our customer support team through our official email or WhatsApp.</li><li>Jewellery must be unused, unworn, unaltered, and returned in its original condition.</li><li>The product must be accompanied by its original invoice, certificate of authenticity, tags, security seal, and original packaging.</li><li>Returns will be accepted only after approval and verification by the Craftarena Jewels team.</li></ul>"
+          }
+        },
+        "c2": {
+          "type": "clause",
+          "settings": {
+            "title": "Quality Inspection",
+            "content": "<p>All returned jewellery will undergo a thorough quality inspection upon receipt at our facility. The inspection may include verification of:</p><ul><li>Diamond and gemstone authenticity and specifications.</li><li>Gold purity, weight, and product specifications.</li><li>Original product condition and workmanship.</li><li>Tampering, damage, alterations, or missing components.</li><li>Original security tags, seals, and accompanying certificates.</li></ul><p>A refund or exchange will be processed only after the product successfully passes the quality inspection.</p>"
+          }
+        },
+        "c3": {
+          "type": "clause",
+          "settings": {
+            "title": "Refund Policy",
+            "content": "<ul><li>Refunds will be initiated only after the returned product is received and successfully passes our quality inspection.</li><li>Approved refunds will be credited to the <strong>original mode of payment</strong>.</li><li>Once approved, refunds will generally be processed within <strong>7–10 working days</strong>, subject to applicable banking and payment gateway timelines.</li><li>Any applicable deductions, if applicable, will be communicated to the customer before the refund is processed.</li></ul>"
+          }
+        },
+        "c4": {
+          "type": "clause",
+          "settings": {
+            "title": "Non-Returnable Products",
+            "content": "<p>The following products are not eligible for returns or refunds for a change of mind:</p><ul><li>Custom-made or personalised jewellery.</li><li>Jewellery with customised engraving or special modifications.</li><li>Made-to-order pieces specifically created as per customer requirements.</li><li>Products that have been resized, repaired, altered, or modified by a third party after delivery.</li></ul><p>However, this exclusion does not affect applicable consumer rights in cases of manufacturing defects, incorrect products, or other legally recognised grounds for return or refund.</p>"
+          }
+        },
+        "c5": {
+          "type": "clause",
+          "settings": {
+            "title": "Damaged, Defective or Incorrect Products",
+            "content": "<p>Customer satisfaction is our priority. In the unlikely event that you receive a damaged, defective, or incorrect product, please contact us within <strong>24 hours of delivery</strong>, preferably with clear photographs or an unboxing video.</p><p>Our team will investigate the concern and arrange an appropriate resolution, which may include repair, replacement, exchange, or refund, as applicable. Genuine manufacturing defects and incorrect deliveries will be handled separately from change-of-mind returns.</p>"
+          }
+        },
+        "c6": {
+          "type": "clause",
+          "settings": {
+            "title": "Return Shipping",
+            "content": "<ul><li>For approved returns due to a manufacturing defect, incorrect product, or transit damage, Craftarena Jewels will arrange the return shipment.</li><li>For approved change-of-mind returns, return shipping arrangements and any applicable charges will be communicated at the time of approval.</li><li>Customers are advised <strong>not to ship jewellery independently</strong> without prior authorisation from our team.</li></ul>"
+          }
+        },
+        "c7": {
+          "type": "clause",
+          "settings": {
+            "title": "Order Cancellation",
+            "content": "<ul><li>Orders may be cancelled before dispatch by contacting our customer support team.</li><li>Once an order has been dispatched, cancellation requests will be treated in accordance with the applicable return policy.</li><li>Customised and made-to-order orders cannot ordinarily be cancelled once production has commenced, except where required by applicable law.</li></ul>"
+          }
+        },
+        "c8": {
+          "type": "clause",
+          "settings": {
+            "title": "Important Guidelines",
+            "content": "<ul><li>Please retain the original packaging, invoice, diamond certificate, and all accompanying documents until you are completely satisfied with your purchase.</li><li>We strongly recommend recording an <strong>unboxing video</strong> when receiving your jewellery.</li><li>Craftarena Jewels reserves the right to investigate suspected fraudulent or tampered returns, subject to applicable consumer laws.</li><li>Nothing in this policy limits any rights or remedies available to customers under applicable Indian consumer protection laws.</li></ul>"
+          }
+        }
+      },
+      "block_order": ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"]
+    }
+  },
+  "order": ["policy"]
+}

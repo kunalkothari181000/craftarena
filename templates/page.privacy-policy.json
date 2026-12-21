@@ -1,0 +1,71 @@
+{
+  "sections": {
+    "policy": {
+      "type": "policy-page",
+      "settings": {
+        "eyebrow": "CRAFTARENA JEWELS • DATA PROTECTION",
+        "heading": "Privacy <em>Policy</em>",
+        "intro": "Craftarena Jewels respects your privacy and is committed to protecting the personal information you entrust to us. This Privacy Policy explains how we collect, use, safeguard, and disclose information when you browse or shop on our website, in accordance with applicable Indian data protection laws.",
+        "updated_note": "Compliant with Indian IT Rules & Digital Personal Data Protection Principles",
+        "show_support_box": true,
+        "support_eyebrow": "PRIVACY & GRIEVANCE DESK",
+        "support_heading": "Craftarena Jewels — Privacy & Data Support",
+        "support_text": "To request access to, correction of, or deletion of your personal data, or to raise a privacy grievance, please contact our Grievance & Support Officer using the details below.",
+        "closing_note": "Craftarena Jewels — A Legacy of Trust & Craftsmanship."
+      },
+      "blocks": {
+        "pr1": {
+          "type": "clause",
+          "settings": {
+            "title": "Information We Collect",
+            "content": "<p>When you visit our website, create an account, or place an order, we may collect:</p><ul><li><strong>Identity &amp; Contact Information:</strong> Full name, billing and shipping addresses, email address, phone/WhatsApp number, and KYC details where required by law for high-value jewellery transactions or GST invoicing.</li><li><strong>Order &amp; Transaction Details:</strong> Products ordered, metal/diamond preferences, order history, payment confirmation status, and support correspondence.</li><li><strong>Device &amp; Browsing Data:</strong> IP address, browser type, device details, pages viewed, and cookies that help keep your cart active and improve website performance.</li></ul>"
+          }
+        },
+        "pr2": {
+          "type": "clause",
+          "settings": {
+            "title": "How We Use Your Information",
+            "content": "<p>We use your personal information strictly for legitimate business and customer-care purposes:</p><ul><li>Processing, manufacturing, certifying, insuring, and delivering your jewellery orders.</li><li>Synchronising order confirmations, invoices, and delivery tracking updates via email, SMS, or WhatsApp.</li><li>Providing customer support, handling returns/exchanges, and verifying authenticity or fraud prevention checks.</li><li>Improving our storefront design, product recommendations, and sending promotional invitations only if you opt in (you may unsubscribe anytime).</li><li>Complying with applicable tax (GST), hallmarking, accounting, and legal obligations in India.</li></ul>"
+          }
+        },
+        "pr3": {
+          "type": "clause",
+          "settings": {
+            "title": "Payment Information Security",
+            "content": "<p>All online payments are processed securely through PCI-DSS compliant third-party payment gateways. <strong>Craftarena Jewels never stores your full credit/debit card numbers, CVV codes, OTPs, or UPI PINs</strong> on its servers.</p><p>Our storefront is hosted on Shopify and uses SSL/TLS encryption to protect data transmitted between your browser and our servers.</p>"
+          }
+        },
+        "pr4": {
+          "type": "clause",
+          "settings": {
+            "title": "Sharing of Information with Trusted Partners",
+            "content": "<p>We do not sell or rent your personal data to third parties. We share necessary information solely with trusted service providers bound by confidentiality obligations, including:</p><ul><li>Our e-commerce hosting platform (Shopify) and ERP order-management systems.</li><li>Authorised payment gateways and banking partners for transaction processing.</li><li>Specialised insured jewellery logistics carriers and partner jewellers fulfilling your delivery.</li><li>Regulatory, tax, or law-enforcement authorities when strictly required under applicable Indian law.</li></ul>"
+          }
+        },
+        "pr5": {
+          "type": "clause",
+          "settings": {
+            "title": "Cookies & Tracking Technologies",
+            "content": "<p>Our website uses essential and analytics cookies to remember items in your shopping cart, preserve your browsing preferences, and understand site performance. You can control or disable non-essential cookies through your browser settings, though disabling essential cookies may affect checkout functionality.</p>"
+          }
+        },
+        "pr6": {
+          "type": "clause",
+          "settings": {
+            "title": "Data Retention & Your Rights",
+            "content": "<p>We retain personal and invoicing data only for as long as necessary to fulfil orders, honour warranty/certification records, and comply with statutory Indian tax and accounting retention rules.</p><p>Subject to applicable law, you may request access to, correction of, withdrawal of marketing consent for, or deletion of your personal information by emailing our customer support team.</p>"
+          }
+        },
+        "pr7": {
+          "type": "clause",
+          "settings": {
+            "title": "Updates to This Policy",
+            "content": "<p>Craftarena Jewels may update this Privacy Policy periodically to reflect legal, operational, or technology changes. The latest version will always be published on this page.</p>"
+          }
+        }
+      },
+      "block_order": ["pr1", "pr2", "pr3", "pr4", "pr5", "pr6", "pr7"]
+    }
+  },
+  "order": ["policy"]
+}

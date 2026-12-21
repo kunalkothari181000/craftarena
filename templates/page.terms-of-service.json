@@ -1,0 +1,71 @@
+{
+  "sections": {
+    "policy": {
+      "type": "policy-page",
+      "settings": {
+        "eyebrow": "CRAFTARENA JEWELS • LEGAL TERMS",
+        "heading": "Terms &amp; <em>Conditions</em>",
+        "intro": "Welcome to Craftarena Jewels. By accessing, browsing, or placing an order on our website, you agree to be bound by the following Terms & Conditions along with our Return & Refund Policy, Payment Policy, Shipping Policy, and Privacy Policy.",
+        "updated_note": "Governed by the Laws of India • Applicable to All Website Users & Orders",
+        "show_support_box": true,
+        "support_eyebrow": "LEGAL & CUSTOMER CARE",
+        "support_heading": "Craftarena Jewels — Support & Enquiries",
+        "support_text": "If you have questions regarding these Terms & Conditions, product specifications, or partner jeweller enquiries, please write to our team.",
+        "closing_note": "Craftarena Jewels — A Legacy of Trust & Craftsmanship."
+      },
+      "blocks": {
+        "t1": {
+          "type": "clause",
+          "settings": {
+            "title": "Eligibility & Account Responsibility",
+            "content": "<p>Purchases on this website may only be made by individuals legally competent to enter into binding contracts under the Indian Contract Act, 1872. You agree to provide accurate, current, and complete billing, delivery, and contact details and to maintain the confidentiality of your account credentials.</p>"
+          }
+        },
+        "t2": {
+          "type": "clause",
+          "settings": {
+            "title": "Product Specifications, Weights & Handcrafted Tolerances",
+            "content": "<p>Every Craftarena Jewels piece is crafted with precision in BIS Hallmarked 18K or 14K gold and set with responsibly-mined natural diamonds.</p><ul><li>Because fine jewellery is individually cast and hand-finished, slight natural variations (typically within standard jewellery industry tolerances) may occur in final gold weight, diamond carat weight, or colour rendition compared to digital photographs or renders.</li><li>Final exact weights and purity details are reflected on your official tax invoice and accompanying certificate of authenticity.</li></ul>"
+          }
+        },
+        "t3": {
+          "type": "clause",
+          "settings": {
+            "title": "Dynamic Bullion Pricing, Taxes & Order Acceptance",
+            "content": "<ul><li>All prices are listed in <strong>Indian Rupees (INR)</strong> and synchronise dynamically with live gold bullion and diamond market rates from our ERP system.</li><li>Prices are subject to change without prior notice prior to order confirmation. Once an order is successfully paid and confirmed, the invoiced price applies.</li><li>All orders are <strong>100% prepaid</strong> (no Cash on Delivery). Craftarena Jewels reserves the right to cancel and fully refund any order affected by pricing errors, stock unavailability, or verification failure.</li></ul>"
+          }
+        },
+        "t4": {
+          "type": "clause",
+          "settings": {
+            "title": "Returns, Cancellations & Custom Orders",
+            "content": "<p>All return requests (within 24 hours of delivery), quality inspections, refund timelines (7–10 working days post-approval), and exclusions for personalised or made-to-order jewellery are governed strictly by our <a href=\"/pages/return-refund-policy\">Return, Exchange &amp; Refund Policy</a> and <a href=\"/pages/payment-policy\">Payment Policy</a>.</p>"
+          }
+        },
+        "t5": {
+          "type": "clause",
+          "settings": {
+            "title": "Intellectual Property Rights",
+            "content": "<p>All brand logos, the Craftarena Jewels monogram, product designs, proprietary manufacturing techniques (including Papercast™ and Holographic Setting), photography, editorial copy, and website code are the exclusive intellectual property of Craftarena Jewels. Unauthorised copying, reproduction, scraping, or commercial use without prior written permission is strictly prohibited.</p>"
+          }
+        },
+        "t6": {
+          "type": "clause",
+          "settings": {
+            "title": "Limitation of Liability & Force Majeure",
+            "content": "<p>To the maximum extent permitted by applicable Indian law, Craftarena Jewels' aggregate liability for any order shall not exceed the purchase amount actually paid for that order. We are not liable for delays or non-performance caused by force majeure events beyond our reasonable control, including natural calamities, transport disruptions, strikes, or regulatory restrictions.</p><p>Nothing in these Terms limits mandatory rights granted to consumers under the Consumer Protection Act, 2019.</p>"
+          }
+        },
+        "t7": {
+          "type": "clause",
+          "settings": {
+            "title": "Governing Law & Dispute Resolution",
+            "content": "<p>These Terms &amp; Conditions shall be governed by and construed in accordance with the laws of India. Any disputes arising out of or relating to the use of this website or orders placed hereunder shall be subject to the exclusive jurisdiction of the competent courts in Surat, Gujarat, India (without prejudice to statutory consumer forum rights under Indian law).</p>"
+          }
+        }
+      },
+      "block_order": ["t1", "t2", "t3", "t4", "t5", "t6", "t7"]
+    }
+  },
+  "order": ["policy"]
+}

@@ -2564,6 +2564,162 @@ body.ca-footer-scroll-effect .ca-site-wrap > .shopify-section:has([data-footer-s
   line-height: 1.6;
 }
 
+/* Editorial Policy Pages */
+.ca-policy-hero {
+  background: var(--color-ivory);
+  color: var(--color-text);
+  padding-block: clamp(6rem, 8vw, 9.6rem) clamp(4.8rem, 6vw, 7.2rem);
+  border-bottom: 1px solid var(--color-border);
+  text-align: center;
+}
+.ca-policy-hero__inner { max-width: 82rem; margin: 0 auto; }
+.ca-policy-hero__intro {
+  margin-top: 2rem;
+  font-size: clamp(1.5rem, 1.35rem + 0.3vw, 1.75rem);
+  line-height: 1.65;
+  color: rgba(28, 27, 26, 0.78);
+}
+.ca-policy-hero__meta {
+  margin-top: 2rem;
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+.ca-policy-layout {
+  display: grid;
+  grid-template-columns: 28rem minmax(0, 1fr);
+  gap: clamp(3.6rem, 5.5vw, 7.2rem);
+  align-items: start;
+  max-width: 120rem;
+}
+@media (max-width: 960px) {
+  .ca-policy-layout { grid-template-columns: 1fr; gap: 3.2rem; }
+}
+.ca-policy-toc {
+  position: sticky;
+  top: 11rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 2.6rem 2.4rem;
+}
+@media (max-width: 960px) {
+  .ca-policy-toc { position: static; }
+}
+.ca-policy-toc__title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(28, 27, 26, 0.55);
+  margin-bottom: 1.6rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.ca-policy-toc__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+.ca-policy-toc__nav a {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  font-size: 1.35rem;
+  line-height: 1.4;
+  color: rgba(28, 27, 26, 0.75);
+  transition: color 0.2s ease;
+}
+.ca-policy-toc__nav a:hover { color: var(--color-gold); }
+.ca-policy-toc__num {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  color: var(--color-gold);
+  flex-shrink: 0;
+}
+.ca-policy-clause {
+  padding-bottom: 3.6rem;
+  margin-bottom: 3.6rem;
+  border-bottom: 1px solid var(--color-border);
+  scroll-margin-top: 11rem;
+}
+.ca-policy-clause__head {
+  display: flex;
+  align-items: baseline;
+  gap: 1.4rem;
+  margin-bottom: 1.6rem;
+}
+.ca-policy-clause__num {
+  font-family: var(--font-heading);
+  font-size: 2.4rem;
+  color: var(--color-gold);
+  line-height: 1;
+  flex-shrink: 0;
+}
+.ca-policy-clause__text {
+  font-size: 1.5rem;
+  line-height: 1.75;
+  color: rgba(28, 27, 26, 0.84);
+}
+.ca-policy-clause__text p { margin-bottom: 1.4rem; }
+.ca-policy-clause__text p:last-child { margin-bottom: 0; }
+.ca-policy-clause__text ul {
+  list-style: disc;
+  padding-left: 2.2rem;
+  margin: 1rem 0 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.ca-policy-clause__text strong { color: var(--color-text); font-weight: 600; }
+.ca-policy-support {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: clamp(2.8rem, 4vw, 4.4rem);
+  margin-top: 1rem;
+}
+.ca-policy-support__intro {
+  margin-top: 1.2rem;
+  font-size: 1.45rem;
+  color: rgba(28, 27, 26, 0.76);
+  line-height: 1.65;
+}
+.ca-policy-support__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  margin-top: 2.4rem;
+  padding-top: 2.2rem;
+  border-top: 1px solid var(--color-border);
+}
+@media (max-width: 600px) {
+  .ca-policy-support__grid { grid-template-columns: 1fr; }
+}
+.ca-policy-support__label {
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(28, 27, 26, 0.55);
+  margin-bottom: 0.4rem;
+}
+.ca-policy-support__val {
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+.ca-policy-support__val a { text-decoration: underline; text-underline-offset: 3px; }
+.ca-policy-support__closing {
+  margin-top: 2.4rem;
+  padding-top: 1.8rem;
+  border-top: 1px solid var(--color-border);
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 2.1rem;
+  color: var(--color-text);
+}
+
 /* Contact / Generic Forms */
 .ca-form-wrap { max-width: 66rem; margin: 0 auto; text-align: center; }
 .ca-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin-top: 3.2rem; text-align: left; }
