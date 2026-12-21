@@ -217,7 +217,8 @@
       "settings": {
         "eyebrow": "JOIN THE ATELIER",
         "heading_prefix": "Follow us on Instagram",
-        "handle": "@CRAFTARENAJEWELS"
+        "handle": "@CRAFTARENAJEWELS",
+        "social_url": "https://www.instagram.com/craftarenajewels"
       },
       "blocks": {
         "so1": { "type": "image" },

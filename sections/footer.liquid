@@ -15,10 +15,19 @@
         {%- endform -%}
         <p class="ca-footer__disclaimer">{{ section.settings.newsletter_disclaimer | default: 'By subscribing, you agree to our Privacy Policy and consent to receive updates.' }}</p>
         <div class="ca-footer__socials">
-          {%- if settings.social_instagram != blank -%}<a href="{{ settings.social_instagram }}" target="_blank" rel="noopener">Instagram</a>{%- endif -%}
-          {%- if settings.social_facebook != blank -%}<a href="{{ settings.social_facebook }}" target="_blank" rel="noopener">Facebook</a>{%- endif -%}
-          {%- if settings.social_pinterest != blank -%}<a href="{{ settings.social_pinterest }}" target="_blank" rel="noopener">Pinterest</a>{%- endif -%}
-          {%- if settings.social_youtube != blank -%}<a href="{{ settings.social_youtube }}" target="_blank" rel="noopener">YouTube</a>{%- endif -%}
+          {%- assign ig_url = settings.social_instagram | default: 'https://www.instagram.com/craftarenajewels' -%}
+          {%- assign li_url = settings.social_linkedin | default: 'https://www.linkedin.com/company/craftarenajewels/' -%}
+          <a href="{{ ig_url }}" target="_blank" rel="noopener" class="ca-footer__social-link" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            <span>Instagram</span>
+          </a>
+          <a href="{{ li_url }}" target="_blank" rel="noopener" class="ca-footer__social-link" aria-label="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3"/><line x1="7" y1="10" x2="7" y2="17"/><circle cx="7" cy="7" r="1" fill="currentColor" stroke="none"/><path d="M11 17v-7m0 2.5a2.5 2.5 0 0 1 5 0V17"/></svg>
+            <span>LinkedIn</span>
+          </a>
+          {%- if settings.social_facebook != blank -%}<a href="{{ settings.social_facebook }}" target="_blank" rel="noopener" class="ca-footer__social-link">Facebook</a>{%- endif -%}
+          {%- if settings.social_pinterest != blank -%}<a href="{{ settings.social_pinterest }}" target="_blank" rel="noopener" class="ca-footer__social-link">Pinterest</a>{%- endif -%}
+          {%- if settings.social_youtube != blank -%}<a href="{{ settings.social_youtube }}" target="_blank" rel="noopener" class="ca-footer__social-link">YouTube</a>{%- endif -%}
         </div>
       </div>
 

@@ -1918,7 +1918,16 @@ body.has-transparent-header .ca-header-wrap:not(.is-scrolled):not(.is-mega-open)
 }
 .ca-footer__submit:hover { background: var(--color-ivory); }
 .ca-footer__disclaimer { font-size: 1.2rem; color: rgba(255, 255, 255, 0.55); margin-bottom: 2.2rem; }
-.ca-footer__socials { display: flex; gap: 1.6rem; }
+.ca-footer__socials { display: flex; flex-wrap: wrap; gap: 2rem; }
+.ca-footer__social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 1.35rem;
+  color: rgba(255, 255, 255, 0.78);
+  transition: color 0.2s ease;
+}
+.ca-footer__social-link:hover { color: #FFFFFF; }
 .ca-footer__col-title {
   font-size: 1.4rem;
   font-weight: 500;

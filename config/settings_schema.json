@@ -203,6 +203,11 @@
       },
       {
         "type": "url",
+        "id": "social_linkedin",
+        "label": "LinkedIn URL"
+      },
+      {
+        "type": "url",
         "id": "social_facebook",
         "label": "Facebook URL"
       },
