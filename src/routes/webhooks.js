@@ -10,25 +10,29 @@ import db from '../db/database.js';
 
 /**
  * Verify Shopify Webhook HMAC Signature
+ * Accepts signatures from either the App Client Secret (API-registered webhooks)
+ * or the Store Webhook Secret (manually created Shopify Admin webhooks).
  */
 export function verifyShopifyWebhook(req) {
-  const secret = config.shopify.webhookSecret;
-  if (!secret || secret.includes('your_shopify_webhook_secret')) return true;
+  const candidates = [config.shopify.clientSecret, config.shopify.webhookSecret]
+    .filter(s => s && !s.includes('your_shopify_webhook_secret'));
+
+  if (candidates.length === 0) return true;
 
   const hmacHeader = req.headers['x-shopify-hmac-sha256'];
   if (!hmacHeader) return false;
 
   const rawBody = req.rawBody || JSON.stringify(req.body);
-  const hash = crypto
-    .createHmac('sha256', secret)
-    .update(rawBody, 'utf8')
-    .digest('base64');
-
-  const expected = Buffer.from(hash);
   const actual = Buffer.from(hmacHeader);
-  if (expected.length !== actual.length) return false;
 
-  return crypto.timingSafeEqual(expected, actual);
+  return candidates.some(secret => {
+    const hash = crypto
+      .createHmac('sha256', secret)
+      .update(rawBody, 'utf8')
+      .digest('base64');
+    const expected = Buffer.from(hash);
+    return expected.length === actual.length && crypto.timingSafeEqual(expected, actual);
+  });
 }
 
 /**
