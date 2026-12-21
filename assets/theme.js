@@ -455,11 +455,18 @@
 
   function openOverlay(el) {
     if (!el) return;
+    if (el.parentElement !== body) body.appendChild(el);
     closeAllOverlays();
     el.classList.add('is-open');
     backdrop?.classList.add('is-open');
     body.style.overflow = 'hidden';
   }
+
+  // Portal section-scoped overlays directly to <body> so they always paint above #caBackdrop (z-index: 90)
+  ['caFilterDrawer', 'caMobileMenu', 'caLightbox'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.parentElement !== body) body.appendChild(el);
+  });
 
   backdrop?.addEventListener('click', closeAllOverlays);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAllOverlays(); });
