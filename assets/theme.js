@@ -182,6 +182,19 @@
       revealObserver.observe(el);
     });
 
+    // Preload fixed-viewport background photos 600px before entering (Exact Elvara behavior)
+    root.querySelectorAll('[data-fixed-bg]').forEach(img => {
+      if (img.dataset.caInit) return;
+      img.dataset.caInit = '1';
+      const io = new IntersectionObserver(entries => {
+        if (entries[0]?.isIntersecting) {
+          img.loading = 'eager';
+          io.disconnect();
+        }
+      }, { rootMargin: '600px 0px' });
+      io.observe(img);
+    });
+
     // Footer Sticky Curtain Reveal check
     updateFooterScrollEffect();
 
@@ -382,17 +395,7 @@
       }
     }
 
-    // 3. Sticky Full-Bleed Background Windows Subtle Parallax
-    document.querySelectorAll('[data-sticky-band]').forEach(band => {
-      const rect = band.getBoundingClientRect();
-      if (rect.bottom < 0 || rect.top > vh) return;
-      const totalTravel = rect.height + vh;
-      const progress = Math.min(1, Math.max(0, (vh - rect.top) / Math.max(1, totalTravel)));
-      const shift = (progress - 0.5) * -54;
-      band.style.setProperty('--band-parallax', `${shift.toFixed(1)}px`);
-    });
-
-    // 4. Staggered 3-Column Parallax Gallery
+    // 3. Staggered 3-Column Parallax Gallery
     document.querySelectorAll('[data-parallax-gallery]').forEach(gallery => {
       const cols = gallery.querySelectorAll('[data-parallax-col]');
       if (vw < 768) {

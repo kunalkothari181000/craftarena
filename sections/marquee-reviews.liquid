@@ -13,7 +13,7 @@
   <div class="page-width">
     <div class="ca-reviews-grid">
       {%- assign fallback_prods = collections['soulitaire'].products -%}
-      {%- assign rev_imgs = 'ca-review-lifestyle.jpg,ca-editorial-gents.jpg,ca-editorial-engagement.jpg,ca-editorial-solitaire.jpg' | split: ',' -%}
+      {%- assign rev_imgs = 'ca-editorial-solitaire.jpg,ca-editorial-gents.jpg,ca-review-lifestyle.jpg,ca-editorial-engagement.jpg' | split: ',' -%}
       {%- for block in section.blocks -%}
         {%- assign prod = block.settings.product | default: fallback_prods[forloop.index0] -%}
         <article class="ca-review-card" {{ block.shopify_attributes }}>

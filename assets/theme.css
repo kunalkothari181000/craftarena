@@ -1357,48 +1357,63 @@ body.has-transparent-header .ca-header-wrap:not(.is-scrolled):not(.is-mega-open)
 .ca-press__logo.is-active, .ca-press__logo:hover { opacity: 1; }
 
 /* ==========================================================================
-   Section 8: Floating Boxed Essentials Grid Over Sticky Full-Bleed Background
+   Section 8 & 9: Exact Elvara Clipped Fixed-Viewport Background Window
+   (clip-path: inset(0) + position: fixed 100lvh + 100svh top / 15svh bottom)
    ========================================================================== */
+.shopify-section:has(.ca-floating-band) {
+  clip-path: inset(0);
+}
 .ca-floating-band {
   position: relative;
-  padding-block: clamp(11rem, 15vh, 18rem);
+  clip-path: inset(0);
   background: var(--color-dark-bg);
-  overflow: clip;
 }
-.ca-floating-band__sticky-bg {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  margin-top: calc(clamp(11rem, 15vh, 18rem) * -1);
-  margin-bottom: -100vh;
+.ca-floating-band__fixed-bg {
+  position: absolute;
+  inset: 0;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
 }
 .ca-floating-band__bg {
-  position: absolute;
-  inset: -6% 0;
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
   width: 100%;
-  height: 112%;
+  height: 100lvh;
   object-fit: cover;
-  opacity: 0.94;
-  transform: translate3d(0, var(--band-parallax, 0px), 0) scale(1.03);
-  will-change: transform;
+  object-position: center 22%;
+  opacity: 1;
 }
-.ca-floating-band__scrim {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at center, rgba(28, 27, 26, 0.12) 0%, rgba(28, 27, 26, 0.36) 100%);
+.ca-floating-band__inner {
+  position: relative;
+  z-index: 1;
+  padding-block-start: 100svh;
+  padding-block-end: 15svh;
+}
+@media (max-width: 767px) {
+  .ca-floating-band__inner {
+    padding-block-start: 100svh;
+    padding-block-end: 10svh;
+  }
 }
 .ca-floating-box {
   position: relative;
   z-index: 2;
   background: #FFFFFF;
   color: var(--color-text);
-  padding: clamp(3.6rem, 5.5vw, 7rem);
-  max-width: 122rem;
-  margin: 0 auto;
-  box-shadow: 0 32px 96px rgba(0, 0, 0, 0.24);
+  padding: 10rem 5rem;
+  border-radius: 0;
+  overflow: clip;
+}
+@media (max-width: 1279px) {
+  .ca-floating-box { padding: 8rem 4rem; }
+}
+@media (max-width: 1024px) {
+  .ca-floating-box { padding: 7rem 3rem; }
+}
+@media (max-width: 767px) {
+  .ca-floating-box { padding: 4rem 1.6rem; }
 }
 .ca-floating-box__head {
   text-align: center;
