@@ -1,17 +1,17 @@
-<section class="ca-hero" style="height:72svh; min-height:480px;">
+<section class="ca-hero ca-page-hero">
   <div class="ca-hero__slide is-active">
     <div class="ca-hero__media">
       {%- if section.settings.image != blank -%}
-        <img src="{{ section.settings.image | image_url: width: 2000 }}" alt="{{ section.settings.heading | strip_html | escape }}">
+        <img src="{{ section.settings.image | image_url: width: 2200 }}" alt="{{ section.settings.heading | strip_html | escape }}" fetchpriority="high">
       {%- else -%}
-        <img src="{{ 'ca-hero-2.jpg' | asset_url }}" alt="{{ section.settings.heading | strip_html | escape }}">
+        <img src="{{ 'ca-hero-2.jpg' | asset_url }}" alt="{{ section.settings.heading | strip_html | escape }}" fetchpriority="high">
       {%- endif -%}
-      <div class="ca-hero__overlay"></div>
+      <div class="ca-page-hero__overlay"></div>
     </div>
-    <div class="page-width ca-hero__content-wrap" style="justify-content:center; text-align:center;">
-      <div class="ca-hero__content" style="max-width:74rem;">
+    <div class="page-width ca-page-hero__inner">
+      <div class="ca-page-hero__content">
         {%- if section.settings.eyebrow != blank -%}<span class="ca-eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
-        <h1 class="h1" style="margin-bottom:{% if section.settings.subtitle != blank %}1.8rem{% else %}0{% endif %};">{{ section.settings.heading | default: page.title | default: 'Our <em>Story</em>' }}</h1>
+        <h1 class="h1">{{ section.settings.heading | default: page.title | default: 'Our Story' }}</h1>
         {%- if section.settings.subtitle != blank -%}
           <p class="ca-page-hero__sub">{{ section.settings.subtitle }}</p>
         {%- endif -%}
@@ -25,8 +25,8 @@
   "name": "Editorial Page Hero",
   "settings": [
     { "type": "image_picker", "id": "image", "label": "Hero background image" },
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "ABOUT CRAFTARENA" },
-    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Our <em>Story</em>" },
+    { "type": "text", "id": "eyebrow", "label": "Optional eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Our Story" },
     { "type": "textarea", "id": "subtitle", "label": "Optional subtitle" }
   ],
   "presets": [

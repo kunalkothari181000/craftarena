@@ -1,0 +1,23 @@
+<section class="ca-about-philosophy ca-reveal">
+  <div class="page-width ca-about-philosophy__inner">
+    <div class="ca-about-philosophy__left">
+      <span class="ca-eyebrow">{{ section.settings.eyebrow | default: 'OUR PHILOSOPHY' }}</span>
+    </div>
+    <div class="ca-about-philosophy__right">
+      <h2 class="h2">{{ section.settings.statement }}</h2>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About Philosophy Split",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Left eyebrow label", "default": "OUR PHILOSOPHY" },
+    { "type": "inline_richtext", "id": "statement", "label": "Right editorial statement (use italics for emphasis)", "default": "Born in Benares in 1962, We Believe Fine Diamond Jewellery Should Be More Than an Ornament — It Is a Timeless Celebration of Heritage, Precision, and <em>Attainable Brilliance</em>" }
+  ],
+  "presets": [
+    { "name": "About Philosophy Split" }
+  ]
+}
+{% endschema %}

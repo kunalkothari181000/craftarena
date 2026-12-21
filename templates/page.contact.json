@@ -1,16 +1,32 @@
 {
   "sections": {
-    "contact": { "type": "contact-form", "settings": {} },
-    "trust": {
-      "type": "trust-bar",
-      "blocks": {
-        "t1": { "type": "pillar", "settings": { "icon": "shield", "title": "BIS Hallmarked", "subtitle": "Certified 18K & 14K purity guarantee" } },
-        "t2": { "type": "pillar", "settings": { "icon": "return", "title": "Insured Delivery", "subtitle": "Complimentary doorstep transit insurance" } },
-        "t3": { "type": "pillar", "settings": { "icon": "diamond", "title": "Natural Diamonds", "subtitle": "Ethically sourced & lab-certified stones" } },
-        "t4": { "type": "pillar", "settings": { "icon": "percent", "title": "Transparent Pricing", "subtitle": "Live ERP gold & diamond rate breakup" } }
+    "contact": {
+      "type": "contact-form",
+      "settings": {
+        "eyebrow": "NEED HELP",
+        "heading": "Contact us",
+        "subtitle": "Have a question about our diamond rings, Papercast™ collections, partner jewellers, or your order? Fill out the form and we'll respond within 1–2 business days."
+      }
+    },
+    "social": {
+      "type": "social-strip",
+      "settings": {
+        "eyebrow": "JOIN US",
+        "heading_prefix": "Follow us on Instagram",
+        "handle": "@CRAFTARENAJEWELS",
+        "social_url": "https://www.instagram.com/craftarenajewels"
       },
-      "block_order": ["t1", "t2", "t3", "t4"]
+      "blocks": {
+        "so1": { "type": "image" },
+        "so2": { "type": "image" },
+        "so3": { "type": "callout", "settings": { "text": "@CRAFTARENA" } },
+        "so4": { "type": "image" },
+        "so5": { "type": "image" },
+        "so6": { "type": "callout", "settings": { "text": "FOLLOW US" } },
+        "so7": { "type": "image" }
+      },
+      "block_order": ["so1", "so2", "so3", "so4", "so5", "so6", "so7"]
     }
   },
-  "order": ["contact", "trust"]
+  "order": ["contact", "social"]
 }

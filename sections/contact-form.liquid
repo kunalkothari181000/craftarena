@@ -1,30 +1,38 @@
-<section class="ca-section">
+<section class="ca-contact-sec">
   <div class="page-width ca-form-wrap">
-    <span class="ca-eyebrow">{{ section.settings.eyebrow | default: 'NEED HELP' }}</span>
-    <h1 class="h1" style="margin-bottom:1.2rem;">{{ section.settings.heading | default: 'Contact us' }}</h1>
-    <p style="color:rgba(28,27,26,0.7);">{{ section.settings.subtitle | default: 'Questions about bespoke sizing, diamond certifications, or your order? Our jewellery concierge is here to assist.' }}</p>
+    <div class="ca-contact-head">
+      <span class="ca-eyebrow">{{ section.settings.eyebrow | default: 'NEED HELP' }}</span>
+      <h1 class="h1">{{ section.settings.heading | default: 'Contact us' }}</h1>
+      <p class="ca-contact-head__sub">{{ section.settings.subtitle | default: "Have a question? Fill out the form and we'll respond within 1–2 business days." }}</p>
+    </div>
 
-    {%- form 'contact' -%}
+    {%- form 'contact', class: 'ca-contact-form' -%}
       {%- if form.posted_successfully? -%}
-        <div style="background:var(--color-ivory); padding:1.8rem; margin-top:2.4rem;">
-          Thank you for reaching out. Our concierge team will reply shortly.
+        <div class="ca-contact-success">
+          Thank you for reaching out. Our concierge team will respond within 1–2 business days.
         </div>
       {%- endif -%}
 
       <div class="ca-form-grid">
-        <input type="text" name="contact[name]" class="ca-field" placeholder="Full Name" required>
-        <input type="email" name="contact[email]" class="ca-field" placeholder="Email Address" required>
-        <input type="tel" name="contact[phone]" class="ca-field ca-field--full" placeholder="Phone / WhatsApp Number">
-        <select name="contact[topic]" class="ca-field ca-field--full">
-          <option value="General Inquiry">Select a topic</option>
-          <option value="Bespoke / Custom Design">Bespoke / Custom Jewellery</option>
-          <option value="Order Assistance">Order &amp; Shipping Assistance</option>
-          <option value="Diamond Certification">Diamond &amp; Hallmark Certification</option>
-          <option value="Private Appointment">Book a Private Consultation</option>
-        </select>
-        <textarea name="contact[body]" rows="5" class="ca-field ca-field--full" placeholder="How can we help?" required></textarea>
-        <div class="ca-field--full">
-          <button type="submit" class="ca-btn ca-btn--primary ca-btn--full">Send Message</button>
+        <input type="text" name="contact[name]" class="ca-field" placeholder="Name" required>
+        <input type="email" name="contact[email]" class="ca-field" placeholder="Email *" required>
+        <input type="tel" name="contact[phone]" class="ca-field ca-field--full" placeholder="Phone number">
+        <div class="ca-select-wrap ca-field--full">
+          <select name="contact[topic]" class="ca-field ca-select" aria-label="Select a topic">
+            <option value="" disabled selected>Select a topic</option>
+            <option value="Product details">Product details</option>
+            <option value="Order & shipping">Order &amp; shipping</option>
+            <option value="Size & fit">Size &amp; fit</option>
+            <option value="Returns & exchanges">Returns &amp; exchanges</option>
+            <option value="Partner jeweller & wholesale">Partner jeweller &amp; wholesale</option>
+            <option value="Press & media">Press &amp; media</option>
+            <option value="Other">Other</option>
+          </select>
+          <svg class="ca-select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <textarea name="contact[body]" rows="5" class="ca-field ca-field--full ca-textarea" placeholder="Message" required></textarea>
+        <div class="ca-field--full ca-contact-submit">
+          <button type="submit" class="ca-btn ca-btn--primary">SEND MESSAGE</button>
         </div>
       </div>
     {%- endform -%}
@@ -37,7 +45,7 @@
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "NEED HELP" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Contact us" },
-    { "type": "textarea", "id": "subtitle", "label": "Subtitle", "default": "Questions about bespoke sizing, diamond certifications, or your order? Our jewellery concierge is here to assist." }
+    { "type": "textarea", "id": "subtitle", "label": "Subtitle", "default": "Have a question? Fill out the form and we'll respond within 1–2 business days." }
   ],
   "presets": [
     { "name": "Editorial Contact Form" }

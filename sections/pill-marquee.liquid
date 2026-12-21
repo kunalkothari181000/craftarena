@@ -1,0 +1,53 @@
+<section class="ca-pill-marquee" style="background: {{ section.settings.bg_color | default: '#3A4A38' }};">
+  <div class="ca-pill-marquee__track">
+    {%- assign default_pills = 'ca-split-sunlit.jpg,ca-split-sculpted.jpg,ca-editorial-solitaire.jpg,ca-editorial-engagement.jpg' | split: ',' -%}
+    {%- for copy in (1..2) -%}
+      <div class="ca-pill-marquee__group" {% if copy == 2 %}aria-hidden="true"{% endif %}>
+        {%- for block in section.blocks -%}
+          <span class="ca-pill-marquee__text" {% if copy == 1 %}{{ block.shopify_attributes }}{% endif %}>
+            {{ block.settings.text }}
+          </span>
+          <span class="ca-pill-marquee__pill">
+            {%- if block.settings.image != blank -%}
+              <img src="{{ block.settings.image | image_url: width: 280 }}" alt="" loading="lazy">
+            {%- else -%}
+              {%- assign p_idx = forloop.index0 | modulo: 4 -%}
+              <img src="{{ default_pills[p_idx] | asset_url }}" alt="" loading="lazy">
+            {%- endif -%}
+          </span>
+        {%- endfor -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Botanical Pill Marquee",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "color", "id": "bg_color", "label": "Background color (Elvara Forest Green)", "default": "#3A4A38" }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Marquee Phrase & Pill",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Phrase", "default": "RESPONSIBLY-MINED DIAMONDS" },
+        { "type": "image_picker", "id": "image", "label": "Inline pill photo" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Botanical Pill Marquee",
+      "blocks": [
+        { "type": "item", "settings": { "text": "EST. 1962 BENARES" } },
+        { "type": "item", "settings": { "text": "PAPERCAST™ LIGHTWEIGHT GOLD" } },
+        { "type": "item", "settings": { "text": "IMPORTED ITALIAN ALLOYS" } },
+        { "type": "item", "settings": { "text": "RESPONSIBLY-MINED DIAMONDS" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

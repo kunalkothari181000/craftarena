@@ -2802,21 +2802,373 @@ body.ca-footer-scroll-effect .ca-site-wrap > .shopify-section:has([data-footer-s
   color: var(--color-text);
 }
 
-/* Contact / Generic Forms */
-.ca-form-wrap { max-width: 66rem; margin: 0 auto; text-align: center; }
-.ca-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin-top: 3.2rem; text-align: left; }
+/* Contact / Generic Forms (Exact Elvara Centered 700px Minimalist Form) */
+.ca-contact-sec {
+  background: var(--color-bg);
+  padding-block: clamp(6rem, 7vw, 9rem) clamp(7rem, 8vw, 10rem);
+  border-bottom: 1px solid var(--color-border);
+}
+.ca-form-wrap { max-width: 70rem; margin: 0 auto; text-align: center; }
+.ca-contact-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  margin-bottom: 4rem;
+}
+.ca-contact-head .ca-eyebrow { margin-bottom: 0; }
+.ca-contact-head__sub {
+  font-size: 1.4rem;
+  color: rgba(28, 27, 26, 0.78);
+  max-width: 52rem;
+}
+.ca-contact-success {
+  background: var(--color-ivory);
+  padding: 1.8rem 2.4rem;
+  margin-bottom: 2.4rem;
+  font-size: 1.4rem;
+}
+.ca-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; text-align: left; }
 @media (max-width: 640px) { .ca-form-grid { grid-template-columns: 1fr; } }
 .ca-field {
   width: 100%;
-  min-height: 4.4rem;
+  height: 4.4rem;
   background: var(--color-input-bg);
   border: 1px solid transparent;
-  padding: 1.1rem 1.6rem;
+  padding: 0 1.46rem;
   font-size: 1.4rem;
   border-radius: 0;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
 }
+.ca-field::placeholder { color: rgba(28, 27, 26, 0.6); }
 .ca-field:focus { outline: none; border-color: var(--color-text); background: #FFFFFF; }
+.ca-textarea {
+  height: auto;
+  min-height: 11rem;
+  padding: 1.2rem 1.46rem;
+  resize: vertical;
+}
+.ca-select-wrap { position: relative; }
+.ca-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 4rem;
+  cursor: pointer;
+}
+.ca-select-chevron {
+  position: absolute;
+  right: 1.4rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  opacity: 0.7;
+}
 .ca-field--full { grid-column: 1 / -1; }
+.ca-contact-submit {
+  text-align: center;
+  padding-top: 0.8rem;
+}
+
+/* ==========================================================================
+   Exact Elvara Secondary Pages: About Us, Pill Marquee, FAQ, & Policy Pages
+   ========================================================================== */
+
+/* About Us Full-Bleed Hero (Bottom-Left Editorial Anchor) */
+.ca-page-hero {
+  height: clamp(54rem, 74vh, 72rem);
+  min-height: 52rem;
+  max-height: 76rem;
+}
+.ca-page-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(28, 27, 26, 0.28) 0%, rgba(28, 27, 26, 0.14) 50%, rgba(28, 27, 26, 0.56) 100%);
+}
+.ca-page-hero__inner {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding-bottom: 6rem;
+  padding-top: var(--header-height);
+}
+.ca-page-hero__content {
+  max-width: 64rem;
+  text-align: left;
+}
+@media (max-width: 767px) {
+  .ca-page-hero__inner { justify-content: center; padding-bottom: 4.8rem; }
+  .ca-page-hero__content { text-align: center; }
+}
+
+/* About Us Philosophy — 2-Column Asymmetric Split */
+.ca-about-philosophy {
+  background: var(--color-bg);
+  padding-block: 10rem 12rem;
+}
+.ca-about-philosophy__inner {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2.4rem;
+}
+.ca-about-philosophy__left { flex: 0 0 44%; }
+.ca-about-philosophy__right { flex: 0 0 50%; }
+.ca-about-philosophy__right .h2 {
+  font-size: clamp(3.2rem, 0.8rem + 3.125vw, 4.8rem);
+  line-height: 1.2;
+}
+@media (max-width: 900px) {
+  .ca-about-philosophy { padding-block: 5rem 6rem; }
+  .ca-about-philosophy__inner { flex-direction: column; gap: 1.6rem; }
+  .ca-about-philosophy__left,
+  .ca-about-philosophy__right { flex: none; width: 100%; }
+}
+
+/* About Us Stacked Editorial Media-with-Text Rows (Consistent Text Left / Image Right) */
+.ca-editorial-row {
+  background: var(--color-bg);
+}
+.ca-editorial-row__inner {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: clamp(3.2rem, 5vw, 6.4rem);
+  padding-block: 5.4rem;
+  border-top: 1px solid var(--color-border);
+}
+.ca-editorial-row--reverse .ca-editorial-row__inner {
+  flex-direction: row-reverse;
+}
+.ca-editorial-row--boxed {
+  background: var(--color-surface);
+}
+.ca-editorial-row--boxed .ca-editorial-row__inner {
+  border-top: none;
+}
+.ca-editorial-row__content {
+  flex: 0 0 46%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2rem;
+  padding-block: 2rem;
+}
+.ca-editorial-row__content .h3 {
+  max-width: 46rem;
+}
+.ca-editorial-row__content p {
+  font-size: 1.4rem;
+  line-height: 1.6;
+  color: rgba(28, 27, 26, 0.85);
+  max-width: 46rem;
+}
+.ca-editorial-row__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.4rem;
+  margin-top: 0.4rem;
+}
+.ca-editorial-row__media {
+  flex: 1;
+  aspect-ratio: 4 / 3;
+  background: var(--color-surface);
+}
+@media (max-width: 900px) {
+  .ca-editorial-row__inner,
+  .ca-editorial-row--reverse .ca-editorial-row__inner {
+    flex-direction: column-reverse;
+    padding-block: 3.6rem;
+    gap: 2.4rem;
+  }
+  .ca-editorial-row__content { flex: none; padding-block: 0; gap: 1.4rem; }
+}
+
+/* Botanical Green Pill-Image Marquee (Elvara Color Scheme 4 #3A4A38) */
+.ca-pill-marquee {
+  color: #FFFFFF;
+  padding-block: 4rem;
+  overflow: hidden;
+  margin-top: 4rem;
+}
+@media (max-width: 767px) {
+  .ca-pill-marquee { padding-block: 3rem; }
+}
+.ca-pill-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: caSocialMarquee 24s linear infinite;
+  will-change: transform;
+}
+.ca-pill-marquee:hover .ca-pill-marquee__track {
+  animation-play-state: paused;
+}
+.ca-pill-marquee__group {
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  padding-right: 4rem;
+}
+.ca-pill-marquee__text {
+  font-family: var(--font-heading);
+  font-size: clamp(2.6rem, 1.8rem + 1.17vw, 3.4rem);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ca-pill-marquee__pill {
+  display: inline-block;
+  width: clamp(7.2rem, 7vw, 10rem);
+  height: clamp(3.6rem, 3.5vw, 4.8rem);
+  border-radius: 999px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.ca-pill-marquee__pill img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Exact Elvara FAQ Page (1020px Single Column + Numbered Serif Rows + Boxed Forest Green CTA) */
+.ca-faq-page {
+  background: var(--color-bg);
+  padding-block: clamp(6rem, 7vw, 8.8rem) clamp(8rem, 9vw, 11rem);
+}
+.ca-faq-container {
+  width: 100%;
+  max-width: 102rem;
+  margin: 0 auto;
+  padding-inline: var(--page-pad);
+}
+.ca-faq-head {
+  text-align: center;
+  margin-bottom: clamp(4.8rem, 6vw, 6.8rem);
+}
+.ca-faq-group {
+  margin-bottom: clamp(4.4rem, 5.5vw, 6rem);
+}
+.ca-faq-group__title {
+  margin-bottom: 2rem;
+  text-align: left;
+}
+.ca-faq-list {
+  border-bottom: 1px solid var(--color-border);
+}
+.ca-faq-item {
+  border-top: 1px solid var(--color-border);
+}
+.ca-faq-item__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-block: 1.6rem;
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--color-text);
+  cursor: pointer;
+  list-style: none;
+}
+.ca-faq-item__summary::-webkit-details-marker { display: none; }
+.ca-faq-chevron {
+  flex-shrink: 0;
+  transition: transform 0.5s var(--ease-primary);
+}
+.ca-faq-item[open] .ca-faq-chevron {
+  transform: scaleY(-1);
+}
+.ca-faq-item__body {
+  padding-bottom: 2rem;
+  font-size: 1.4rem;
+  line-height: 1.55;
+  color: rgba(28, 27, 26, 0.85);
+  max-width: 86rem;
+}
+.ca-faq-cta {
+  color: #FFFFFF;
+  padding: 8rem 4rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  margin-top: clamp(5rem, 6vw, 7.2rem);
+}
+.ca-faq-cta p {
+  font-size: 1.4rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 52rem;
+}
+@media (max-width: 767px) {
+  .ca-faq-cta { padding: 4.8rem 2.4rem; gap: 1.6rem; }
+}
+
+/* Exact Elvara Policy Pages (Narrow Centered 750px Reading Column — Works on Custom & Native Shopify Policies) */
+body .shopify-policy__container {
+  --policy-pad: 5rem;
+  max-width: 75rem;
+  padding-inline: var(--policy-pad);
+  margin-block: 8rem;
+  margin-inline: auto;
+  color: var(--color-text);
+}
+@media (max-width: 767px) {
+  body .shopify-policy__container {
+    --policy-pad: 1.6rem;
+    margin-block: 5rem;
+  }
+}
+.shopify-policy__title h1 {
+  margin-bottom: 3rem;
+  font-family: var(--font-heading);
+  font-size: clamp(3.2rem, 0.8rem + 3.125vw, 4.8rem);
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: center;
+}
+.shopify-policy__body h2,
+.shopify-policy__body h3 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.6rem, 1.8rem + 1.17vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1.3;
+  margin-top: 2.8rem;
+  margin-bottom: 1.2rem;
+  text-align: left;
+}
+.shopify-policy__body p {
+  font-family: var(--font-body);
+  font-size: 1.4rem;
+  line-height: 1.55;
+  margin-block: 1.4rem;
+  color: rgba(28, 27, 26, 0.88);
+}
+.shopify-policy__body ul,
+.shopify-policy__body ol {
+  list-style: disc;
+  padding-left: 2rem;
+  margin-bottom: 1.4rem;
+}
+.shopify-policy__body li {
+  font-size: 1.4rem;
+  line-height: 1.55;
+  margin-bottom: 0.5rem;
+  color: rgba(28, 27, 26, 0.88);
+}
+.shopify-policy__body a {
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+  text-decoration-thickness: 0.1rem;
+}
 
 /* Mobile Bottom Dock */
 .ca-mobile-dock {
@@ -2865,6 +3217,7 @@ body.ca-footer-scroll-effect .ca-site-wrap > .shopify-section:has([data-footer-s
 @media (prefers-reduced-motion: reduce) {
   .ca-marquee__track,
   .ca-social-marquee__track,
+  .ca-pill-marquee__track,
   .ca-crown__bg {
     animation: none !important;
   }

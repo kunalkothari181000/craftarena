@@ -337,6 +337,21 @@
         });
       });
     });
+
+    // FAQ Single-Open Accordion Per Category (Exact Elvara Behavior)
+    root.querySelectorAll('[data-faq-group]').forEach(group => {
+      if (group.dataset.caInit) return;
+      group.dataset.caInit = '1';
+      const items = group.querySelectorAll('.ca-faq-item');
+      items.forEach(item => {
+        item.addEventListener('toggle', () => {
+          if (!item.open) return;
+          items.forEach(other => {
+            if (other !== item && other.open) other.open = false;
+          });
+        });
+      });
+    });
   }
 
   // Smooth rAF Scroll Motion Engine (Hero Parallax, Scrub Statement, Sticky Band BG, 3-Col Parallax Gallery)

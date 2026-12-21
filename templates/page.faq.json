@@ -3,10 +3,17 @@
     "faqs": {
       "type": "faq-accordions",
       "settings": {
-        "eyebrow": "CRAFTARENA CONCIERGE",
-        "heading": "Frequently Asked Questions"
+        "eyebrow": "FAQS",
+        "heading": "Frequently asked questions",
+        "show_help_cta": true,
+        "cta_bg": "#3A4A38",
+        "cta_heading": "We're Here to Help",
+        "cta_subtext": "Have a specific question about diamond grading, ring sizing, custom orders, or partner jewellers? Reach out to our team and we'll respond within 1–2 business days.",
+        "cta_label": "CONTACT US",
+        "cta_link": "/pages/contact"
       },
       "blocks": {
+        "cat1": { "type": "category", "settings": { "title": "Craftsmanship & Materials" } },
         "f1": {
           "type": "faq",
           "settings": {
@@ -18,39 +25,63 @@
           "type": "faq",
           "settings": {
             "question": "Why does CraftArena use imported Italian alloys?",
-            "answer": "High-grade imported Italian alloys give our 18K and 14K Yellow, Rose, and White Gold creations richer metal color tones, a finer mirror surface finish, higher structural resilience, and long-lasting lustre that exceeds standard industry benchmarks."
+            "answer": "High-grade imported Italian alloys give our 18K and 14K Yellow, Rose, and White Gold creations richer metal color tones, a finer mirror surface finish, higher structural resilience, and long-lasting lustre that exceeds industry benchmarks."
           }
         },
         "f3": {
           "type": "faq",
           "settings": {
             "question": "Is all gold jewellery BIS Hallmarked and are diamonds responsibly mined?",
-            "answer": "Yes. Every CraftArena creation is crafted in BIS Hallmarked 18K or 14K gold and set exclusively with authentic, responsibly-mined natural diamonds (available in VVS E-F and SI I-J clarity grades) with transparent weight and purity documentation."
+            "answer": "Yes. Every CraftArena creation is cast in BIS Hallmarked 18K or 14K gold and set exclusively with authentic, responsibly-mined natural diamonds (available in VVS E-F and SI I-J clarity grades) accompanied by purity and authenticity documentation."
           }
         },
+        "cat2": { "type": "category", "settings": { "title": "Orders, Pricing & Payment" } },
         "f4": {
           "type": "faq",
           "settings": {
-            "question": "Can I customize gold purity, metal color, and diamond clarity?",
-            "answer": "Yes! Directly on every product page, you can select your preferred Gold Color (Yellow, Rose, or White Gold), Purity (18K or 14K), and Natural Diamond Grade — with real-time factory-direct pricing synchronized from our ERP master."
+            "question": "What payment methods are accepted? Is Cash on Delivery available?",
+            "answer": "All orders on CraftArena Jewels are 100% prepaid — Cash on Delivery (COD) is not available. We accept Credit & Debit Cards (Visa, Mastercard, RuPay), UPI (GPay, PhonePe, Paytm, BHIM), Net Banking, supported Digital Wallets, and eligible EMI options through our encrypted payment gateway."
           }
         },
         "f5": {
           "type": "faq",
           "settings": {
-            "question": "How does CraftArena's factory-direct & partner jeweller model work?",
-            "answer": "Because we manage end-to-end manufacturing, design, and R&D completely under one roof in Surat, we connect customers with authentic factory-direct diamond jewellery online and through trusted neighborhood partner jewellers across India — eliminating unnecessary markups."
+            "question": "How are prices calculated and can I customize purity or color?",
+            "answer": "Our prices synchronize automatically with live bullion and diamond rates directly from our manufacturing ERP for fair, transparent factory-direct pricing. On every product page, you can select your preferred Gold Color (Yellow, Rose, White), Purity (18K or 14K), and Diamond Clarity."
           }
         },
+        "cat3": { "type": "category", "settings": { "title": "Shipping & Insured Delivery" } },
         "f6": {
           "type": "faq",
           "settings": {
-            "question": "How are prices calculated and is shipping insured?",
-            "answer": "Our prices synchronize automatically with live bullion and diamond rates directly from our manufacturing ERP for fair, transparent pricing. Every order ships with 100% complimentary transit insurance and verified signature delivery."
+            "question": "How is my jewellery shipped and insured?",
+            "answer": "Every shipment is 100% insured in transit at zero extra risk until signed delivery via specialised high-value jewellery logistics partners in tamper-evident packaging. Recipients are required to present a government photo ID and signature upon delivery."
+          }
+        },
+        "f7": {
+          "type": "faq",
+          "settings": {
+            "question": "What are the dispatch and delivery timelines?",
+            "answer": "Ready-to-ship designs are generally dispatched within 2–4 working days after payment verification. Made-to-order or customised pieces are crafted fresh at our Surat atelier and generally dispatched within 10–18 working days."
+          }
+        },
+        "cat4": { "type": "category", "settings": { "title": "Returns, Exchanges & Care" } },
+        "f8": {
+          "type": "faq",
+          "settings": {
+            "question": "What is CraftArena's return and refund policy?",
+            "answer": "You may raise a return request within 24 hours of receiving your order via our official email or WhatsApp, provided the jewellery is unused, unworn, unaltered, and returned with its original invoice, certificate, tags, security seal, and packaging. Approved refunds are processed within 7–10 working days after quality inspection."
+          }
+        },
+        "f9": {
+          "type": "faq",
+          "settings": {
+            "question": "Are custom-made or personalised pieces eligible for return?",
+            "answer": "Custom-made, personalised, engraved, made-to-order, or third-party altered pieces are not eligible for change-of-mind returns. Genuine manufacturing defects or incorrect deliveries are always resolved promptly in accordance with applicable Indian consumer protection laws."
           }
         }
       },
-      "block_order": ["f1", "f2", "f3", "f4", "f5", "f6"]
+      "block_order": ["cat1", "f1", "f2", "f3", "cat2", "f4", "f5", "cat3", "f6", "f7", "cat4", "f8", "f9"]
     }
   },
   "order": ["faqs"]

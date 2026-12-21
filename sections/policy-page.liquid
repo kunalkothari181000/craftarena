@@ -1,81 +1,38 @@
-<section class="ca-policy-hero">
-  <div class="page-width ca-policy-hero__inner">
-    {%- if section.settings.eyebrow != blank -%}
-      <span class="ca-eyebrow">{{ section.settings.eyebrow }}</span>
-    {%- endif -%}
-    <h1 class="h1">{{ section.settings.heading | default: page.title }}</h1>
-    {%- if section.settings.intro != blank -%}
-      <p class="ca-policy-hero__intro">{{ section.settings.intro }}</p>
-    {%- endif -%}
-    {%- if section.settings.updated_note != blank -%}
-      <div class="ca-policy-hero__meta">{{ section.settings.updated_note }}</div>
-    {%- endif -%}
+<section class="shopify-policy__container ca-policy-clean">
+  <div class="shopify-policy__title">
+    <h1>{{ section.settings.heading | default: page.title }}</h1>
   </div>
-</section>
 
-<section class="ca-section ca-policy-body">
-  <div class="page-width ca-policy-layout">
-    {%- if section.blocks.size > 1 -%}
-      <aside class="ca-policy-toc" aria-label="Policy sections">
-        <div class="ca-policy-toc__title">Contents</div>
-        <nav class="ca-policy-toc__nav">
-          {%- for block in section.blocks -%}
-            <a href="#policy-clause-{{ forloop.index }}">
-              <span class="ca-policy-toc__num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
-              <span>{{ block.settings.title }}</span>
-            </a>
-          {%- endfor -%}
-        </nav>
-      </aside>
+  <div class="shopify-policy__body rte">
+    {%- if section.settings.intro != blank -%}
+      <p>{{ section.settings.intro }}</p>
     {%- endif -%}
 
-    <div class="ca-policy-content">
-      {%- for block in section.blocks -%}
-        <article id="policy-clause-{{ forloop.index }}" class="ca-policy-clause" {{ block.shopify_attributes }}>
-          <div class="ca-policy-clause__head">
-            <span class="ca-policy-clause__num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
-            <h2 class="h3">{{ block.settings.title }}</h2>
-          </div>
-          <div class="ca-policy-clause__text">
-            {{ block.settings.content }}
-          </div>
-        </article>
-      {%- endfor -%}
+    {%- for block in section.blocks -%}
+      <div class="ca-policy-block" {{ block.shopify_attributes }}>
+        <h2>{{ forloop.index }}. {{ block.settings.title }}</h2>
+        {{ block.settings.content }}
+      </div>
+    {%- endfor -%}
 
-      {%- if section.settings.show_support_box -%}
-        <div class="ca-policy-support">
-          <span class="ca-eyebrow">{{ section.settings.support_eyebrow | default: 'CUSTOMER SUPPORT' }}</span>
-          <h3 class="h3">{{ section.settings.support_heading | default: 'CraftArena Jewels — Concierge & Support' }}</h3>
-          {%- if section.settings.support_text != blank -%}
-            <p class="ca-policy-support__intro">{{ section.settings.support_text }}</p>
-          {%- endif -%}
-          <div class="ca-policy-support__grid">
-            <div>
-              <div class="ca-policy-support__label">Official Email</div>
-              <div class="ca-policy-support__val">
-                {%- assign s_email = section.settings.support_email | default: shop.email -%}
-                <a href="mailto:{{ s_email }}">{{ s_email }}</a>
-              </div>
-            </div>
-            <div>
-              <div class="ca-policy-support__label">Phone / WhatsApp</div>
-              <div class="ca-policy-support__val">{{ section.settings.support_phone | default: 'Available on Contact Page' }}</div>
-            </div>
-            <div>
-              <div class="ca-policy-support__label">Website</div>
-              <div class="ca-policy-support__val"><a href="{{ shop.url }}">{{ shop.url | remove: 'https://' | remove: 'http://' }}</a></div>
-            </div>
-            <div>
-              <div class="ca-policy-support__label">Support Hours</div>
-              <div class="ca-policy-support__val">{{ section.settings.support_hours | default: 'Mon – Sat, 10:00 AM – 7:00 PM IST' }}</div>
-            </div>
-          </div>
-          {%- if section.settings.closing_note != blank -%}
-            <p class="ca-policy-support__closing">{{ section.settings.closing_note }}</p>
-          {%- endif -%}
-        </div>
-      {%- endif -%}
-    </div>
+    {%- if section.settings.show_support_box -%}
+      <div class="ca-policy-block">
+        <h2>{{ section.settings.support_heading | default: 'Contact Us' }}</h2>
+        {%- if section.settings.support_text != blank -%}
+          <p>{{ section.settings.support_text }}</p>
+        {%- endif -%}
+        <p>
+          <strong>Craftarena Jewels – Customer Support</strong><br>
+          {%- assign s_email = section.settings.support_email | default: shop.email -%}
+          Email: <a href="mailto:{{ s_email }}">{{ s_email }}</a><br>
+          Phone / WhatsApp: {{ section.settings.support_phone | default: 'Available on Contact Page' }}<br>
+          Website: <a href="{{ shop.url }}">{{ shop.url | remove: 'https://' | remove: 'http://' }}</a>
+        </p>
+        {%- if section.settings.closing_note != blank -%}
+          <p><em>{{ section.settings.closing_note }}</em></p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
   </div>
 </section>
 
@@ -83,19 +40,19 @@
 {
   "name": "Editorial Policy Page",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "CRAFTARENA JEWELS • POLICY" },
-    { "type": "inline_richtext", "id": "heading", "label": "Page Heading", "default": "Store <em>Policy</em>" },
+    { "type": "text", "id": "eyebrow", "label": "Optional eyebrow (unused in minimalist Elvara layout)" },
+    { "type": "inline_richtext", "id": "heading", "label": "Page Heading", "default": "Store Policy" },
     { "type": "textarea", "id": "intro", "label": "Introductory statement" },
-    { "type": "text", "id": "updated_note", "label": "Subtitle / Jurisdiction note", "default": "CraftArena Jewels • Applicable across India" },
-    { "type": "header", "content": "Customer Support Box" },
-    { "type": "checkbox", "id": "show_support_box", "label": "Show Customer Support Box", "default": true },
-    { "type": "text", "id": "support_eyebrow", "label": "Support eyebrow", "default": "CUSTOMER SUPPORT" },
-    { "type": "text", "id": "support_heading", "label": "Support heading", "default": "CraftArena Jewels — Customer Support" },
-    { "type": "textarea", "id": "support_text", "label": "Support intro text", "default": "For return, exchange, payment, shipping, or privacy assistance, please reach out to our team." },
+    { "type": "text", "id": "updated_note", "label": "Optional note" },
+    { "type": "header", "content": "Customer Support Details" },
+    { "type": "checkbox", "id": "show_support_box", "label": "Show Customer Support section", "default": true },
+    { "type": "text", "id": "support_eyebrow", "label": "Support label" },
+    { "type": "text", "id": "support_heading", "label": "Support heading", "default": "Contact Us" },
+    { "type": "textarea", "id": "support_text", "label": "Support intro text", "default": "For return, exchange, payment, shipping, or privacy assistance, please contact our team." },
     { "type": "text", "id": "support_email", "label": "Official support email (leave blank to use Shopify store email)" },
     { "type": "text", "id": "support_phone", "label": "Phone / WhatsApp number", "default": "+91 (Update in Theme Customizer)" },
     { "type": "text", "id": "support_hours", "label": "Support hours", "default": "Mon – Sat, 10:00 AM – 7:00 PM IST" },
-    { "type": "text", "id": "closing_note", "label": "Closing signature", "default": "CraftArena Jewels — A Legacy of Trust & Craftsmanship." }
+    { "type": "text", "id": "closing_note", "label": "Closing signature", "default": "Craftarena Jewels – A Legacy of Trust & Craftsmanship." }
   ],
   "blocks": [
     {
