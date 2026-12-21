@@ -1,0 +1,94 @@
+<section class="ca-section ca-innovations ca-reveal">
+  <div class="page-width">
+    <div class="ca-innovations__head">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="ca-eyebrow">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+      <h2 class="h2">{{ section.settings.heading | default: 'Engineering <em>Brilliance</em> In-House' }}</h2>
+      {%- if section.settings.subtext != blank -%}
+        <p class="ca-innovations__sub">{{ section.settings.subtext }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.show_papercast_compare -%}
+      <div class="ca-papercast-banner">
+        <div class="ca-papercast-banner__info">
+          <span class="ca-eyebrow" style="color:var(--color-gold);">{{ section.settings.compare_eyebrow | default: 'PIONEERED IN-HOUSE' }}</span>
+          <h3 class="h3">{{ section.settings.compare_heading | default: 'Papercast™ Foundry Technique — <em>The Original</em>' }}</h3>
+          <p>{{ section.settings.compare_body | default: 'Through optimized metal-wall engineering and post-casting structural reinforcement, our proprietary Papercast™ technique reduces gold weight by 20%–30% in the exact same Karat while preserving identical diamond weight, bold visual volume, and lifetime durability.' }}</p>
+        </div>
+
+        <div class="ca-papercast-compare">
+          <div class="ca-papercast-card">
+            <span class="ca-papercast-card__tag">{{ section.settings.normal_label | default: 'NORMAL CASTING' }}</span>
+            <div class="ca-papercast-card__weight">{{ section.settings.normal_weight | default: '6.38 gm' }}</div>
+            <div class="ca-papercast-card__spec">{{ section.settings.normal_spec | default: '14K Gold  |  Diamond 1.90 ct' }}</div>
+            <div class="ca-papercast-card__note">Standard dense wall casting</div>
+          </div>
+
+          <div class="ca-papercast-card ca-papercast-card--highlight">
+            <span class="ca-papercast-card__tag">{{ section.settings.papercast_label | default: 'CRAFTARENA PAPERCAST' }}</span>
+            <div class="ca-papercast-card__weight">{{ section.settings.papercast_weight | default: '4.96 gm' }}</div>
+            <div class="ca-papercast-card__spec">{{ section.settings.papercast_spec | default: '14K Gold  |  Diamond 1.90 ct' }}</div>
+            <div class="ca-papercast-card__note">{{ section.settings.papercast_note | default: '20%–30% lighter • Same diamond spread • Reinforced strength' }}</div>
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+
+    <div class="ca-innovations__grid">
+      {%- for block in section.blocks -%}
+        <div class="ca-innovation-card" {{ block.shopify_attributes }}>
+          <div class="ca-innovation-card__num">{{ block.settings.number }}</div>
+          <h3 class="h4">{{ block.settings.title }}</h3>
+          <p>{{ block.settings.body }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "In-House Innovations",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "IN-HOUSE R&D & ENGINEERING" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Pioneered at <em>CraftArena Stellar</em>" },
+    { "type": "textarea", "id": "subtext", "label": "Intro copy", "default": "From proprietary casting engineering to Italian alloys and multi-angle optical diamond settings, every detail is developed under one roof in Surat." },
+    { "type": "checkbox", "id": "show_papercast_compare", "label": "Show Papercast weight comparison", "default": true },
+    { "type": "text", "id": "compare_eyebrow", "label": "Papercast eyebrow", "default": "PROPRIETARY CASTING" },
+    { "type": "inline_richtext", "id": "compare_heading", "label": "Papercast heading", "default": "Papercast™ Foundry Technique — <em>The Original</em>" },
+    { "type": "textarea", "id": "compare_body", "label": "Papercast description", "default": "Through optimized metal-wall engineering and post-casting structural reinforcement, our proprietary Papercast™ technique achieves 20%–30% gold weight reduction in the exact same Karat while preserving identical diamond weight, bold visual volume, and lifetime durability." },
+    { "type": "text", "id": "normal_label", "label": "Normal casting label", "default": "NORMAL CASTING" },
+    { "type": "text", "id": "normal_weight", "label": "Normal casting weight", "default": "6.38 gm" },
+    { "type": "text", "id": "normal_spec", "label": "Normal casting spec", "default": "14K Gold  |  Diamond 1.90 ct" },
+    { "type": "text", "id": "papercast_label", "label": "Papercast label", "default": "CRAFTARENA PAPERCAST" },
+    { "type": "text", "id": "papercast_weight", "label": "Papercast weight", "default": "4.96 gm" },
+    { "type": "text", "id": "papercast_spec", "label": "Papercast spec", "default": "14K Gold  |  Diamond 1.90 ct" },
+    { "type": "text", "id": "papercast_note", "label": "Papercast benefit note", "default": "20%–30% lighter • Same diamond spread • Reinforced strength" }
+  ],
+  "blocks": [
+    {
+      "type": "pillar",
+      "name": "Innovation Pillar",
+      "settings": [
+        { "type": "text", "id": "number", "label": "Number", "default": "01" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Papercast Foundry Technique" },
+        { "type": "textarea", "id": "body", "label": "Description", "default": "Pioneered in-house casting innovation delivering 20%–30% lighter gold weight in the same karat with post-casting structural reinforcement and zero compromise on strength." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "In-House Innovations",
+      "blocks": [
+        { "type": "pillar", "settings": { "number": "01", "title": "Papercast™ Foundry", "body": "Pioneered in-house metal-wall engineering that reduces gold weight by 20%–30% in the same Karat while keeping diamond weight, visual volume, and structural durability intact." } },
+        { "type": "pillar", "settings": { "number": "02", "title": "Holographic Setting", "body": "Exclusive in-house multi-angle diamond setting innovation engineered to reveal captivating light-driven pattern variations from left and right viewing angles." } },
+        { "type": "pillar", "settings": { "number": "03", "title": "Imported Italian Alloys", "body": "High-grade imported Italian alloys deliver richer gold color tones, superior mirror polish, refined micro-detailing, and long-lasting lustre beyond industry benchmarks." } },
+        { "type": "pillar", "settings": { "number": "04", "title": "End-to-End In-House", "body": "Design, R&D, technique development, casting, micro-setting, and SOP-driven quality control unified under one roof at CraftArena Stellar in Surat." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

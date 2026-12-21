@@ -3,16 +3,16 @@
     "hero": {
       "type": "page-hero",
       "settings": {
-        "eyebrow": "EST. 1962 • BENARES",
-        "heading": "A Legacy of <em>Brilliance</em>",
-        "subtitle": "From Anirudh Kumar Alankar Mandir in Benares to a contemporary house of authentic, factory-direct diamond luxury."
+        "eyebrow": "EST. 1962 • BENARES TO SURAT",
+        "heading": "The Most Complete <em>Jewellery</em> House",
+        "subtitle": "Third-generation diamond dealers & jewellers — uniting six decades of Benares craftsmanship with modern Surat diamond engineering at CraftArena Stellar."
       }
     },
     "philosophy": {
       "type": "scrub-statement",
       "settings": {
-        "part_1": "Every legend begins with a spark — ours ignited in 1962 in Benares, uniting",
-        "part_2": "over six decades of heirloom mastery with",
+        "part_1": "Every legend begins with a spark — ours ignited in 1962 in Benares, evolving into",
+        "part_2": "third-generation mastery and in-house Surat engineering for",
         "part_3": "responsibly-mined diamonds crafted for generations.",
         "link_label": "EXPLORE THE COLLECTION",
         "link_url": "/collections/all-jewellery"
@@ -34,7 +34,7 @@
           "settings": {
             "number": "60+",
             "label": "Years of Legacy",
-            "sublabel": "Six decades redefining fine jewellery"
+            "sublabel": "Third-generation diamond dealers & jewellers"
           }
         },
         "m3": {
@@ -48,9 +48,9 @@
         "m4": {
           "type": "milestone",
           "settings": {
-            "number": "100%",
-            "label": "Factory-Direct",
-            "sublabel": "Fair pricing & responsibly-mined stones"
+            "number": "20–30%",
+            "label": "Lighter with Papercast",
+            "sublabel": "Same carat & volume, effortless comfort"
           }
         }
       },
@@ -61,21 +61,75 @@
       "settings": {
         "reverse": false,
         "fallback_asset": "ca-hero-3.jpg",
-        "eyebrow": "EST. 1962 • BENARES",
+        "eyebrow": "OUR ROOTS & HERITAGE",
         "heading": "A Regal <em>Heritage</em>",
-        "body": "Every legend begins with a spark — and ours ignited in 1962 under the banner of Anirudh Kumar Alankar Mandir in Benares. Born from passion and precision, CraftArena has grown into a revered house of luxury, redefining jewellery for generations. With a wealth of industry knowledge, over 100 man-years of collective experience, and a legacy spanning more than six decades, our journey is deeply rooted in craftsmanship, innovation, artistic expression, and a commitment to excellence.",
+        "body": "Every legend begins with a spark — and ours ignited in 1962 under the banner of Anirudh Kumar Alankar Mandir in Benares (Varanasi), a historic centre of fine craftsmanship and precision detailing. Expanding into the world's diamond manufacturing hub of Surat, CraftArena bridges heritage artistry with modern diamond engineering. Backed by over 100 man-years of collective experience and six decades of excellence, our journey is rooted in craftsmanship, innovation, and artistic expression.",
         "button_label": "EXPLORE SOLITAIRES",
         "button_link": "/collections/soulitaire"
       }
+    },
+    "innovations": {
+      "type": "craft-innovations",
+      "settings": {
+        "eyebrow": "IN-HOUSE R&D & ENGINEERING",
+        "heading": "Pioneered at <em>CraftArena Stellar</em>",
+        "subtext": "Design to finishing under one roof — uniting proprietary casting innovation, imported Italian alloys, and exclusive diamond settings to create lightweight, high-impact fine jewellery.",
+        "show_papercast_compare": true,
+        "compare_eyebrow": "PROPRIETARY CASTING INNOVATION",
+        "compare_heading": "Papercast™ Foundry Technique — <em>The Original</em>",
+        "compare_body": "Through optimized metal-wall engineering and post-casting structural reinforcement, our pioneered Papercast™ technique delivers a 20%–30% gold weight reduction in the exact same Karat while preserving identical diamond weight, bold visual volume, and zero compromise on durability.",
+        "normal_label": "NORMAL CASTING",
+        "normal_weight": "6.38 gm",
+        "normal_spec": "14K Gold  |  Diamond 1.90 ct",
+        "papercast_label": "CRAFTARENA PAPERCAST",
+        "papercast_weight": "4.96 gm",
+        "papercast_spec": "14K Gold  |  Diamond 1.90 ct",
+        "papercast_note": "20%–30% lighter • Same visual volume • Reinforced strength"
+      },
+      "blocks": {
+        "i1": {
+          "type": "pillar",
+          "settings": {
+            "number": "01",
+            "title": "Papercast™ Foundry",
+            "body": "Optimized metal-wall engineering achieving 20%–30% lighter gold weight in the exact same Karat — making bold diamond statements comfortably wearable and more attainable."
+          }
+        },
+        "i2": {
+          "type": "pillar",
+          "settings": {
+            "number": "02",
+            "title": "Holographic Setting",
+            "body": "An exclusive in-house multi-angle diamond setting that reveals captivating light-driven pattern shifts from left and right viewing angles."
+          }
+        },
+        "i3": {
+          "type": "pillar",
+          "settings": {
+            "number": "03",
+            "title": "Imported Italian Alloys",
+            "body": "High-end imported Italian alloys deliver richer gold color tones, superior mirror polish, intricate micro-detailing, and lasting lustre beyond industry benchmarks."
+          }
+        },
+        "i4": {
+          "type": "pillar",
+          "settings": {
+            "number": "04",
+            "title": "End-to-End In-House",
+            "body": "From trend-aligned creative design and own R&D to casting, micro-setting, and SOP-driven quality control — crafted completely under one roof at CraftArena Stellar."
+          }
+        }
+      },
+      "block_order": ["i1", "i2", "i3", "i4"]
     },
     "split_2": {
       "type": "editorial-split",
       "settings": {
         "reverse": true,
         "fallback_asset": "ca-editorial-engagement.jpg",
-        "eyebrow": "OUR MISSION",
+        "eyebrow": "OUR SMART MODEL",
         "heading": "Diamond Dreams, <em>Made Real</em>",
-        "body": "We're on a mission to democratize brilliance ownership in India, one diamond at a time. Our unique model connects consumers with authentic, factory-direct diamond jewellery through our trusted partner jewellers right in their neighborhood. We are committed to fair, transparent pricing and the use of responsibly-mined diamonds, turning timeless luxury into an attainable reality. With a collection crafted to suit every style, we have something for everyone.",
+        "body": "We're on a mission to democratize brilliance ownership in India, one diamond at a time. Our unique model connects consumers with authentic, factory-direct diamond jewellery through our trusted partner jewellers right in their neighborhood. Committed to fair, transparent pricing and responsibly-mined natural diamonds, we turn timeless luxury into an attainable reality — lightweight diamond jewellery with grand visual impact crafted to suit every style.",
         "button_label": "DISCOVER ALL DESIGNS",
         "button_link": "/collections/all-jewellery"
       }
@@ -85,10 +139,10 @@
       "settings": {
         "reverse": false,
         "fallback_asset": "ca-split-sculpted.jpg",
-        "eyebrow": "THE CRAFTARENA PROMISE",
-        "heading": "Factory-Direct, <em>Neighborhood Trust</em>",
-        "body": "Each piece is sculpted in BIS hallmarked 18K and 14K Yellow, Rose, and White Gold and set with certified natural diamonds — uniting six decades of family-jeweller trust with transparent, direct-from-atelier pricing.",
-        "button_label": "GET IN TOUCH",
+        "eyebrow": "LEADERSHIP & EXCELLENCE",
+        "heading": "Built on Trust, <em>Driven by Precision</em>",
+        "body": "As third-generation diamond dealers and jewellers, CraftArena operates as a corporate-structured, professionally managed house with dedicated leadership across design, R&D, manufacturing, operations, and quality assurance. Every BIS hallmarked 18K and 14K piece undergoes rigorous SOP-driven inspection for superior polish, enduring strength, and transparent pricing.",
+        "button_label": "PARTNER OR CONNECT WITH US",
         "button_link": "/pages/contact"
       }
     },
@@ -99,16 +153,16 @@
           "type": "pillar",
           "settings": {
             "icon": "shield",
-            "title": "Heritage Since 1962",
-            "subtitle": "Born at Anirudh Kumar Alankar Mandir, Benares"
+            "title": "60+ Years Legacy",
+            "subtitle": "Est. 1962 in Benares, engineered in Surat"
           }
         },
         "t2": {
           "type": "pillar",
           "settings": {
             "icon": "diamond",
-            "title": "Responsibly Mined",
-            "subtitle": "Authentic, ethically sourced natural diamonds"
+            "title": "Papercast & Italian Alloys",
+            "subtitle": "20%–30% lighter weight with superior polish"
           }
         },
         "t3": {
@@ -123,13 +177,13 @@
           "type": "pillar",
           "settings": {
             "icon": "return",
-            "title": "BIS Hallmarked Gold",
-            "subtitle": "Certified 18K & 14K purity & insured delivery"
+            "title": "Responsibly Mined",
+            "subtitle": "Certified natural diamonds & BIS hallmarked gold"
           }
         }
       },
       "block_order": ["t1", "t2", "t3", "t4"]
     }
   },
-  "order": ["hero", "philosophy", "heritage_stats", "split_1", "split_2", "split_3", "trust"]
+  "order": ["hero", "philosophy", "heritage_stats", "split_1", "innovations", "split_2", "split_3", "trust"]
 }

@@ -51,10 +51,10 @@
     "statement": {
       "type": "scrub-statement",
       "settings": {
-        "part_1": "At CraftArena Jewels, we sculpt",
-        "part_2": "heirloom diamond rings that honor tradition, precision, and the brilliance of",
-        "part_3": "BIS hallmarked gold & natural VVS diamonds.",
-        "link_label": "DISCOVER OUR ATELIER",
+        "part_1": "Born in Benares in 1962 and engineered in Surat, we craft",
+        "part_2": "lightweight, factory-direct diamond rings with Italian alloys and",
+        "part_3": "responsibly-mined diamonds & BIS hallmarked gold.",
+        "link_label": "DISCOVER OUR HERITAGE",
         "link_url": "/pages/about-us"
       }
     },
@@ -118,10 +118,10 @@
         "before_label": "18K Yellow Gold",
         "after_label": "18K Rose Gold",
         "right_title": "Captured in Light",
-        "story_eyebrow": "THE ATELIER",
-        "story_text": "Every CraftArena solitaire is curated in 18K and 14K BIS hallmarked gold across warm Yellow, blush Rose, and crisp White finishes — letting you tailor both metal and diamond clarity (VVS E-F or SI I-J) to your personal signature.",
-        "craft_eyebrow": "CERTIFICATION",
-        "craft_text": "Synchronized directly with our jewellery ERP master records, every ring arrives with verified gross weight, net gold weight, HSN 71131910 GST invoice, and certified natural diamond grading.",
+        "story_eyebrow": "PAPERCAST™ & ITALIAN ALLOYS",
+        "story_text": "Engineered in-house at CraftArena Stellar in Surat, our pioneered Papercast™ foundry technique achieves 20%–30% lighter gold weight without sacrificing diamond spread or strength — finished with imported Italian alloys across Yellow, Rose, and White Gold.",
+        "craft_eyebrow": "60+ YEARS OF TRUST",
+        "craft_text": "Rooted in our 1962 Benares heritage and synchronized directly with our ERP master records, every ring delivers factory-direct transparent pricing, verified gold & diamond weights, and responsibly-mined certified natural stones.",
         "button_label": "EXPLORE THE SOULITAIRE EDIT",
         "button_link": "/collections/soulitaire"
       }
@@ -166,7 +166,7 @@
       "type": "marquee-reviews",
       "settings": {
         "show_marquee": true,
-        "marquee_text": "BIS HALLMARKED 18K & 14K GOLD • NATURAL VVS E-F DIAMONDS • INSURED DOORSTEP DELIVERY • LIVE TRANSPARENT PRICING"
+        "marquee_text": "EST. 1962 BENARES TO SURAT • PAPERCAST™ LIGHTWEIGHT ENGINEERING • IMPORTED ITALIAN ALLOYS • RESPONSIBLY-MINED NATURAL DIAMONDS • FACTORY-DIRECT TRANSPARENT PRICING"
       },
       "blocks": {
         "r1": {
@@ -206,9 +206,9 @@
         "heading": "Stories & Craftsmanship"
       },
       "blocks": {
-        "j1": { "type": "story", "settings": { "title": "VVS E-F vs SI I-J: Choosing Your Ideal Natural Diamond", "meta": "Diamond Guide • CraftArena Atelier", "link": "/pages/about-us" } },
-        "j2": { "type": "story", "settings": { "title": "18K Yellow Gold vs 18K Rose Gold: Finding Your Tone", "meta": "Metal Craft • CraftArena Atelier", "link": "/collections/soulitaire" } },
-        "j3": { "type": "story", "settings": { "title": "The Meaning Behind Toi Et Moi & Engagement Rings", "meta": "Bridal Edit • CraftArena Atelier", "link": "/collections/toi-et-moi" } }
+        "j1": { "type": "story", "settings": { "title": "Inside Papercast™: 20–30% Lighter Gold, Same Grand Diamond Spread", "meta": "In-House R&D • CraftArena Stellar", "link": "/pages/about-us" } },
+        "j2": { "type": "story", "settings": { "title": "Why Imported Italian Alloys Elevate 18K Yellow & Rose Gold Lustre", "meta": "Craft & Finishing • CraftArena Atelier", "link": "/pages/about-us" } },
+        "j3": { "type": "story", "settings": { "title": "From Benares (1962) to Surat: Six Decades of Diamond Engineering", "meta": "Heritage • Anirudh Kumar Alankar Mandir", "link": "/pages/about-us" } }
       },
       "block_order": ["j1", "j2", "j3"]
     },

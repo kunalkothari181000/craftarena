@@ -2,13 +2,55 @@
   "sections": {
     "faqs": {
       "type": "faq-accordions",
-      "blocks": {
-        "f1": { "type": "faq", "settings": { "question": "Is all gold jewellery BIS Hallmarked?", "answer": "Yes, every gold piece is BIS Hallmarked and accompanied by certified purity and natural diamond documentation." } },
-        "f2": { "type": "faq", "settings": { "question": "Can I choose between 18K and 14K gold or metal colors?", "answer": "Yes! Select Yellow Gold, Rose Gold, White Gold, purity, and diamond quality directly on every product page." } },
-        "f3": { "type": "faq", "settings": { "question": "How is shipping insured?", "answer": "Every order ships with 100% complimentary transit insurance and verified signature delivery." } },
-        "f4": { "type": "faq", "settings": { "question": "How are prices calculated?", "answer": "Our prices synchronize directly with live bullion and diamond rates from our jewellery ERP system for complete transparency." } }
+      "settings": {
+        "eyebrow": "CRAFTARENA CONCIERGE",
+        "heading": "Frequently Asked Questions"
       },
-      "block_order": ["f1", "f2", "f3", "f4"]
+      "blocks": {
+        "f1": {
+          "type": "faq",
+          "settings": {
+            "question": "What is CraftArena's Papercast™ Foundry Technique?",
+            "answer": "Pioneered in-house at our Surat manufacturing facility (CraftArena Stellar), Papercast™ uses precision metal-wall engineering and post-casting structural reinforcement to reduce gold weight by 20%–30% in the exact same Karat — while keeping diamond carat weight, bold visual volume, and everyday durability completely intact."
+          }
+        },
+        "f2": {
+          "type": "faq",
+          "settings": {
+            "question": "Why does CraftArena use imported Italian alloys?",
+            "answer": "High-grade imported Italian alloys give our 18K and 14K Yellow, Rose, and White Gold creations richer metal color tones, a finer mirror surface finish, higher structural resilience, and long-lasting lustre that exceeds standard industry benchmarks."
+          }
+        },
+        "f3": {
+          "type": "faq",
+          "settings": {
+            "question": "Is all gold jewellery BIS Hallmarked and are diamonds responsibly mined?",
+            "answer": "Yes. Every CraftArena creation is crafted in BIS Hallmarked 18K or 14K gold and set exclusively with authentic, responsibly-mined natural diamonds (available in VVS E-F and SI I-J clarity grades) with transparent weight and purity documentation."
+          }
+        },
+        "f4": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I customize gold purity, metal color, and diamond clarity?",
+            "answer": "Yes! Directly on every product page, you can select your preferred Gold Color (Yellow, Rose, or White Gold), Purity (18K or 14K), and Natural Diamond Grade — with real-time factory-direct pricing synchronized from our ERP master."
+          }
+        },
+        "f5": {
+          "type": "faq",
+          "settings": {
+            "question": "How does CraftArena's factory-direct & partner jeweller model work?",
+            "answer": "Because we manage end-to-end manufacturing, design, and R&D completely under one roof in Surat, we connect customers with authentic factory-direct diamond jewellery online and through trusted neighborhood partner jewellers across India — eliminating unnecessary markups."
+          }
+        },
+        "f6": {
+          "type": "faq",
+          "settings": {
+            "question": "How are prices calculated and is shipping insured?",
+            "answer": "Our prices synchronize automatically with live bullion and diamond rates directly from our manufacturing ERP for fair, transparent pricing. Every order ships with 100% complimentary transit insurance and verified signature delivery."
+          }
+        }
+      },
+      "block_order": ["f1", "f2", "f3", "f4", "f5", "f6"]
     }
   },
   "order": ["faqs"]
