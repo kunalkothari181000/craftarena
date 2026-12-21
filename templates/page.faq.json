@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "faqs": {
+      "type": "faq-accordions",
+      "blocks": {
+        "f1": { "type": "faq", "settings": { "question": "Is all gold jewellery BIS Hallmarked?", "answer": "Yes, every gold piece is BIS Hallmarked and accompanied by certified purity and natural diamond documentation." } },
+        "f2": { "type": "faq", "settings": { "question": "Can I choose between 18K and 14K gold or metal colors?", "answer": "Yes! Select Yellow Gold, Rose Gold, White Gold, purity, and diamond quality directly on every product page." } },
+        "f3": { "type": "faq", "settings": { "question": "How is shipping insured?", "answer": "Every order ships with 100% complimentary transit insurance and verified signature delivery." } },
+        "f4": { "type": "faq", "settings": { "question": "How are prices calculated?", "answer": "Our prices synchronize directly with live bullion and diamond rates from our jewellery ERP system for complete transparency." } }
+      },
+      "block_order": ["f1", "f2", "f3", "f4"]
+    }
+  },
+  "order": ["faqs"]
+}

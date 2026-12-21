@@ -1,0 +1,26 @@
+<article class="ca-section">
+  <div class="page-width" style="max-width:86rem;">
+    <div style="text-align:center; margin-bottom:3.6rem;">
+      <span class="ca-eyebrow">{{ blog.title }}</span>
+      <h1 class="h1" style="margin-bottom:1.4rem;">{{ article.title }}</h1>
+      <div style="opacity:0.65;">{{ article.published_at | date: '%B %d, %Y' }} &bull; {{ article.author }}</div>
+    </div>
+
+    {%- if article.image -%}
+      <div style="margin-bottom:4rem;">
+        <img src="{{ article.image | image_url: width: 1400 }}" alt="{{ article.title | escape }}" style="width:100%; height:auto;">
+      </div>
+    {%- endif -%}
+
+    <div style="font-size:1.55rem; line-height:1.8; color:rgba(28,27,26,0.85);">
+      {{ article.content }}
+    </div>
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "Main Article",
+  "settings": []
+}
+{% endschema %}

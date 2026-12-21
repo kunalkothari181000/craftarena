@@ -1,0 +1,36 @@
+<section class="ca-section">
+  <div class="page-width">
+    <div style="text-align:center; margin-bottom:4.8rem;">
+      <span class="ca-eyebrow">COLLECTIONS</span>
+      <h1 class="h1">{{ section.settings.title | default: 'Explore Our Collections' }}</h1>
+    </div>
+
+    <div class="ca-grid-3">
+      {%- for col in collections -%}
+        {%- unless col.handle == 'frontpage' -%}
+          {%- assign img = col.image | default: col.products.first.featured_image -%}
+          <a href="{{ col.url }}" class="ca-editorial-card" style="min-height:38rem;">
+            {%- if img -%}<img class="ca-editorial-card__bg" src="{{ img | image_url: width: 900 }}" alt="{{ col.title | escape }}" loading="lazy">{%- endif -%}
+            <div class="ca-editorial-card__shade"></div>
+            <div class="ca-editorial-card__top">
+              <span class="ca-eyebrow">{{ col.all_products_count }} DESIGNS</span>
+              <h2 class="h3">{{ col.title }}</h2>
+            </div>
+            <div class="ca-editorial-card__bottom">
+              <span class="ca-btn ca-btn--white">EXPLORE</span>
+            </div>
+          </a>
+        {%- endunless -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "All Collections List",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "Explore Our Collections" }
+  ]
+}
+{% endschema %}

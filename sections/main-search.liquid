@@ -1,0 +1,33 @@
+<section class="ca-section">
+  <div class="page-width">
+    <div style="max-width:64rem; margin:0 auto 4.8rem; text-align:center;">
+      <span class="ca-eyebrow">SEARCH</span>
+      <h1 class="h1" style="margin-bottom:2.4rem;">Find Your Piece</h1>
+      <form action="{{ routes.search_url }}" method="get" style="display:flex; gap:0.8rem;">
+        <input type="search" name="q" value="{{ search.terms | escape }}" class="ca-field" placeholder="Search rings, solitaires, 18K gold...">
+        <button type="submit" class="ca-btn ca-btn--primary">Search</button>
+      </form>
+    </div>
+
+    {%- if search.performed -%}
+      {%- if search.results_count == 0 -%}
+        <p style="text-align:center; opacity:0.7;">No results found for "{{ search.terms }}".</p>
+      {%- else -%}
+        <div class="ca-product-grid" style="--cols: 4;">
+          {%- for item in search.results -%}
+            {%- if item.object_type == 'product' -%}
+              {% render 'product-card', product: item %}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main Search Page",
+  "settings": []
+}
+{% endschema %}

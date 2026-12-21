@@ -1,0 +1,67 @@
+<section class="ca-section ca-section--tight ca-reveal">
+  <div class="page-width" style="text-align:center; margin-bottom:2.4rem;">
+    <span class="ca-eyebrow">{{ section.settings.eyebrow | default: 'JOIN US' }}</span>
+    <h2 class="h2">
+      {{ section.settings.heading_prefix | default: 'Follow us on Instagram' }}
+      <a href="{{ section.settings.social_url | default: settings.social_instagram | default: '#' }}" target="_blank" rel="noopener" style="text-decoration:underline; text-underline-offset:6px;">
+        {{ section.settings.handle | default: '@CRAFTARENA' }}
+      </a>
+    </h2>
+  </div>
+
+  <div class="ca-social-strip" style="padding-inline: var(--page-pad);">
+    {%- assign fallback_prods = collections['all-jewellery'].products -%}
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'callout' -%}
+        <div class="ca-social-callout" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+      {%- else -%}
+        {%- assign img = block.settings.image | default: fallback_prods[forloop.index0].featured_image -%}
+        <a href="{{ section.settings.social_url | default: settings.social_instagram | default: '#' }}" target="_blank" rel="noopener" class="ca-social-tile" {{ block.shopify_attributes }}>
+          {%- if img -%}<img src="{{ img | image_url: width: 520 }}" alt="" loading="lazy">{%- endif -%}
+        </a>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Social Instagram Strip",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "JOIN US" },
+    { "type": "text", "id": "heading_prefix", "label": "Heading prefix", "default": "Follow us on Instagram" },
+    { "type": "text", "id": "handle", "label": "Handle", "default": "@CRAFTARENA" },
+    { "type": "url", "id": "social_url", "label": "Instagram URL" }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Square Photo",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo" }
+      ]
+    },
+    {
+      "type": "callout",
+      "name": "Italic Text Callout",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Callout text", "default": "@CRAFTARENA" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Social Instagram Strip",
+      "blocks": [
+        { "type": "image" },
+        { "type": "image" },
+        { "type": "callout", "settings": { "text": "@CRAFTARENA" } },
+        { "type": "image" },
+        { "type": "image" },
+        { "type": "callout", "settings": { "text": "FOLLOW US" } },
+        { "type": "image" }
+      ]
+    }
+  ]
+}
+{% endschema %}

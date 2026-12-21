@@ -1,0 +1,28 @@
+{%- if settings.enable_promo_tab -%}
+  <button type="button" class="ca-promo-tab" data-open-newsletter>{{ settings.promo_tab_label | default: 'GET 10% OFF' }}</button>
+{%- endif -%}
+
+{%- if settings.enable_newsletter_popup -%}
+<div class="ca-modal" id="caNewsletterModal" data-auto-show="true" role="dialog" aria-modal="true" aria-label="Newsletter">
+  <button type="button" class="ca-modal__close" data-close-overlay aria-label="{{ 'general.accessibility.close' | t }}">✕</button>
+  <div class="ca-nl-modal__grid">
+    <div class="ca-nl-modal__body">
+      <span class="ca-eyebrow">{{ settings.popup_eyebrow | default: 'NEWSLETTER' }}</span>
+      <h2 class="h2" style="margin-bottom:1.8rem;">{{ settings.popup_heading | default: 'Receive 10% Off Your First Order' }}</h2>
+      {%- form 'customer' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter,welcome-popup">
+        <input type="email" name="contact[email]" class="ca-field" placeholder="Enter your email address" required style="margin-bottom:1.2rem;">
+        <button type="submit" class="ca-btn ca-btn--primary ca-btn--full">{{ settings.popup_button | default: 'UNLOCK 10% OFF' }}</button>
+      {%- endform -%}
+      <p style="font-size:1.2rem; opacity:0.6; margin-top:1.6rem;">{{ settings.popup_disclaimer }}</p>
+    </div>
+    <div class="ca-nl-modal__img">
+      {%- if settings.popup_image != blank -%}
+        <img src="{{ settings.popup_image | image_url: width: 900 }}" alt="CraftArena Jewels" loading="lazy">
+      {%- elsif collections['all-jewellery'].products.first.featured_image -%}
+        <img src="{{ collections['all-jewellery'].products.first.featured_image | image_url: width: 900 }}" alt="CraftArena Jewels" loading="lazy">
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+{%- endif -%}

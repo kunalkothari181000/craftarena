@@ -1,0 +1,79 @@
+{%- if section.settings.show_marquee -%}
+<div class="ca-marquee">
+  <div class="ca-marquee__track">
+    {%- for i in (1..6) -%}
+      <span class="ca-marquee__item">{{ section.settings.marquee_text | default: 'ETHICALLY SOURCED NATURAL DIAMONDS • BIS HALLMARKED GOLD • LIFETIME EXCHANGE' }}</span>
+    {%- endfor -%}
+  </div>
+</div>
+{%- endif -%}
+
+<section class="ca-section ca-reveal">
+  <div class="page-width">
+    <div class="ca-reviews-grid">
+      {%- assign fallback_prods = collections['all-jewellery'].products -%}
+      {%- for block in section.blocks -%}
+        {%- assign prod = block.settings.product | default: fallback_prods[forloop.index0] -%}
+        {%- assign photo = block.settings.image | default: prod.images[1] | default: prod.featured_image -%}
+        <article class="ca-review-card" {{ block.shopify_attributes }}>
+          <div class="ca-review-card__media">
+            {%- if photo -%}
+              <img src="{{ photo | image_url: width: 1000 }}" alt="{{ block.settings.author | escape }}" loading="lazy">
+            {%- endif -%}
+
+            {%- if prod != blank -%}
+              <div class="ca-glass-pill">
+                {%- if prod.featured_image -%}
+                  <img src="{{ prod.featured_image | image_url: width: 160 }}" alt="{{ prod.title | escape }}" loading="lazy">
+                {%- endif -%}
+                <div class="ca-glass-pill__info">
+                  <a href="{{ prod.url }}" class="ca-glass-pill__title">{{ prod.title }}</a>
+                  <div class="ca-glass-pill__price">{{ prod.price | money }}</div>
+                </div>
+                <button type="button" class="ca-glass-pill__bag" data-quick-view="{{ prod.handle }}" aria-label="Shop item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+                </button>
+              </div>
+            {%- endif -%}
+          </div>
+
+          <div class="ca-stars">★★★★★</div>
+          <p class="ca-review-card__quote">&ldquo;{{ block.settings.quote }}&rdquo;</p>
+          <div class="ca-review-card__author">{{ block.settings.author }} <em>Verified Buyer</em></div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Marquee & Reviews",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "checkbox", "id": "show_marquee", "label": "Show scrolling marquee strip", "default": true },
+    { "type": "text", "id": "marquee_text", "label": "Marquee text", "default": "ETHICALLY SOURCED NATURAL DIAMONDS • BIS HALLMARKED GOLD • LIFETIME EXCHANGE" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Editorial Review Card",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Lifestyle photo" },
+        { "type": "product", "id": "product", "label": "Linked product (frosted card)" },
+        { "type": "textarea", "id": "quote", "label": "Customer quote", "default": "The craftsmanship and sparkle exceeded every expectation. It sits effortlessly on the hand and feels like a true heirloom." },
+        { "type": "text", "id": "author", "label": "Customer name", "default": "Ananya M." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Marquee & Reviews",
+      "blocks": [
+        { "type": "review", "settings": { "author": "Ananya M.", "quote": "The diamond brilliance and finish exceeded every expectation. It feels lightweight yet unmistakably luxurious." } },
+        { "type": "review", "settings": { "author": "Rohan K.", "quote": "Transparent weight and diamond specifications made choosing our engagement solitaire effortless." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

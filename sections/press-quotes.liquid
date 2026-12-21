@@ -1,0 +1,49 @@
+<section class="ca-section ca-reveal" data-press-section>
+  <div class="page-width ca-press">
+    <span class="ca-eyebrow">{{ section.settings.eyebrow | default: 'IN THE PRESS' }}</span>
+    <div class="ca-press__quotes">
+      {%- for block in section.blocks -%}
+        <blockquote class="ca-press__quote {% if forloop.first %}is-active{% endif %}" {{ block.shopify_attributes }}>
+          &ldquo;{{ block.settings.quote }}&rdquo;
+        </blockquote>
+      {%- endfor -%}
+    </div>
+    <div class="ca-press__logos">
+      {%- for block in section.blocks -%}
+        <button type="button" class="ca-press__logo {% if forloop.first %}is-active{% endif %}">
+          {{ block.settings.publication }}
+        </button>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Press Quotes",
+  "max_blocks": 5,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "IN THE PRESS" }
+  ],
+  "blocks": [
+    {
+      "type": "press_quote",
+      "name": "Press Quote",
+      "settings": [
+        { "type": "text", "id": "publication", "label": "Publication name", "default": "VOGUE" },
+        { "type": "textarea", "id": "quote", "label": "Quote", "default": "Minimalist heirloom rings crafted with extraordinary diamond clarity and luminous 18K gold." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Press Quotes",
+      "blocks": [
+        { "type": "press_quote", "settings": { "publication": "VOGUE", "quote": "Modern heirloom rings crafted with extraordinary diamond brilliance and effortless daily wearability." } },
+        { "type": "press_quote", "settings": { "publication": "HARPER'S BAZAAR", "quote": "CraftArena Jewels brings fine studio craftsmanship to contemporary solitaires and sculptural gold." } },
+        { "type": "press_quote", "settings": { "publication": "ELLE", "quote": "Every piece feels intimate, architectural, and designed to be treasured across generations." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

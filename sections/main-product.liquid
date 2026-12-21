@@ -1,0 +1,258 @@
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+
+<section class="ca-section ca-section--tight" data-pdp-root>
+  <div class="page-width">
+    <nav class="ca-breadcrumbs" style="color:rgba(28,27,26,0.65); margin-bottom:2.4rem;" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">Home</a> &bull;
+      {%- if collection -%}
+        <a href="{{ collection.url }}">{{ collection.title }}</a> &bull;
+      {%- else -%}
+        <a href="/collections/all-jewellery">Jewellery</a> &bull;
+      {%- endif -%}
+      <span style="color:var(--color-text);">{{ product.title }}</span>
+    </nav>
+
+    <div class="ca-pdp-grid">
+      <!-- Left: 2-Column Stacked High-Res Media Gallery (Click to Zoom Lightbox) -->
+      <div class="ca-pdp-gallery">
+        {%- for media in product.media -%}
+          <div class="ca-pdp-gallery__item" {% if media.media_type == 'image' %}data-zoom-src="{{ media | image_url: width: 1800 }}"{% endif %}>
+            {%- if media.media_type == 'video' -%}
+              {{ media | video_tag: autoplay: true, loop: true, muted: true, controls: true }}
+            {%- else -%}
+              <img src="{{ media | image_url: width: 1100 }}" alt="{{ media.alt | default: product.title | escape }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+            {%- endif -%}
+          </div>
+        {%- else -%}
+          <div class="ca-pdp-gallery__item" style="grid-column:span 2; display:flex; align-items:center; justify-content:center; min-height:48rem; opacity:0.5;">
+            No image uploaded
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <!-- Right: Sticky Buy Box -->
+      <div class="ca-pdp-info">
+        <div>
+          {%- if product.tags contains 'Collection: Soulitaire' -%}
+            <span class="ca-card__badge" style="position:static; display:inline-block; margin-bottom:1.2rem;">SIGNATURE</span>
+          {%- elsif product.type != blank -%}
+            <span class="ca-card__badge" style="position:static; display:inline-block; margin-bottom:1.2rem;">{{ product.type }}</span>
+          {%- endif -%}
+          <h1 class="h2" style="margin-bottom:1rem;">{{ product.title }}</h1>
+          <div class="ca-pdp-price">
+            <span data-pdp-price>
+              {%- if current_variant.price > 0 -%}
+                {{ current_variant.price | money }}
+              {%- else -%}
+                Price on Request
+              {%- endif -%}
+            </span>
+            {%- if current_variant.compare_at_price > current_variant.price -%}
+              <span class="ca-card__price--compare">{{ current_variant.compare_at_price | money }}</span>
+            {%- endif -%}
+          </div>
+          <div style="font-size:1.2rem; opacity:0.6; margin-top:0.4rem;">
+            SKU: <span data-pdp-sku>{{ current_variant.sku }}</span>
+            {%- if product.metafields.compliance.hsn_code != blank -%}
+              &nbsp;&bull;&nbsp; HSN: {{ product.metafields.compliance.hsn_code }}
+            {%- endif -%}
+          </div>
+        </div>
+
+        {%- unless product.has_only_default_variant -%}
+          {%- for option in product.options_with_values -%}
+            {%- assign opt_down = option.name | downcase -%}
+            <div data-option-group>
+              <div class="ca-option-label">
+                <span><strong>{{ option.name }}:</strong> <span data-option-current>{{ option.selected_value }}</span></span>
+              </div>
+
+              {%- if opt_down contains 'color' or opt_down contains 'colour' or opt_down contains 'metal' -%}
+                <div class="ca-swatches" style="margin-top:0;">
+                  {%- for value in option.values -%}
+                    {%- assign vd = value | downcase -%}
+                    {%- assign sw = '#E5C787' -%}
+                    {%- if vd contains 'rose' -%}{%- assign sw = '#E0A99B' -%}
+                    {%- elsif vd contains 'white' or vd contains 'silver' or vd contains 'platinum' -%}{%- assign sw = '#E2E4E6' -%}
+                    {%- elsif vd contains 'black' -%}{%- assign sw = '#2B2A29' -%}
+                    {%- endif -%}
+                    <button
+                      type="button"
+                      class="ca-swatch ca-swatch--pdp {% if option.selected_value == value %}is-active{% endif %}"
+                      style="background:{{ sw }};"
+                      data-option-val="{{ value | escape }}"
+                      title="{{ value }}"
+                      aria-label="{{ value }}"
+                    ></button>
+                  {%- endfor -%}
+                </div>
+              {%- else -%}
+                <div class="ca-option-pills">
+                  {%- for value in option.values -%}
+                    <button
+                      type="button"
+                      class="ca-pill-btn {% if option.selected_value == value %}is-active{% endif %}"
+                      data-option-val="{{ value | escape }}"
+                    >
+                      {{ value }}
+                    </button>
+                  {%- endfor -%}
+                </div>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        {%- endunless -%}
+
+        <div class="ca-stock-line">
+          {%- if current_variant.inventory_quantity > 0 -%}
+            <span class="ca-stock-dot ca-stock-dot--green"></span>
+            <span>Ready to ship — {{ current_variant.inventory_quantity }} available</span>
+          {%- else -%}
+            <span class="ca-stock-dot"></span>
+            <span>Crafted to order — BIS Hallmarked &amp; shipped insured in 7–10 days</span>
+          {%- endif -%}
+        </div>
+
+        {%- form 'product', product, data-ajax-cart-form: 'true' -%}
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+          <input type="hidden" name="quantity" value="1" data-pdp-qty-input>
+
+          <div class="ca-buy-row" style="margin-bottom:1.2rem;">
+            <div class="ca-qty">
+              <button type="button" data-pdp-qty-btn="-1" aria-label="Decrease">−</button>
+              <span data-pdp-qty-val>1</span>
+              <button type="button" data-pdp-qty-btn="1" aria-label="Increase">+</button>
+            </div>
+            <button type="submit" class="ca-btn ca-btn--outline" style="flex:1;" data-pdp-atc>
+              ADD TO CART — {{ current_variant.price | money }}
+            </button>
+          </div>
+
+          <div class="ca-dynamic-checkout">
+            {{ form | payment_button }}
+          </div>
+        {%- endform -%}
+
+        <!-- 2x2 Trust Icons Grid -->
+        <div class="ca-pdp-trust">
+          <div class="ca-pdp-trust__item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            <span>Insured Free Shipping</span>
+          </div>
+          <div class="ca-pdp-trust__item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+            <span>BIS Hallmarked Gold</span>
+          </div>
+          <div class="ca-pdp-trust__item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M6 3h12l4 6-10 12L2 9l4-6z"/></svg>
+            <span>Certified Natural Diamonds</span>
+          </div>
+          <div class="ca-pdp-trust__item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>Lifetime Exchange</span>
+          </div>
+        </div>
+
+        <!-- Optigo ERP Synced Jewellery Specifications & Transparency Card -->
+        {%- assign mf_gross = current_variant.metafields.jewellery.gross_weight -%}
+        {%- assign mf_net = current_variant.metafields.jewellery.net_gold_weight -%}
+        {%- assign mf_gold = current_variant.metafields.jewellery.gold_price -%}
+        {%- assign mf_making = current_variant.metafields.jewellery.making_charge -%}
+        {%- assign mf_design = product.metafields.jewellery.design_code -%}
+        {%- if mf_gross != blank or mf_net != blank or mf_design != blank -%}
+          <div class="ca-pdp-spec-box">
+            <h4>Jewellery Specifications</h4>
+            <div class="ca-spec-grid">
+              {%- if mf_design != blank -%}
+                <div class="ca-spec-row"><span>Design Code</span><span>{{ mf_design }}</span></div>
+              {%- endif -%}
+              {%- if mf_gross != blank -%}
+                <div class="ca-spec-row"><span>Gross Weight</span><span>{{ mf_gross }}</span></div>
+              {%- endif -%}
+              {%- if mf_net != blank -%}
+                <div class="ca-spec-row"><span>Net Gold Weight</span><span>{{ mf_net }}</span></div>
+              {%- endif -%}
+              {%- if mf_gold != blank -%}
+                <div class="ca-spec-row"><span>Gold Value</span><span>{{ mf_gold }}</span></div>
+              {%- endif -%}
+              {%- if mf_making != blank -%}
+                <div class="ca-spec-row"><span>Making Charge</span><span>{{ mf_making }}</span></div>
+              {%- endif -%}
+              <div class="ca-spec-row"><span>HSN Code</span><span>{{ product.metafields.compliance.hsn_code | default: '71131910' }}</span></div>
+            </div>
+          </div>
+        {%- endif -%}
+
+        <!-- Highlighted Customer Review Box -->
+        {%- if section.settings.show_review_callout -%}
+          <div style="background:var(--color-surface); padding:2rem;">
+            <div class="ca-stars" style="margin-bottom:0.6rem;">★★★★★</div>
+            <div style="font-size:1.3rem; font-weight:500; margin-bottom:0.6rem;">{{ section.settings.review_author | default: 'Meera S.' }} <em style="font-weight:400; opacity:0.65;">Verified Buyer</em></div>
+            <p style="font-size:1.35rem; opacity:0.8;">&ldquo;{{ section.settings.review_quote | default: 'Impeccable finishing and stunning natural brilliance. Arrived beautifully packaged with complete certification.' }}&rdquo;</p>
+          </div>
+        {%- endif -%}
+
+        <!-- 3 Collapsible Accordions -->
+        <div>
+          <details class="ca-accordion" open>
+            <summary>Product Details <span>⌄</span></summary>
+            <div class="ca-accordion__body">{{ product.description }}</div>
+          </details>
+          <details class="ca-accordion">
+            <summary>Care Guidelines <span>⌄</span></summary>
+            <div class="ca-accordion__body">
+              {{ section.settings.care_text | default: 'Store each piece individually in its soft velvet pouch. Gently clean with lukewarm water, mild soap, and a soft brush to maintain lasting diamond brilliance.' }}
+            </div>
+          </details>
+          <details class="ca-accordion">
+            <summary>Shipping, Returns &amp; Exchange <span>⌄</span></summary>
+            <div class="ca-accordion__body">
+              {{ section.settings.shipping_text | default: 'All orders are fully insured during transit and require signature verification on delivery. Enjoy transparent lifetime exchange & buyback at prevailing gold rates.' }}
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" data-variants-json>
+    {{ product.variants | json }}
+  </script>
+</section>
+
+<!-- Floating Sticky Add-to-Cart Bar -->
+<div class="ca-sticky-atc" data-sticky-atc>
+  {%- if product.featured_image -%}
+    <img src="{{ product.featured_image | image_url: width: 120 }}" alt="{{ product.title | escape }}">
+  {%- endif -%}
+  <div>
+    <div style="font-weight:500; font-size:1.35rem;">{{ product.title | truncate: 32 }}</div>
+    <div style="font-size:1.25rem; opacity:0.7;">{{ current_variant.price | money }}</div>
+  </div>
+  {%- unless product.has_only_default_variant -%}
+    <select class="ca-field" data-sticky-variant style="width:auto; min-height:3.8rem; padding:0 1rem;">
+      {%- for v in product.variants -%}
+        <option value="{{ v.id }}" {% if v.id == current_variant.id %}selected{% endif %}>{{ v.title }}</option>
+      {%- endfor -%}
+    </select>
+  {%- endunless -%}
+  <button type="button" class="ca-btn ca-btn--primary" data-sticky-add style="min-height:3.8rem;">Add to Cart</button>
+</div>
+
+<!-- Lightbox Zoom -->
+<div class="ca-lightbox" id="caLightbox" role="dialog" aria-label="Zoomed product image">
+  <img src="" alt="Zoomed product photo">
+</div>
+
+{% schema %}
+{
+  "name": "Main Product Page",
+  "settings": [
+    { "type": "checkbox", "id": "show_review_callout", "label": "Show highlighted buyer review", "default": true },
+    { "type": "text", "id": "review_author", "label": "Review author", "default": "Meera S." },
+    { "type": "textarea", "id": "review_quote", "label": "Review quote", "default": "Impeccable finishing and stunning natural brilliance. Arrived beautifully packaged with complete certification." },
+    { "type": "textarea", "id": "care_text", "label": "Care guidelines accordion text", "default": "Store each piece individually in its soft velvet pouch. Gently clean with lukewarm water, mild soap, and a soft brush to maintain lasting diamond brilliance." },
+    { "type": "textarea", "id": "shipping_text", "label": "Shipping & returns accordion text", "default": "All orders are fully insured during transit and require signature verification on delivery. Enjoy transparent lifetime exchange & buyback at prevailing gold rates." }
+  ]
+}
+{% endschema %}

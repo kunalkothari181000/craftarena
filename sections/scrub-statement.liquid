@@ -1,0 +1,40 @@
+<section class="ca-section" data-scrub-statement>
+  <div class="page-width ca-statement">
+    {%- assign pill1 = section.settings.pill_image_1 | default: collections['soulitaire'].products.first.featured_image -%}
+    {%- assign pill2 = section.settings.pill_image_2 | default: collections['engagement'].products.first.featured_image -%}
+    <p class="ca-statement__text">
+      {{ section.settings.part_1 | default: 'We craft' }}
+      {%- if pill1 -%}
+        <img class="ca-statement__pill" src="{{ pill1 | image_url: width: 300 }}" alt="" loading="lazy">
+      {%- endif -%}
+      {{ section.settings.part_2 | default: 'meaningful fine jewellery that celebrates heritage, brilliance, and the beauty of' }}
+      {%- if pill2 -%}
+        <img class="ca-statement__pill" src="{{ pill2 | image_url: width: 300 }}" alt="" loading="lazy">
+      {%- endif -%}
+      {{ section.settings.part_3 | default: 'certified natural diamonds & hallmarked gold.' }}
+    </p>
+    {%- if section.settings.link_label != blank -%}
+      <a href="{{ section.settings.link_url | default: '/pages/about-us' }}" class="ca-link-underline">
+        {{ section.settings.link_label }}
+      </a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Scroll Scrub Statement",
+  "settings": [
+    { "type": "text", "id": "part_1", "label": "Text before first pill image", "default": "We craft" },
+    { "type": "image_picker", "id": "pill_image_1", "label": "First inline pill image" },
+    { "type": "textarea", "id": "part_2", "label": "Text between pill images", "default": "meaningful fine jewellery that celebrates heritage, brilliance, and the beauty of" },
+    { "type": "image_picker", "id": "pill_image_2", "label": "Second inline pill image" },
+    { "type": "text", "id": "part_3", "label": "Text after second pill image", "default": "certified natural diamonds & hallmarked gold." },
+    { "type": "text", "id": "link_label", "label": "CTA link label", "default": "DISCOVER MORE" },
+    { "type": "url", "id": "link_url", "label": "CTA link URL" }
+  ],
+  "presets": [
+    { "name": "Scroll Scrub Statement" }
+  ]
+}
+{% endschema %}

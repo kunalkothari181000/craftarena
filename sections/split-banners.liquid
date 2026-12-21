@@ -1,0 +1,48 @@
+<section class="ca-split-2 ca-reveal">
+  {%- for block in section.blocks -%}
+    {%- assign col = block.settings.collection -%}
+    {%- assign img = block.settings.image | default: col.image | default: col.products.first.featured_image -%}
+    <a href="{{ block.settings.link | default: col.url | default: '/collections/all-jewellery' }}" class="ca-split-card" {{ block.shopify_attributes }}>
+      {%- if img -%}
+        <img src="{{ img | image_url: width: 1300 }}" alt="{{ block.settings.heading | strip_html | escape }}" loading="lazy">
+      {%- endif -%}
+      <div class="ca-split-card__content">
+        {%- if block.settings.eyebrow != blank -%}
+          <span class="ca-eyebrow">{{ block.settings.eyebrow }}</span>
+        {%- endif -%}
+        <h2 class="h2">{{ block.settings.heading }}</h2>
+        <span class="ca-link-underline">{{ block.settings.button_label | default: 'SHOP NOW' }}</span>
+      </div>
+    </a>
+  {%- endfor -%}
+</section>
+
+{% schema %}
+{
+  "name": "2-Col Split Banners",
+  "max_blocks": 2,
+  "blocks": [
+    {
+      "type": "split_banner",
+      "name": "Split Banner",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "image_picker", "id": "image", "label": "Background image" },
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "RADIANT CUTS" },
+        { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Sunlit <em>Solitaires</em>" },
+        { "type": "text", "id": "button_label", "label": "CTA label", "default": "SHOP NOW" },
+        { "type": "url", "id": "link", "label": "Custom link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "2-Col Split Banners",
+      "blocks": [
+        { "type": "split_banner", "settings": { "collection": "soulitaire", "eyebrow": "RADIANT CUTS", "heading": "Sunlit <em>Solitaires</em>" } },
+        { "type": "split_banner", "settings": { "collection": "cocktail", "eyebrow": "ARTISANAL SHAPES", "heading": "Sculpted <em>Silhouettes</em>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
