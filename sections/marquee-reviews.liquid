@@ -1,3 +1,4 @@
+{%- unless template.name == 'product' -%}
 {%- if section.settings.show_marquee -%}
 <div class="ca-marquee">
   <div class="ca-marquee__track">
@@ -49,6 +50,7 @@
     </div>
   </div>
 </section>
+{%- endunless -%}
 
 {% schema %}
 {
