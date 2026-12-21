@@ -28,7 +28,7 @@
             {%- if media.media_type == 'video' -%}
               {{ media | video_tag: autoplay: true, loop: true, muted: true, controls: true }}
             {%- else -%}
-              <img src="{{ media | image_url: width: 1100 }}" alt="{{ media.alt | default: product.title | escape }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+              <img src="{{ media | image_url: width: 1500 }}" alt="{{ media.alt | default: product.title | escape }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
             {%- endif -%}
           </div>
         {%- else -%}
@@ -136,7 +136,7 @@
             </button>
           </div>
 
-          <div class="ca-dynamic-checkout">
+          <div class="ca-dynamic-checkout" style="--buy-now-bg: {{ section.settings.buy_now_bg | default: '#A67C52' }};">
             {{ form | payment_button }}
           </div>
         {%- endform -%}
@@ -215,7 +215,7 @@
           <details class="ca-accordion">
             <summary>Shipping, Returns &amp; Exchange <span>⌄</span></summary>
             <div class="ca-accordion__body">
-              {{ section.settings.shipping_text | default: 'All orders are fully insured during transit and require signature verification on delivery. Enjoy transparent lifetime exchange & buyback at prevailing gold rates.' }}
+              {{ section.settings.shipping_text | default: 'All orders are 100% insured during transit and require photo ID & signature verification on delivery. Returns may be requested within 24 hours of delivery for unused pieces with original packaging, invoice, and certificates.' }}
             </div>
           </details>
         </div>
@@ -256,6 +256,7 @@
 {
   "name": "Main Product Page",
   "settings": [
+    { "type": "color", "id": "buy_now_bg", "label": "Buy It Now button color", "default": "#A67C52" },
     { "type": "checkbox", "id": "show_review_callout", "label": "Show highlighted buyer review", "default": true },
     { "type": "text", "id": "review_author", "label": "Review author", "default": "Meera S." },
     { "type": "textarea", "id": "review_quote", "label": "Review quote", "default": "Impeccable finishing and stunning natural brilliance. Arrived beautifully packaged with complete certification." },
