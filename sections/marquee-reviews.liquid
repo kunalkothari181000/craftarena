@@ -28,7 +28,13 @@
 
             {%- if prod != blank -%}
               {%- assign p_min = 0 -%}
-              {%- for pv in prod.variants -%}{%- if pv.price > 0 and (p_min == 0 or pv.price < p_min) -%}{%- assign p_min = pv.price -%}{%- endif -%}{%- endfor -%}
+              {%- for pv in prod.variants -%}
+                {%- if pv.price > 0 -%}
+                  {%- if p_min == 0 or pv.price < p_min -%}
+                    {%- assign p_min = pv.price -%}
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endfor -%}
               <div class="ca-review-card__sticky-track">
                 <div class="ca-glass-pill">
                   {%- if prod.featured_image -%}
