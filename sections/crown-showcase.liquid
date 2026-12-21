@@ -1,10 +1,22 @@
 <section class="ca-crown ca-reveal" data-crown-showcase>
   {%- if section.settings.bg_video != blank -%}
-    <div class="ca-crown__bg">{{ section.settings.bg_video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true }}</div>
+    <div class="ca-crown__bg-video-wrap">{{ section.settings.bg_video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true }}</div>
   {%- elsif section.settings.bg_image != blank -%}
     <img class="ca-crown__bg" src="{{ section.settings.bg_image | image_url: width: 2000 }}" alt="" loading="lazy">
   {%- else -%}
-    <img class="ca-crown__bg" src="{{ 'ca-crown-bg.jpg' | asset_url }}" alt="" loading="lazy">
+    {%- assign default_vid = section.settings.bg_video_url | default: 'https://cdn.shopify.com/videos/c/vp/45a7c39d9ff148c7ba28ea568b5d19d9/45a7c39d9ff148c7ba28ea568b5d19d9.HD-720p-2.1Mbps-106094466.mp4' -%}
+    <video
+      class="ca-crown__bg-video"
+      autoplay
+      loop
+      muted
+      playsinline
+      preload="metadata"
+      poster="{{ 'ca-crown-bg.jpg' | asset_url }}"
+      aria-hidden="true"
+    >
+      <source src="{{ default_vid }}" type="video/mp4">
+    </video>
   {%- endif -%}
   <div class="ca-crown__vignette" aria-hidden="true"></div>
 
@@ -29,9 +41,20 @@
 
     <div class="ca-crown__metas">
       {%- for prod in showcase_products limit: 3 -%}
+        {%- assign raw_desc = prod.description | strip_html | strip -%}
+        {%- assign show_fallback_copy = false -%}
+        {%- if raw_desc == blank or raw_desc contains 'Product Specifications' or raw_desc contains 'Design Code' -%}
+          {%- assign show_fallback_copy = true -%}
+        {%- endif -%}
         <div class="ca-crown__meta {% if forloop.index == 2 %}is-active{% endif %}" data-crown-meta>
           <h3 class="h3">{{ prod.title }}</h3>
-          <p>{{ prod.description | strip_html | truncate: 120 | default: 'Precision-set natural diamonds in BIS hallmarked gold, sculpted for timeless radiance.' }}</p>
+          <p>
+            {%- if show_fallback_copy -%}
+              {{ section.settings.fallback_caption | default: 'Handcrafted in BIS hallmarked gold with certified natural diamonds, Papercast™ precision, and Italian-alloy mirror lustre.' }}
+            {%- else -%}
+              {{ raw_desc | truncate: 130 }}
+            {%- endif -%}
+          </p>
           <a href="{{ prod.url }}" class="ca-link-underline">VIEW DETAILS</a>
         </div>
       {%- endfor -%}
@@ -51,8 +74,10 @@
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "HIGH JEWELLERY" },
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "The Crown <em>Jewels</em>" },
     { "type": "collection", "id": "collection", "label": "Featured collection (first 3 products)" },
-    { "type": "image_picker", "id": "bg_image", "label": "Moody background image" },
-    { "type": "video", "id": "bg_video", "label": "Optional looping dark background video" }
+    { "type": "video", "id": "bg_video", "label": "Shopify hosted background video (optional override)" },
+    { "type": "text", "id": "bg_video_url", "label": "Direct MP4 video URL (defaults to CraftArena ambient gold bokeh)" },
+    { "type": "image_picker", "id": "bg_image", "label": "Static background image (overrides default video if selected)" },
+    { "type": "textarea", "id": "fallback_caption", "label": "Editorial fallback caption", "default": "Handcrafted in BIS hallmarked gold with certified natural diamonds, Papercast™ precision, and Italian-alloy mirror lustre." }
   ],
   "presets": [
     { "name": "Dark Crown Showcase" }

@@ -1234,6 +1234,21 @@ body.has-transparent-header .ca-header-wrap:not(.is-scrolled):not(.is-mega-open)
   opacity: 0.56;
   animation: crownBgBreath 18s ease-in-out infinite alternate;
 }
+.ca-crown__bg-video-wrap,
+.ca-crown__bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.82;
+  pointer-events: none;
+}
+.ca-crown__bg-video-wrap video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 @keyframes crownBgBreath {
   from { transform: scale(1); }
   to { transform: scale(1.06); }
@@ -1241,7 +1256,7 @@ body.has-transparent-header .ca-header-wrap:not(.is-scrolled):not(.is-mega-open)
 .ca-crown__vignette {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 45%, rgba(28, 27, 26, 0.25) 0%, rgba(28, 27, 26, 0.78) 85%);
+  background: radial-gradient(circle at 50% 48%, rgba(28, 27, 26, 0.18) 0%, rgba(28, 27, 26, 0.72) 88%);
   z-index: 1;
 }
 .ca-crown__inner { position: relative; z-index: 2; }
