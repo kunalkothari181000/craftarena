@@ -40,7 +40,7 @@ h1, h2, h3, h4, h5, h6, p { margin: 0; }
   padding: 1.2rem 2rem;
   z-index: 9999;
 }
-.skip-to-content:focus { left: 1rem; top: 1rem; }
+.skip-to-content:focus-visible { left: 1rem; top: 1rem; }
 
 /* Site Wrapper (Enables Sticky Footer Curtain Reveal & Sticky Header) */
 .ca-site-wrap {
@@ -2608,6 +2608,13 @@ body.ca-footer-scroll-effect .ca-site-wrap > .shopify-section:has([data-footer-s
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
+  align-self: start;
+}
+@media (min-width: 961px) {
+  .ca-pdp-gallery {
+    position: sticky;
+    top: 10rem;
+  }
 }
 @media (max-width: 767px) {
   .ca-pdp-gallery {
@@ -2632,12 +2639,17 @@ body.ca-footer-scroll-effect .ca-site-wrap > .shopify-section:has([data-footer-s
 .ca-pdp-gallery__item:hover img { transform: scale(1.04); }
 
 .ca-pdp-info {
-  position: sticky;
-  top: 10rem;
   max-width: 50rem;
   display: flex;
   flex-direction: column;
   gap: 2rem;
+  align-self: start;
+}
+@media (min-width: 961px) {
+  .ca-pdp-info {
+    position: sticky;
+    top: 10rem;
+  }
 }
 .ca-pdp-price { font-size: 2rem; font-weight: 500; display: flex; align-items: center; gap: 1.2rem; }
 .ca-option-label {

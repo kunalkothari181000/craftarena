@@ -925,12 +925,14 @@
       });
     });
 
-    // Sticky ATC bar on scroll
+    // Sticky ATC bar only appears AFTER scrolling past the main Add to Cart button
     if (stickyBar && atcBtn) {
-      const obs = new IntersectionObserver(entries => {
-        stickyBar.classList.toggle('is-visible', !entries[0].isIntersecting);
-      });
-      obs.observe(atcBtn);
+      const syncStickyAtc = () => {
+        const rect = atcBtn.getBoundingClientRect();
+        stickyBar.classList.toggle('is-visible', rect.bottom < 0);
+      };
+      window.addEventListener('scroll', syncStickyAtc, { passive: true });
+      syncStickyAtc();
       stickyBar.querySelector('[data-sticky-add]')?.addEventListener('click', () => {
         addToCart(stickySelect ? stickySelect.value : idInput.value, 1);
       });
