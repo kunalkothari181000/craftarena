@@ -4,21 +4,39 @@
       "type": "main-product",
       "settings": {}
     },
-    "marquee": {
-      "type": "marquee-reviews",
-      "blocks": {
-        "r1": { "type": "review", "settings": { "author": "Ananya M.", "quote": "The diamond brilliance and finish exceeded every expectation. It feels lightweight yet unmistakably luxurious." } },
-        "r2": { "type": "review", "settings": { "author": "Rohan K.", "quote": "Transparent weight and diamond specifications made choosing our engagement solitaire effortless." } }
-      },
-      "block_order": ["r1", "r2"],
-      "settings": { "show_marquee": true }
-    },
     "press": {
       "type": "press-quotes",
+      "settings": {
+        "eyebrow": "CRAFTARENA IN THE NEWS"
+      },
       "blocks": {
-        "p1": { "type": "press_quote", "settings": { "publication": "VOGUE", "quote": "Modern heirloom rings crafted with extraordinary diamond brilliance and effortless daily wearability." } },
-        "p2": { "type": "press_quote", "settings": { "publication": "BAZAAR", "quote": "CraftArena Jewels brings fine studio craftsmanship to contemporary solitaires and sculptural gold." } },
-        "p3": { "type": "press_quote", "settings": { "publication": "ELLE", "quote": "Every piece feels intimate, architectural, and designed to be treasured across generations." } }
+        "p1": {
+          "type": "press_quote",
+          "settings": {
+            "publication": "SVAR — THE VOICE OF JEWELLERS",
+            "quote": "Featured in SVAR at the National Gems & Jewellery Exhibition in Varanasi — where CraftArena's latest collections were launched by Chief Guest Dr. Rajendra Jain.",
+            "link_label": "VIEW SVAR FEATURE",
+            "link_url": "https://www.instagram.com/p/CqSlF-Esmno/"
+          }
+        },
+        "p2": {
+          "type": "press_quote",
+          "settings": {
+            "publication": "PAPERCAST™ FOUNDRY",
+            "quote": "Pioneered in-house at CraftArena Stellar, Surat — achieving 20%–30% lighter gold weight in the exact same Karat with zero compromise on diamond spread or strength.",
+            "link_label": "DISCOVER OUR CRAFT",
+            "link_url": "/pages/about-us"
+          }
+        },
+        "p3": {
+          "type": "press_quote",
+          "settings": {
+            "publication": "ITALIAN ALLOYS",
+            "quote": "Finished with high-grade imported Italian alloys for richer gold tone, superior mirror polish, and long-lasting lustre beyond industry benchmarks.",
+            "link_label": "OUR HERITAGE SINCE 1962",
+            "link_url": "/pages/about-us"
+          }
+        }
       },
       "block_order": ["p1", "p2", "p3"]
     },
@@ -26,8 +44,11 @@
       "type": "editorial-split",
       "settings": {
         "reverse": false,
-        "eyebrow": "CRAFTED WITH PURPOSE",
-        "heading": "Built for Lifetime <em>Elegance</em>",
+        "surface_style": "editorial",
+        "fallback_asset": "ca-split-sculpted.jpg",
+        "eyebrow": "IN-HOUSE ENGINEERING",
+        "heading": "Papercast™ Lightweight Precision",
+        "body": "Crafted under one roof at CraftArena Stellar in Surat using our pioneered Papercast™ technique and imported Italian alloys — delivering bold visual volume, effortless everyday comfort, and lifetime structural durability.",
         "button_label": "OUR STORY",
         "button_link": "/pages/about-us"
       }
@@ -35,10 +56,12 @@
     "split_2": {
       "type": "editorial-split",
       "settings": {
-        "reverse": true,
-        "eyebrow": "EFFORTLESS RADIANCE",
-        "heading": "Designed for Every <em>Chapter</em>",
-        "body": "From intimate engagements to everyday sophistication, each design balances delicate form with certified durability.",
+        "reverse": false,
+        "surface_style": "editorial",
+        "fallback_asset": "ca-editorial-engagement.jpg",
+        "eyebrow": "EST. 1962 • BENARES TO SURAT",
+        "heading": "Diamond Dreams, Made Real",
+        "body": "Every creation is cast in BIS hallmarked 18K or 14K gold and set with responsibly-mined natural diamonds — offered at fair, factory-direct transparent pricing.",
         "button_label": "SHOP ALL RINGS",
         "button_link": "/collections/all-jewellery"
       }
@@ -47,12 +70,12 @@
       "type": "trust-bar",
       "blocks": {
         "t1": { "type": "pillar", "settings": { "icon": "shield", "title": "BIS Hallmarked", "subtitle": "Certified 18K & 14K purity guarantee" } },
-        "t2": { "type": "pillar", "settings": { "icon": "return", "title": "Insured Delivery", "subtitle": "Complimentary doorstep transit insurance" } },
-        "t3": { "type": "pillar", "settings": { "icon": "diamond", "title": "Natural Diamonds", "subtitle": "Ethically sourced & lab-certified stones" } },
-        "t4": { "type": "pillar", "settings": { "icon": "percent", "title": "Transparent Pricing", "subtitle": "Live ERP gold & diamond rate breakup" } }
+        "t2": { "type": "pillar", "settings": { "icon": "return", "title": "Insured Delivery", "subtitle": "100% complimentary transit insurance" } },
+        "t3": { "type": "pillar", "settings": { "icon": "diamond", "title": "Responsibly Mined", "subtitle": "Certified natural VVS & SI diamonds" } },
+        "t4": { "type": "pillar", "settings": { "icon": "percent", "title": "Factory-Direct Pricing", "subtitle": "Live ERP gold & diamond rate breakup" } }
       },
       "block_order": ["t1", "t2", "t3", "t4"]
     }
   },
-  "order": ["main", "marquee", "press", "split_1", "split_2", "trust"]
+  "order": ["main", "press", "split_1", "split_2", "trust"]
 }

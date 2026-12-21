@@ -1700,8 +1700,8 @@ body.has-transparent-header .ca-header-wrap:not(.is-scrolled):not(.is-mega-open)
   gap: 1.2rem;
 }
 .ca-glass-pill img { width: 5.4rem; height: 5.4rem; object-fit: cover; background: #FFFFFF; flex-shrink: 0; }
-.ca-glass-pill__info { flex: 1; min-width: 0; }
-.ca-glass-pill__title { font-weight: 500; font-size: 1.35rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ca-glass-pill__info { flex: 1; min-width: 0; overflow: hidden; }
+.ca-glass-pill__title { display: block; font-weight: 500; font-size: 1.35rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ca-glass-pill__price { font-size: 1.25rem; opacity: 0.75; }
 .ca-glass-pill__bag {
   width: 3.8rem;
