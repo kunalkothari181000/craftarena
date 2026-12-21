@@ -65,19 +65,6 @@
         <span class="ca-pay-badge">RUPAY</span>
       </div>
     </div>
-
-    {%- if section.settings.show_monumental_wordmark -%}
-      {%- assign wm_text = section.settings.wordmark_text | default: 'CRAFTARENA' | strip | upcase -%}
-      <div class="ca-footer__wordmark-wrap" data-footer-wordmark>
-        <div class="ca-footer__wordmark">
-          {%- if wm_text == 'CRAFTARENA' or wm_text == 'CRAFTARENA JEWELS' -%}
-            {% render 'brand-logo', variant: 'wordmark', class: 'ca-footer__wordmark-svg' %}
-          {%- else -%}
-            {{ section.settings.wordmark_text | default: settings.brand_wordmark | default: shop.name }}
-          {%- endif -%}
-        </div>
-      </div>
-    {%- endif -%}
   </div>
 </footer>
 
@@ -97,18 +84,6 @@
       "id": "newsletter_disclaimer",
       "label": "Disclaimer",
       "default": "By subscribing, you agree to our Privacy Policy and consent to receive updates."
-    },
-    {
-      "type": "checkbox",
-      "id": "show_monumental_wordmark",
-      "label": "Show monumental bottom brand wordmark",
-      "default": true
-    },
-    {
-      "type": "text",
-      "id": "wordmark_text",
-      "label": "Wordmark text",
-      "default": "CRAFTARENA"
     }
   ],
   "blocks": [

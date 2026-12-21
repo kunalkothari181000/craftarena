@@ -1,0 +1,62 @@
+{%- if section.settings.show_monumental_wordmark -%}
+  {%- assign wm_text = section.settings.wordmark_text | default: 'CRAFTARENA' | strip | upcase -%}
+  <footer
+    class="ca-footer-curtain"
+    {% if section.settings.enable_sticky_reveal %}data-footer-scroll-effect{% endif %}
+    style="--curtain-pt: {{ section.settings.padding_top }}px; --curtain-pb: {{ section.settings.padding_bottom }}px;"
+  >
+    <div class="page-width">
+      <div class="ca-footer__wordmark">
+        {%- if wm_text == 'CRAFTARENA' or wm_text == 'CRAFTARENA JEWELS' -%}
+          {% render 'brand-logo', variant: 'wordmark', class: 'ca-footer__wordmark-svg' %}
+        {%- else -%}
+          <span>{{ section.settings.wordmark_text | default: settings.brand_wordmark | default: shop.name }}</span>
+        {%- endif -%}
+      </div>
+    </div>
+  </footer>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Footer Brand Wordmark",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_monumental_wordmark",
+      "label": "Show monumental brand wordmark",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_reveal",
+      "label": "Enable sticky scroll curtain reveal (desktop)",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "wordmark_text",
+      "label": "Wordmark text (uses official vector logo for CRAFTARENA)",
+      "default": "CRAFTARENA"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Desktop top padding (px)",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Desktop bottom padding (px)",
+      "min": 20,
+      "max": 140,
+      "step": 5,
+      "default": 90
+    }
+  ]
+}
+{% endschema %}

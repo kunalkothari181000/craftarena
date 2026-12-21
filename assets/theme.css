@@ -42,6 +42,18 @@ h1, h2, h3, h4, h5, h6, p { margin: 0; }
 }
 .skip-to-content:focus { left: 1rem; top: 1rem; }
 
+/* Site Wrapper (Enables Sticky Footer Curtain Reveal & Sticky Header) */
+.ca-site-wrap {
+  overflow: clip;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.ca-site-wrap > .main-content {
+  flex: 1 0 auto;
+  background: var(--color-bg);
+}
+
 /* Container */
 .page-width {
   width: 100%;
@@ -340,14 +352,22 @@ body.image-zoom-hover .ca-media-zoom:hover video {
 /* ==========================================================================
    Header & Mega Menu
    ========================================================================== */
-.ca-header-wrap {
+#shopify-section-announcement-bar {
+  position: relative;
+  z-index: 102;
+}
+#shopify-section-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  transition: transform 0.45s var(--ease-header), background-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
 }
-body.has-transparent-header .ca-header-wrap {
+body.has-transparent-header #shopify-section-header {
   margin-bottom: calc(var(--header-height) * -1);
+}
+.ca-header-wrap {
+  position: relative;
+  z-index: 100;
+  transition: transform 0.45s var(--ease-header), background-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
 }
 .ca-header {
   height: var(--header-height);
@@ -1846,12 +1866,14 @@ body.has-transparent-header .ca-header-wrap:not(.is-scrolled):not(.is-mega-open)
 .ca-trust-item p { font-size: 1.35rem; color: rgba(28, 27, 26, 0.72); }
 
 /* ==========================================================================
-   Footer (Dark Obsidian + Monumental Bottom Wordmark)
+   Footer (Dark Obsidian Upper Curtain + Sticky Bottom Wordmark Reveal)
+   Exact 1:1 Helix/Elvara Sticky Curtain Peel Architecture
    ========================================================================== */
 .ca-footer {
   background: var(--color-dark-bg);
   color: #FFFFFF;
   padding-top: clamp(6rem, 7vw, 9rem);
+  position: relative;
 }
 .ca-footer__top {
   display: grid;
@@ -1924,10 +1946,19 @@ body.has-transparent-header .ca-header-wrap:not(.is-scrolled):not(.is-mega-open)
   letter-spacing: 0.05em;
   color: rgba(255, 255, 255, 0.85);
 }
-.ca-footer__wordmark-wrap {
-  padding-block: 2rem 3.2rem;
+.ca-footer-curtain {
+  background: var(--color-dark-bg);
+  color: #FFFFFF;
+  padding-top: var(--curtain-pt, 50px);
+  padding-bottom: var(--curtain-pb, 90px);
   overflow: hidden;
   text-align: center;
+}
+@media (max-width: 1024px) {
+  .ca-footer-curtain {
+    padding-top: 2rem;
+    padding-bottom: 3.6rem;
+  }
 }
 .ca-footer__wordmark {
   font-family: var(--font-heading);
@@ -1937,13 +1968,26 @@ body.has-transparent-header .ca-header-wrap:not(.is-scrolled):not(.is-mega-open)
   text-transform: uppercase;
   color: #FFFFFF;
   user-select: none;
-  opacity: 0.14;
-  transform: translateY(38%);
-  transition: opacity 1.1s var(--ease-primary), transform 1.1s var(--ease-primary);
 }
-.ca-footer__wordmark-wrap.is-revealed .ca-footer__wordmark {
-  opacity: 1;
-  transform: translateY(0);
+
+/* Exact Elvara Sticky Curtain Reveal (Active on Desktop >= 1025px) */
+body.ca-footer-scroll-effect .ca-site-wrap > .main-content {
+  position: relative;
+  z-index: 10;
+}
+body.ca-footer-scroll-effect #shopify-section-footer,
+body.ca-footer-scroll-effect .ca-site-wrap > .shopify-section:has(.ca-footer) {
+  position: relative;
+  z-index: 9;
+  background: var(--color-dark-bg);
+}
+body.ca-footer-scroll-effect #shopify-section-footer-logo,
+body.ca-footer-scroll-effect .ca-site-wrap > .shopify-section:has([data-footer-scroll-effect]) {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  background: var(--color-dark-bg);
+  margin-top: -1px;
 }
 
 /* ==========================================================================

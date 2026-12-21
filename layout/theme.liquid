@@ -73,14 +73,17 @@
 <body class="template-{{ template.name | handle }} {% if template.name == 'index' or template.suffix == 'about' %}has-transparent-header{% endif %} image-zoom-hover" data-money-format="{{ shop.money_format | escape }}" data-free-shipping-threshold="{{ settings.free_shipping_threshold | default: 5000 }}" data-free-shipping-reached="{{ settings.free_shipping_reached_text | escape }}">
   <a class="skip-to-content" href="#MainContent">{{ 'general.accessibility.skip_to_content' | t }}</a>
 
-  {% section 'announcement-bar' %}
-  {% section 'header' %}
+  <div class="ca-site-wrap">
+    {% section 'announcement-bar' %}
+    {% section 'header' %}
 
-  <main id="MainContent" class="main-content" role="main" tabindex="-1">
-    {{ content_for_layout }}
-  </main>
+    <main id="MainContent" class="main-content" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
 
-  {% section 'footer' %}
+    {% section 'footer' %}
+    {% section 'footer-logo' %}
+  </div>
 
   {% render 'cart-drawer' %}
   {% render 'search-drawer' %}

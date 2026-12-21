@@ -103,13 +103,32 @@
     });
   }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
-  const wordmarkObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-revealed');
-      }
-    });
-  }, { threshold: 0.18 });
+  /* Exact Elvara Footer Sticky Curtain Reveal Guard (matches footer.js) */
+  function updateFooterScrollEffect() {
+    const curtain = document.querySelector('[data-footer-scroll-effect]');
+    if (!curtain) {
+      body.classList.remove('ca-footer-scroll-effect');
+      return;
+    }
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const hasRequiredHeight = document.body.offsetHeight >= vh * 1.5;
+    const curtainHeight = curtain.offsetHeight;
+    const headerHeight = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 79;
+
+    if (vw < 1025 || !hasRequiredHeight || curtainHeight + headerHeight > vh) {
+      body.classList.remove('ca-footer-scroll-effect');
+    } else {
+      body.classList.add('ca-footer-scroll-effect');
+    }
+  }
+
+  let footerResizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(footerResizeTimer);
+    footerResizeTimer = setTimeout(updateFooterScrollEffect, 150);
+  }, { passive: true });
+  window.addEventListener('load', updateFooterScrollEffect);
 
   function initDynamicSections(root = document) {
     // Announcement Bar Carousel
@@ -163,12 +182,8 @@
       revealObserver.observe(el);
     });
 
-    // Footer Monumental Wordmark Reveal
-    root.querySelectorAll('[data-footer-wordmark]').forEach(el => {
-      if (el.dataset.caInit) return;
-      el.dataset.caInit = '1';
-      wordmarkObserver.observe(el);
-    });
+    // Footer Sticky Curtain Reveal check
+    updateFooterScrollEffect();
 
     // Scroll-Scrubbed Brand Statement
     root.querySelectorAll('[data-scrub-statement]').forEach(container => {
