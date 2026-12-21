@@ -9,21 +9,54 @@
   {%- endif -%}
 {%- endfor -%}
 
+{%- assign col_handle = collection.handle | downcase -%}
+{%- assign fallback_banner_asset = 'ca-hero-2.jpg' -%}
+{%- assign fallback_desc = 'Handcrafted in BIS hallmarked 18K & 14K gold with imported Italian alloys and responsibly-mined natural diamonds — factory-direct from our Surat atelier.' -%}
+{%- if col_handle contains 'soulitaire' or col_handle contains 'solitaire' -%}
+  {%- assign fallback_banner_asset = 'ca-hero-1.jpg' -%}
+  {%- assign fallback_desc = 'Discover luminous natural diamond solitaires precision-set in 18K & 14K Yellow, Rose, and White Gold — engineered for extraordinary brilliance and everyday poise.' -%}
+{%- elsif col_handle contains 'engagement' or col_handle contains 'toi-et-moi' -%}
+  {%- assign fallback_banner_asset = 'ca-editorial-engagement.jpg' -%}
+  {%- assign fallback_desc = 'Timeless engagement and Toi Et Moi silhouettes crafted to honour life’s most cherished milestones with certified VVS E-F natural diamonds.' -%}
+{%- elsif col_handle contains 'gents' or col_handle contains 'signet' or col_handle contains 'astrological' -%}
+  {%- assign fallback_banner_asset = 'ca-editorial-gents.jpg' -%}
+  {%- assign fallback_desc = 'Architectural gents rings and refined signets cast in hallmarked gold with Papercast™ structural precision and Italian-alloy lustre.' -%}
+{%- elsif col_handle contains 'cocktail' or col_handle contains 'mirage' -%}
+  {%- assign fallback_banner_asset = 'ca-split-sculpted.jpg' -%}
+  {%- assign fallback_desc = 'Bold evening statements engineered with our pioneered Papercast™ technique — 20%–30% lighter gold weight with full grand diamond spread.' -%}
+{%- elsif col_handle contains 'daily' or col_handle contains 'band' or col_handle contains 'v-ring' -%}
+  {%- assign fallback_banner_asset = 'ca-split-sunlit.jpg' -%}
+  {%- assign fallback_desc = 'Effortless lightweight diamond rings and sleek gold bands crafted for seamless everyday luxury, lasting shine, and refined comfort.' -%}
+{%- endif -%}
+
 <section class="ca-col-banner">
-  {%- assign banner_img = section.settings.custom_banner | default: collection.image | default: collection.products.first.featured_image -%}
-  {%- if banner_img -%}
-    <img class="ca-col-banner__bg" src="{{ banner_img | image_url: width: 2000 }}" alt="{{ collection.title | escape }}">
-  {%- endif -%}
+  <div class="ca-col-banner__media">
+    {%- if section.settings.custom_banner != blank -%}
+      <img class="ca-col-banner__bg" src="{{ section.settings.custom_banner | image_url: width: 2200 }}" alt="{{ collection.title | escape }}" fetchpriority="high">
+    {%- elsif collection.image != blank -%}
+      <img class="ca-col-banner__bg" src="{{ collection.image | image_url: width: 2200 }}" alt="{{ collection.title | escape }}" fetchpriority="high">
+    {%- else -%}
+      <img class="ca-col-banner__bg" src="{{ fallback_banner_asset | asset_url }}" alt="{{ collection.title | escape }}" fetchpriority="high">
+    {%- endif -%}
+    <div class="ca-col-banner__scrim" aria-hidden="true"></div>
+  </div>
+
   <div class="page-width ca-col-banner__inner">
     <nav class="ca-breadcrumbs" aria-label="Breadcrumb">
-      <a href="{{ routes.root_url }}">Home</a> &bull;
-      <a href="/collections">Collections</a> &bull;
+      <a href="{{ routes.root_url }}">Home</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="/collections/all-jewellery">Shop</a>
+      <span aria-hidden="true">&middot;</span>
       <span>{{ collection.title }}</span>
     </nav>
     <h1 class="h1">{{ collection.title }}</h1>
-    {%- if collection.description != blank -%}
-      <div style="margin-top:1.2rem; opacity:0.85; max-width:56rem;">{{ collection.description }}</div>
-    {%- endif -%}
+    <div class="ca-col-banner__desc">
+      {%- if collection.description != blank -%}
+        {{ collection.description }}
+      {%- else -%}
+        <p>{{ fallback_desc }}</p>
+      {%- endif -%}
+    </div>
   </div>
 </section>
 

@@ -2157,21 +2157,72 @@ body.ca-footer-scroll-effect .ca-site-wrap > .shopify-section:has([data-footer-s
 @media (max-width: 767px) { .ca-promo-tab { display: none; } }
 
 /* ==========================================================================
-   Collection Page (Banner, Left Sidebar, Grid Switcher, In-Grid Promo)
+   Collection Page (Elvara Cinematic Full-Bleed Banner + Floating Drawer)
    ========================================================================== */
 .ca-col-banner {
   position: relative;
-  min-height: 34rem;
+  min-height: clamp(46rem, 64vh, 64rem);
   background: var(--color-dark-bg);
   color: #FFFFFF;
   display: flex;
   align-items: flex-end;
-  padding-block: 5rem;
+  padding-top: calc(var(--header-height) + 6rem);
+  padding-bottom: clamp(4.4rem, 6vw, 6.4rem);
   overflow: hidden;
 }
-.ca-col-banner__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.55; }
-.ca-col-banner__inner { position: relative; z-index: 2; max-width: 68rem; }
-.ca-breadcrumbs { font-size: 1.25rem; opacity: 0.78; margin-bottom: 1.2rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.ca-col-banner__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ca-col-banner__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 1;
+}
+.ca-col-banner__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(28, 27, 26, 0.36) 0%, rgba(28, 27, 26, 0.04) 32%, rgba(28, 27, 26, 0.42) 100%),
+    linear-gradient(90deg, rgba(28, 27, 26, 0.68) 0%, rgba(28, 27, 26, 0.28) 46%, rgba(28, 27, 26, 0.04) 100%);
+}
+.ca-col-banner__inner {
+  position: relative;
+  z-index: 2;
+}
+.ca-col-banner__inner .h1 {
+  font-size: clamp(4rem, 0.6rem + 4.4vw, 6.4rem);
+  line-height: 1.12;
+  margin-bottom: 1.4rem;
+}
+.ca-col-banner__desc {
+  max-width: 54rem;
+  font-size: 1.45rem;
+  line-height: 1.58;
+  color: rgba(255, 255, 255, 0.9);
+}
+.ca-breadcrumbs {
+  font-size: 1.25rem;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 1.4rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+.ca-breadcrumbs a:hover { color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 767px) {
+  .ca-col-banner {
+    min-height: 44rem;
+    padding-bottom: 3.6rem;
+  }
+}
 .ca-col-toolbar {
   display: flex;
   align-items: center;

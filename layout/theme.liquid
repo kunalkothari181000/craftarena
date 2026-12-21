@@ -70,7 +70,7 @@
   {{ 'theme.css' | asset_url | stylesheet_tag }}
 </head>
 
-<body class="template-{{ template.name | handle }} {% if template.name == 'index' or template.suffix == 'about' %}has-transparent-header{% endif %} image-zoom-hover" data-money-format="{{ shop.money_format | escape }}" data-free-shipping-threshold="{{ settings.free_shipping_threshold | default: 5000 }}" data-free-shipping-reached="{{ settings.free_shipping_reached_text | escape }}">
+<body class="template-{{ template.name | handle }} {% if template.name == 'index' or template.name == 'collection' or template.suffix == 'about' %}has-transparent-header{% endif %} image-zoom-hover" data-money-format="{{ shop.money_format | escape }}" data-free-shipping-threshold="{{ settings.free_shipping_threshold | default: 5000 }}" data-free-shipping-reached="{{ settings.free_shipping_reached_text | escape }}">
   <a class="skip-to-content" href="#MainContent">{{ 'general.accessibility.skip_to_content' | t }}</a>
 
   <div class="ca-site-wrap">
