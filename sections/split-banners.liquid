@@ -4,12 +4,14 @@
     {%- assign default_split = 'ca-split-sunlit.jpg' -%}
     {%- if forloop.index == 2 -%}{%- assign default_split = 'ca-split-sculpted.jpg' -%}{%- endif -%}
     <a href="{{ block.settings.link | default: col.url | default: '/collections/all-jewellery' }}" class="ca-split-card" {{ block.shopify_attributes }}>
-      {%- if block.settings.image != blank -%}
-        <img src="{{ block.settings.image | image_url: width: 1300 }}" alt="{{ block.settings.heading | strip_html | escape }}" loading="lazy">
-      {%- else -%}
-        <img src="{{ default_split | asset_url }}" alt="{{ block.settings.heading | strip_html | escape }}" loading="lazy">
-      {%- endif -%}
-      <div class="ca-split-card__scrim" aria-hidden="true"></div>
+      <div class="ca-split-card__media" aria-hidden="true">
+        {%- if block.settings.image != blank -%}
+          <img src="{{ block.settings.image | image_url: width: 1400 }}" alt="{{ block.settings.heading | strip_html | escape }}" loading="lazy">
+        {%- else -%}
+          <img src="{{ default_split | asset_url }}" alt="{{ block.settings.heading | strip_html | escape }}" loading="lazy">
+        {%- endif -%}
+        <div class="ca-split-card__scrim"></div>
+      </div>
       <div class="ca-split-card__content">
         {%- if block.settings.eyebrow != blank -%}
           <span class="ca-eyebrow">{{ block.settings.eyebrow }}</span>

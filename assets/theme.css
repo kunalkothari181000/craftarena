@@ -1558,21 +1558,26 @@ body.has-transparent-header .ca-header-wrap:not(.is-scrolled):not(.is-mega-open)
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 0;
+  overflow: clip;
 }
 @media (max-width: 767px) { .ca-split-2 { grid-template-columns: 1fr; } }
 .ca-split-card {
   position: relative;
-  min-height: clamp(50rem, 66vh, 70rem);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  min-height: clamp(68rem, 100vh, 98rem);
+  display: block;
   text-align: center;
   color: #FFFFFF;
   background: var(--color-dark-bg);
-  overflow: hidden;
-  padding: 4rem;
+  overflow: clip;
+  padding: clamp(12rem, 18vh, 20rem) 4rem;
 }
-.ca-split-card img {
+.ca-split-card__media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ca-split-card__media img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1581,15 +1586,32 @@ body.has-transparent-header .ca-header-wrap:not(.is-scrolled):not(.is-mega-open)
   opacity: 0.94;
   transition: transform 0.9s var(--ease-primary);
 }
-.ca-split-card:hover img { transform: scale(1.06); }
+.ca-split-card:hover .ca-split-card__media img { transform: scale(1.06); }
 .ca-split-card__scrim {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at center, rgba(28, 27, 26, 0.42) 0%, rgba(28, 27, 26, 0.22) 65%, rgba(28, 27, 26, 0.45) 100%);
+  background: radial-gradient(circle at center, rgba(28, 27, 26, 0.38) 0%, rgba(28, 27, 26, 0.2) 65%, rgba(28, 27, 26, 0.44) 100%);
   z-index: 1;
 }
-.ca-split-card__content { position: relative; z-index: 2; }
-.ca-split-card__content .h2 { margin-bottom: 2rem; }
+.ca-split-card__content {
+  position: sticky;
+  top: 40vh;
+  z-index: 2;
+}
+.ca-split-card__content .h2 {
+  font-size: clamp(3.6rem, 1.4rem + 3vw, 5.8rem);
+  margin-bottom: 2rem;
+}
+@media (max-width: 767px) {
+  .ca-split-card {
+    min-height: 50rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2.4rem;
+  }
+  .ca-split-card__content { position: relative; top: auto; }
+}
 
 /* ==========================================================================
    Section 12: Sticky Statement + Staggered Parallax Gallery
