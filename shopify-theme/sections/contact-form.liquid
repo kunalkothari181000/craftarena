@@ -1,0 +1,46 @@
+<section class="ca-section">
+  <div class="page-width ca-form-wrap">
+    <span class="ca-eyebrow">{{ section.settings.eyebrow | default: 'NEED HELP' }}</span>
+    <h1 class="h1" style="margin-bottom:1.2rem;">{{ section.settings.heading | default: 'Contact us' }}</h1>
+    <p style="color:rgba(28,27,26,0.7);">{{ section.settings.subtitle | default: 'Questions about bespoke sizing, diamond certifications, or your order? Our jewellery concierge is here to assist.' }}</p>
+
+    {%- form 'contact' -%}
+      {%- if form.posted_successfully? -%}
+        <div style="background:var(--color-ivory); padding:1.8rem; margin-top:2.4rem;">
+          Thank you for reaching out. Our concierge team will reply shortly.
+        </div>
+      {%- endif -%}
+
+      <div class="ca-form-grid">
+        <input type="text" name="contact[name]" class="ca-field" placeholder="Full Name" required>
+        <input type="email" name="contact[email]" class="ca-field" placeholder="Email Address" required>
+        <input type="tel" name="contact[phone]" class="ca-field ca-field--full" placeholder="Phone / WhatsApp Number">
+        <select name="contact[topic]" class="ca-field ca-field--full">
+          <option value="General Inquiry">Select a topic</option>
+          <option value="Bespoke / Custom Design">Bespoke / Custom Jewellery</option>
+          <option value="Order Assistance">Order &amp; Shipping Assistance</option>
+          <option value="Diamond Certification">Diamond &amp; Hallmark Certification</option>
+          <option value="Private Appointment">Book a Private Consultation</option>
+        </select>
+        <textarea name="contact[body]" rows="5" class="ca-field ca-field--full" placeholder="How can we help?" required></textarea>
+        <div class="ca-field--full">
+          <button type="submit" class="ca-btn ca-btn--primary ca-btn--full">Send Message</button>
+        </div>
+      </div>
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Editorial Contact Form",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "NEED HELP" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Contact us" },
+    { "type": "textarea", "id": "subtitle", "label": "Subtitle", "default": "Questions about bespoke sizing, diamond certifications, or your order? Our jewellery concierge is here to assist." }
+  ],
+  "presets": [
+    { "name": "Editorial Contact Form" }
+  ]
+}
+{% endschema %}

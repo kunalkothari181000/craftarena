@@ -1,0 +1,194 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-slideshow",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "THE NEW COLLECTION",
+            "heading": "The Art of Being Beautifully <em>Seen</em>",
+            "button_label": "SHOP NOW",
+            "button_link": "/collections/all-jewellery"
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "LUXURY ESSENTIALS",
+            "heading": "Shine with Effortless <em>Elegance</em>",
+            "button_label": "EXPLORE SOLITAIRES",
+            "button_link": "/collections/soulitaire"
+          }
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "ENDURING CRAFT",
+            "heading": "Memories Set in <em>Diamonds</em>",
+            "button_label": "SHOP ENGAGEMENT",
+            "button_link": "/collections/engagement"
+          }
+        }
+      },
+      "block_order": ["slide_1", "slide_2", "slide_3"],
+      "settings": { "autoplay_ms": 6000 }
+    },
+    "circles": {
+      "type": "collection-circles",
+      "blocks": {
+        "c1": { "type": "collection_circle", "settings": { "collection": "ladies-ring", "title": "Ladies Rings" } },
+        "c2": { "type": "collection_circle", "settings": { "collection": "gents-ring", "title": "Gents Rings" } },
+        "c3": { "type": "collection_circle", "settings": { "collection": "soulitaire", "title": "Solitaires" } },
+        "c4": { "type": "collection_circle", "settings": { "collection": "engagement", "title": "Engagement" } },
+        "c5": { "type": "collection_circle", "settings": { "collection": "daily-wear", "title": "Daily Wear" } },
+        "c6": { "type": "collection_circle", "settings": { "collection": "cocktail", "title": "Cocktail" } },
+        "c7": { "type": "collection_circle", "settings": { "collection": "band", "title": "Bands" } }
+      },
+      "block_order": ["c1", "c2", "c3", "c4", "c5", "c6", "c7"]
+    },
+    "statement": {
+      "type": "scrub-statement",
+      "settings": {}
+    },
+    "editorial_3": {
+      "type": "editorial-banners",
+      "blocks": {
+        "b1": { "type": "banner", "settings": { "collection": "soulitaire", "eyebrow": "SIGNATURE EDIT", "heading": "Most Coveted" } },
+        "b2": { "type": "banner", "settings": { "collection": "engagement", "eyebrow": "NATURAL BRILLIANCE", "heading": "Timeless Diamonds" } },
+        "b3": { "type": "banner", "settings": { "collection": "ladies-ring", "eyebrow": "SCULPTURAL GOLD", "heading": "Modern Rings" } }
+      },
+      "block_order": ["b1", "b2", "b3"]
+    },
+    "product_tabs": {
+      "type": "product-tabs",
+      "blocks": {
+        "t1": { "type": "tab", "settings": { "tab_title": "Trending Now", "collection": "soulitaire" } },
+        "t2": { "type": "tab", "settings": { "tab_title": "New Arrivals", "collection": "engagement" } },
+        "t3": { "type": "tab", "settings": { "tab_title": "Best Sellers", "collection": "daily-wear" } }
+      },
+      "block_order": ["t1", "t2", "t3"],
+      "settings": { "products_limit": 8 }
+    },
+    "crown": {
+      "type": "crown-showcase",
+      "settings": { "collection": "soulitaire" }
+    },
+    "press": {
+      "type": "press-quotes",
+      "blocks": {
+        "p1": { "type": "press_quote", "settings": { "publication": "VOGUE", "quote": "Modern heirloom rings crafted with extraordinary diamond brilliance and effortless daily wearability." } },
+        "p2": { "type": "press_quote", "settings": { "publication": "BAZAAR", "quote": "CraftArena Jewels brings fine studio craftsmanship to contemporary solitaires and sculptural gold." } },
+        "p3": { "type": "press_quote", "settings": { "publication": "ELLE", "quote": "Every piece feels intimate, architectural, and designed to be treasured across generations." } }
+      },
+      "block_order": ["p1", "p2", "p3"]
+    },
+    "essentials": {
+      "type": "floating-essentials",
+      "settings": { "collection": "daily-wear" }
+    },
+    "solitaire": {
+      "type": "solitaire-compare",
+      "settings": {}
+    },
+    "shop_look": {
+      "type": "shop-the-look",
+      "blocks": {
+        "h1": { "type": "hotspot", "settings": { "pos_x": 42, "pos_y": 38 } },
+        "h2": { "type": "hotspot", "settings": { "pos_x": 58, "pos_y": 54 } },
+        "h3": { "type": "hotspot", "settings": { "pos_x": 35, "pos_y": 68 } }
+      },
+      "block_order": ["h1", "h2", "h3"]
+    },
+    "split_2": {
+      "type": "split-banners",
+      "blocks": {
+        "s1": { "type": "split_banner", "settings": { "collection": "soulitaire", "eyebrow": "RADIANT CUTS", "heading": "Sunlit <em>Solitaires</em>" } },
+        "s2": { "type": "split_banner", "settings": { "collection": "cocktail", "eyebrow": "ARTISANAL SHAPES", "heading": "Sculpted <em>Silhouettes</em>" } }
+      },
+      "block_order": ["s1", "s2"]
+    },
+    "parallax": {
+      "type": "parallax-gallery",
+      "blocks": {
+        "g1": { "type": "photo" },
+        "g2": { "type": "photo" },
+        "g3": { "type": "photo" },
+        "g4": { "type": "photo" },
+        "g5": { "type": "photo" },
+        "g6": { "type": "photo" }
+      },
+      "block_order": ["g1", "g2", "g3", "g4", "g5", "g6"]
+    },
+    "reviews": {
+      "type": "marquee-reviews",
+      "blocks": {
+        "r1": { "type": "review", "settings": { "author": "Ananya M.", "quote": "The diamond brilliance and finish exceeded every expectation. It feels lightweight yet unmistakably luxurious." } },
+        "r2": { "type": "review", "settings": { "author": "Rohan K.", "quote": "Transparent weight and diamond specifications made choosing our engagement solitaire effortless." } }
+      },
+      "block_order": ["r1", "r2"]
+    },
+    "hover_cols": {
+      "type": "collections-hover",
+      "blocks": {
+        "hc1": { "type": "collection_item", "settings": { "collection": "soulitaire", "title": "Soulitaire" } },
+        "hc2": { "type": "collection_item", "settings": { "collection": "engagement", "title": "Engagement" } },
+        "hc3": { "type": "collection_item", "settings": { "collection": "cocktail", "title": "Cocktail" } },
+        "hc4": { "type": "collection_item", "settings": { "collection": "toi-et-moi", "title": "Toi Et Moi" } },
+        "hc5": { "type": "collection_item", "settings": { "collection": "astrological", "title": "Astrological" } }
+      },
+      "block_order": ["hc1", "hc2", "hc3", "hc4", "hc5"]
+    },
+    "journal": {
+      "type": "journal-carousel",
+      "blocks": {
+        "j1": { "type": "story", "settings": { "title": "Understanding VVS Natural Diamonds & Brilliance", "meta": "Diamond Guide • CraftArena" } },
+        "j2": { "type": "story", "settings": { "title": "18K vs 14K Hallmarked Gold: Choosing Your Setting", "meta": "Metal Craft • CraftArena" } },
+        "j3": { "type": "story", "settings": { "title": "How to Care for Fine Studded Rings at Home", "meta": "Jewellery Care • CraftArena" } }
+      },
+      "block_order": ["j1", "j2", "j3"]
+    },
+    "social": {
+      "type": "social-strip",
+      "blocks": {
+        "so1": { "type": "image" },
+        "so2": { "type": "image" },
+        "so3": { "type": "callout", "settings": { "text": "@CRAFTARENA" } },
+        "so4": { "type": "image" },
+        "so5": { "type": "image" },
+        "so6": { "type": "callout", "settings": { "text": "FOLLOW US" } },
+        "so7": { "type": "image" }
+      },
+      "block_order": ["so1", "so2", "so3", "so4", "so5", "so6", "so7"]
+    },
+    "trust": {
+      "type": "trust-bar",
+      "blocks": {
+        "tr1": { "type": "pillar", "settings": { "icon": "shield", "title": "BIS Hallmarked", "subtitle": "Certified 18K & 14K purity guarantee" } },
+        "tr2": { "type": "pillar", "settings": { "icon": "return", "title": "Insured Delivery", "subtitle": "Complimentary doorstep transit insurance" } },
+        "tr3": { "type": "pillar", "settings": { "icon": "diamond", "title": "Natural Diamonds", "subtitle": "Ethically sourced & lab-certified stones" } },
+        "tr4": { "type": "pillar", "settings": { "icon": "percent", "title": "Transparent Pricing", "subtitle": "Live ERP gold & diamond rate breakup" } }
+      },
+      "block_order": ["tr1", "tr2", "tr3", "tr4"]
+    }
+  },
+  "order": [
+    "hero",
+    "circles",
+    "statement",
+    "editorial_3",
+    "product_tabs",
+    "crown",
+    "press",
+    "essentials",
+    "solitaire",
+    "shop_look",
+    "split_2",
+    "parallax",
+    "reviews",
+    "hover_cols",
+    "journal",
+    "social",
+    "trust"
+  ]
+}

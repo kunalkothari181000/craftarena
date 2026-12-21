@@ -1,0 +1,89 @@
+<section class="ca-floating-band ca-reveal">
+  {%- if section.settings.bg_image != blank -%}
+    <img class="ca-floating-band__bg" src="{{ section.settings.bg_image | image_url: width: 2200 }}" alt="" loading="lazy">
+  {%- endif -%}
+
+  {%- assign sol_prods = collections['soulitaire'].products -%}
+  {%- assign left_img = section.settings.left_image | default: sol_prods[0].featured_image -%}
+  {%- assign before_img = section.settings.before_image | default: sol_prods[1].featured_image | default: sol_prods[0].featured_image -%}
+  {%- assign after_img = section.settings.after_image | default: sol_prods[2].featured_image | default: sol_prods[0].images[1] -%}
+  {%- assign right_img = section.settings.right_image | default: sol_prods[3].featured_image | default: sol_prods[0].featured_image -%}
+
+  <div class="page-width">
+    <div class="ca-floating-box">
+      <div style="text-align:center;">
+        <h2 class="h2">{{ section.settings.heading | default: 'The Art of the <em>Solitaire</em>' }}</h2>
+      </div>
+
+      <div class="ca-compare-layout">
+        <div class="ca-compare-side">
+          {%- if left_img -%}<img src="{{ left_img | image_url: width: 600 }}" alt="{{ section.settings.left_title }}" loading="lazy">{%- endif -%}
+          <h3 class="h4">{{ section.settings.left_title | default: 'Effortless Daily Wear' }}</h3>
+        </div>
+
+        <div class="ca-compare-slider" data-compare-slider>
+          {%- if before_img -%}
+            <img class="ca-compare-slider__img" src="{{ before_img | image_url: width: 1100 }}" alt="{{ section.settings.before_label }}" loading="lazy">
+          {%- endif -%}
+          {%- if after_img -%}
+            <img class="ca-compare-slider__img ca-compare-slider__after" src="{{ after_img | image_url: width: 1100 }}" alt="{{ section.settings.after_label }}" loading="lazy" style="filter: saturate(0.75) brightness(1.06);">
+          {%- endif -%}
+          <div class="ca-compare-slider__line"></div>
+          <div class="ca-compare-slider__handle">|||</div>
+          <span class="ca-compare-label ca-compare-label--left">{{ section.settings.before_label | default: 'Yellow Gold' }}</span>
+          <span class="ca-compare-label ca-compare-label--right">{{ section.settings.after_label | default: 'Rose / White Gold' }}</span>
+          <input type="range" min="5" max="95" value="50" class="ca-compare-slider__range" aria-label="Compare metal finishes">
+        </div>
+
+        <div class="ca-compare-side">
+          {%- if right_img -%}<img src="{{ right_img | image_url: width: 600 }}" alt="{{ section.settings.right_title }}" loading="lazy">{%- endif -%}
+          <h3 class="h4">{{ section.settings.right_title | default: 'Captured in Light' }}</h3>
+        </div>
+      </div>
+
+      <div class="ca-narrative-2">
+        <div>
+          <span class="ca-eyebrow">{{ section.settings.story_eyebrow | default: 'THE STORY' }}</span>
+          <p style="color:rgba(28,27,26,0.78);">{{ section.settings.story_text | default: 'Each solitaire is individually selected for fire, brilliance, and symmetry, designed to honor life’s defining milestones.' }}</p>
+        </div>
+        <div>
+          <span class="ca-eyebrow">{{ section.settings.craft_eyebrow | default: 'CRAFTING' }}</span>
+          <p style="color:rgba(28,27,26,0.78);">{{ section.settings.craft_text | default: 'Hand-finished by master artisans in BIS hallmarked 18K and 14K gold with precision micro-prongs for maximum light return.' }}</p>
+        </div>
+      </div>
+
+      <div style="text-align:center;">
+        <a href="{{ section.settings.button_link | default: '/collections/soulitaire' }}" class="ca-btn ca-btn--outline">
+          {{ section.settings.button_label | default: 'DISCOVER SOLITAIRES' }}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Solitaire Before/After",
+  "settings": [
+    { "type": "image_picker", "id": "bg_image", "label": "Dark editorial background image" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "The Art of the <em>Solitaire</em>" },
+    { "type": "image_picker", "id": "left_image", "label": "Left side image" },
+    { "type": "text", "id": "left_title", "label": "Left side title", "default": "Effortless Daily Wear" },
+    { "type": "image_picker", "id": "before_image", "label": "Comparison Before image (Left)" },
+    { "type": "text", "id": "before_label", "label": "Before pill label", "default": "Yellow Gold" },
+    { "type": "image_picker", "id": "after_image", "label": "Comparison After image (Right)" },
+    { "type": "text", "id": "after_label", "label": "After pill label", "default": "Rose / White Gold" },
+    { "type": "image_picker", "id": "right_image", "label": "Right side image" },
+    { "type": "text", "id": "right_title", "label": "Right side title", "default": "Captured in Light" },
+    { "type": "text", "id": "story_eyebrow", "label": "Story eyebrow", "default": "THE STORY" },
+    { "type": "textarea", "id": "story_text", "label": "Story paragraph", "default": "Each solitaire is individually selected for fire, brilliance, and symmetry, designed to honor life’s defining milestones." },
+    { "type": "text", "id": "craft_eyebrow", "label": "Crafting eyebrow", "default": "CRAFTING" },
+    { "type": "textarea", "id": "craft_text", "label": "Crafting paragraph", "default": "Hand-finished by master artisans in BIS hallmarked 18K and 14K gold with precision micro-prongs for maximum light return." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "DISCOVER SOLITAIRES" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [
+    { "name": "Solitaire Before/After" }
+  ]
+}
+{% endschema %}

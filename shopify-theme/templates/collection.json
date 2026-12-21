@@ -1,0 +1,24 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "products_per_page": 24,
+        "default_columns": "4",
+        "show_promo_card": true,
+        "promo_position": 5
+      }
+    },
+    "trust": {
+      "type": "trust-bar",
+      "blocks": {
+        "t1": { "type": "pillar", "settings": { "icon": "shield", "title": "BIS Hallmarked", "subtitle": "Certified 18K & 14K purity guarantee" } },
+        "t2": { "type": "pillar", "settings": { "icon": "return", "title": "Insured Delivery", "subtitle": "Complimentary doorstep transit insurance" } },
+        "t3": { "type": "pillar", "settings": { "icon": "diamond", "title": "Natural Diamonds", "subtitle": "Ethically sourced & lab-certified stones" } },
+        "t4": { "type": "pillar", "settings": { "icon": "percent", "title": "Transparent Pricing", "subtitle": "Live ERP gold & diamond rate breakup" } }
+      },
+      "block_order": ["t1", "t2", "t3", "t4"]
+    }
+  },
+  "order": ["main", "trust"]
+}

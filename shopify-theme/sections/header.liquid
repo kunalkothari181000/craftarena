@@ -1,0 +1,238 @@
+<div class="ca-header-wrap" data-ca-header>
+  <header class="ca-header">
+    <div class="page-width ca-header__inner">
+      <div style="display:flex; align-items:center;">
+        <button type="button" class="ca-header__mobile-toggle" data-open-mobile-menu aria-label="Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+
+        <nav class="ca-header__nav" aria-label="Main navigation">
+          <div class="ca-nav-item" data-mega-trigger>
+            <a href="{{ section.settings.shop_link | default: '/collections/all-jewellery' }}" class="ca-nav-link">
+              {{ section.settings.shop_label | default: 'Shop' }}
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg>
+            </a>
+          </div>
+
+          {%- if section.settings.menu != blank -%}
+            {%- for link in section.settings.menu.links -%}
+              <div class="ca-nav-item">
+                <a href="{{ link.url }}" class="ca-nav-link">
+                  {{ link.title }}
+                  {%- if link.links.size > 0 -%}
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg>
+                  {%- endif -%}
+                </a>
+                {%- if link.links.size > 0 -%}
+                  <div class="ca-dropdown">
+                    {%- for child in link.links -%}
+                      <a href="{{ child.url }}">{{ child.title }}</a>
+                    {%- endfor -%}
+                  </div>
+                {%- endif -%}
+              </div>
+            {%- endfor -%}
+          {%- else -%}
+            <div class="ca-nav-item">
+              <a href="/collections/soulitaire" class="ca-nav-link">Solitaires</a>
+            </div>
+            <div class="ca-nav-item">
+              <a href="/collections/ladies-ring" class="ca-nav-link">Rings</a>
+            </div>
+            <div class="ca-nav-item">
+              <a href="/pages/about-us" class="ca-nav-link">Our Story</a>
+            </div>
+            <div class="ca-nav-item">
+              <a href="/pages/contact" class="ca-nav-link">Contact</a>
+            </div>
+          {%- endif -%}
+        </nav>
+      </div>
+
+      <a href="{{ routes.root_url }}" class="ca-header__logo" aria-label="{{ shop.name }}">
+        {%- if settings.logo != blank -%}
+          <img class="ca-logo-img--dark" src="{{ settings.logo | image_url: width: 320 }}" alt="{{ shop.name }}" style="width:{{ settings.logo_width }}px; height:auto;">
+          {%- if settings.logo_transparent != blank -%}
+            <img class="ca-logo-img--light" src="{{ settings.logo_transparent | image_url: width: 320 }}" alt="{{ shop.name }}" style="width:{{ settings.logo_width }}px; height:auto;">
+          {%- else -%}
+            <img class="ca-logo-img--light" src="{{ settings.logo | image_url: width: 320 }}" alt="{{ shop.name }}" style="width:{{ settings.logo_width }}px; height:auto; filter: brightness(0) invert(1);">
+          {%- endif -%}
+        {%- else -%}
+          <span class="ca-wordmark">{{ settings.brand_wordmark | default: shop.name }}</span>
+        {%- endif -%}
+      </a>
+
+      <div class="ca-header__actions">
+        <span class="ca-header__currency">{{ cart.currency.iso_code }} {{ cart.currency.symbol }}</span>
+
+        <button type="button" class="ca-icon-btn" data-open-search aria-label="{{ 'general.search.search' | t }}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
+        </button>
+
+        {%- if shop.customer_accounts_enabled -%}
+          <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}" class="ca-icon-btn" aria-label="Account">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          </a>
+        {%- endif -%}
+
+        <a href="{{ routes.cart_url }}" class="ca-icon-btn" data-open-cart aria-label="{{ 'general.cart.title' | t }}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+          <span class="ca-cart-badge" data-cart-count>{{ cart.item_count }}</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 5-Zone Full-Width White Mega Menu -->
+  <div class="ca-mega" data-mega-menu>
+    <div class="page-width ca-mega__grid">
+      <div>
+        <div class="ca-mega__heading">{{ section.settings.col1_heading | default: 'Featured' }}</div>
+        <div class="ca-mega__featured-links">
+          <a href="/collections/all-jewellery">All Jewellery</a>
+          <a href="/collections/soulitaire">Solitaire Collection</a>
+          <a href="/collections/engagement">Engagement Rings</a>
+          <a href="/collections/daily-wear">Daily Wear</a>
+          <a href="/collections/cocktail">Cocktail Statements</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="ca-mega__heading">{{ section.settings.col2_heading | default: 'Category' }}</div>
+        <div class="ca-mega__thumb-list">
+          {%- assign cat_handles = 'ladies-ring,gents-ring,soulitaire,engagement,band' | split: ',' -%}
+          {%- for h in cat_handles -%}
+            {%- assign c = collections[h] -%}
+            {%- if c != blank -%}
+              <a href="{{ c.url }}" class="ca-mega__thumb-link">
+                {%- assign thumb = c.image | default: c.products.first.featured_image -%}
+                {%- if thumb -%}
+                  <img class="ca-mega__thumb-img" src="{{ thumb | image_url: width: 120 }}" alt="{{ c.title }}" loading="lazy">
+                {%- else -%}
+                  <span class="ca-mega__thumb-img"></span>
+                {%- endif -%}
+                <span>{{ c.title }}</span>
+              </a>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <div>
+        <div class="ca-mega__heading">{{ section.settings.col3_heading | default: 'Occasions' }}</div>
+        <div class="ca-mega__text-list">
+          <a href="/collections/engagement">Bridal &amp; Engagement</a>
+          <a href="/collections/daily-wear">Everyday Essentials</a>
+          <a href="/collections/cocktail">Evening &amp; Cocktail</a>
+          <a href="/collections/astrological">Astrological</a>
+          <a href="/collections/toi-et-moi">Toi Et Moi</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="ca-mega__heading">{{ section.settings.col4_heading | default: 'By Metal' }}</div>
+        <div class="ca-mega__thumb-list">
+          <a href="/collections/all-jewellery?filter.v.option.color=Yellow+Gold" class="ca-mega__thumb-link">
+            <span class="ca-mega__dot" style="background:#E5C787;"></span><span>Yellow Gold</span>
+          </a>
+          <a href="/collections/all-jewellery?filter.v.option.color=Rose+Gold" class="ca-mega__thumb-link">
+            <span class="ca-mega__dot" style="background:#E0A99B;"></span><span>Rose Gold</span>
+          </a>
+          <a href="/collections/all-jewellery?filter.v.option.color=White+Gold" class="ca-mega__thumb-link">
+            <span class="ca-mega__dot" style="background:#E2E4E6;"></span><span>White Gold</span>
+          </a>
+          <a href="/collections/studded-jewellery" class="ca-mega__thumb-link">
+            <span class="ca-mega__dot" style="background:linear-gradient(135deg,#fff,#cfd8dc);"></span><span>Natural Diamonds</span>
+          </a>
+        </div>
+      </div>
+
+      <a href="{{ section.settings.mega_promo_link | default: '/collections/soulitaire' }}" class="ca-mega__promo">
+        {%- if section.settings.mega_promo_image != blank -%}
+          <img src="{{ section.settings.mega_promo_image | image_url: width: 800 }}" alt="{{ section.settings.mega_promo_title }}" loading="lazy">
+        {%- elsif collections['soulitaire'].products.first.featured_image -%}
+          <img src="{{ collections['soulitaire'].products.first.featured_image | image_url: width: 800 }}" alt="Featured Collection" loading="lazy">
+        {%- endif -%}
+        <div class="ca-mega__promo-content">
+          <h3>{{ section.settings.mega_promo_title | default: 'Curate Your Signature' }}</h3>
+          <p>{{ section.settings.mega_promo_text | default: 'Explore handcrafted 18K & 14K hallmarked gold creations.' }}</p>
+          <span class="ca-btn ca-btn--white">{{ section.settings.mega_promo_btn | default: 'Explore Now' }}</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile Navigation Drawer -->
+<aside class="ca-mobile-menu" id="caMobileMenu" aria-label="Mobile menu">
+  <div class="ca-mobile-menu__head">
+    <span class="ca-wordmark" style="font-size:2.2rem;">{{ settings.brand_wordmark | default: shop.name }}</span>
+    <button type="button" data-close-overlay aria-label="{{ 'general.accessibility.close' | t }}" style="font-size:2rem;">✕</button>
+  </div>
+  <div class="ca-mobile-menu__body">
+    <a href="/collections/all-jewellery" class="ca-mobile-menu__link">Shop All <span>→</span></a>
+    <a href="/collections/ladies-ring" class="ca-mobile-menu__link">Ladies Rings <span>→</span></a>
+    <a href="/collections/gents-ring" class="ca-mobile-menu__link">Gents Rings <span>→</span></a>
+    <a href="/collections/soulitaire" class="ca-mobile-menu__link">Solitaires <span>→</span></a>
+    <a href="/collections/engagement" class="ca-mobile-menu__link">Engagement <span>→</span></a>
+    <a href="/collections/daily-wear" class="ca-mobile-menu__link">Daily Wear <span>→</span></a>
+    <a href="/pages/about-us" class="ca-mobile-menu__link">Our Story <span>→</span></a>
+    <a href="/pages/contact" class="ca-mobile-menu__link">Contact <span>→</span></a>
+  </div>
+</aside>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "text",
+      "id": "shop_label",
+      "label": "Mega menu trigger label",
+      "default": "Shop"
+    },
+    {
+      "type": "url",
+      "id": "shop_link",
+      "label": "Mega menu trigger link"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Additional header menu"
+    },
+    {
+      "type": "header",
+      "content": "Mega Menu Promo Banner"
+    },
+    {
+      "type": "image_picker",
+      "id": "mega_promo_image",
+      "label": "Promo image"
+    },
+    {
+      "type": "text",
+      "id": "mega_promo_title",
+      "label": "Promo title",
+      "default": "Curate Your Signature"
+    },
+    {
+      "type": "text",
+      "id": "mega_promo_text",
+      "label": "Promo subtitle",
+      "default": "Handcrafted 18K & 14K hallmarked gold jewellery."
+    },
+    {
+      "type": "text",
+      "id": "mega_promo_btn",
+      "label": "Promo button text",
+      "default": "Explore Now"
+    },
+    {
+      "type": "url",
+      "id": "mega_promo_link",
+      "label": "Promo link"
+    }
+  ]
+}
+{% endschema %}

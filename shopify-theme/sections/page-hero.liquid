@@ -1,0 +1,29 @@
+<section class="ca-hero" style="height:72svh; min-height:480px;">
+  <div class="ca-hero__slide is-active">
+    <div class="ca-hero__media">
+      {%- assign bg = section.settings.image | default: collections['soulitaire'].products.first.featured_image -%}
+      {%- if bg -%}<img src="{{ bg | image_url: width: 2000 }}" alt="{{ section.settings.heading | strip_html | escape }}">{%- endif -%}
+      <div class="ca-hero__overlay"></div>
+    </div>
+    <div class="page-width ca-hero__content-wrap" style="justify-content:center; text-align:center;">
+      <div class="ca-hero__content" style="max-width:72rem;">
+        {%- if section.settings.eyebrow != blank -%}<span class="ca-eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+        <h1 class="h1">{{ section.settings.heading | default: page.title | default: 'Our <em>Story</em>' }}</h1>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Editorial Page Hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Hero background image" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "ABOUT CRAFTARENA" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Our <em>Story</em>" }
+  ],
+  "presets": [
+    { "name": "Editorial Page Hero" }
+  ]
+}
+{% endschema %}

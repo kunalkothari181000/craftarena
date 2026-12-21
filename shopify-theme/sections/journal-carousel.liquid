@@ -1,0 +1,81 @@
+<section class="ca-section ca-reveal" data-carousel-wrap>
+  <div class="page-width">
+    <div class="ca-tabs-head">
+      <div>
+        <span class="ca-eyebrow">{{ section.settings.eyebrow | default: 'THE JOURNAL' }}</span>
+        <h2 class="h2">{{ section.settings.heading | default: 'Stories &amp; Craftsmanship' }}</h2>
+      </div>
+      {%- if section.settings.blog != blank -%}
+        <a href="{{ section.settings.blog.url }}" class="ca-link-underline">VIEW ALL STORIES</a>
+      {%- endif -%}
+    </div>
+
+    <div style="position:relative;">
+      <button type="button" class="ca-circle-btn ca-carousel-nav ca-carousel-nav--prev" data-carousel-prev aria-label="Previous">←</button>
+      <div class="ca-carousel-track" data-carousel-track style="grid-auto-columns: calc((100% - 4rem) / 3);">
+        {%- if section.settings.blog != blank and section.settings.blog.articles.size > 0 -%}
+          {%- for article in section.settings.blog.articles limit: 6 -%}
+            <article class="ca-journal-card">
+              <a href="{{ article.url }}" class="ca-journal-card__img" style="display:block;">
+                {%- if article.image -%}
+                  <img src="{{ article.image | image_url: width: 800 }}" alt="{{ article.title | escape }}" loading="lazy">
+                {%- endif -%}
+              </a>
+              <h3 class="h4"><a href="{{ article.url }}">{{ article.title }}</a></h3>
+              <div class="ca-journal-card__meta">{{ article.published_at | date: '%b %d, %Y' }} &bull; {{ article.author }}</div>
+              <a href="{{ article.url }}" class="ca-link-underline">READ MORE</a>
+            </article>
+          {%- endfor -%}
+        {%- else -%}
+          {%- assign fallback_prods = collections['all-jewellery'].products -%}
+          {%- for block in section.blocks -%}
+            {%- assign img = block.settings.image | default: fallback_prods[forloop.index0].featured_image -%}
+            <article class="ca-journal-card" {{ block.shopify_attributes }}>
+              <a href="{{ block.settings.link | default: '/pages/about-us' }}" class="ca-journal-card__img" style="display:block;">
+                {%- if img -%}<img src="{{ img | image_url: width: 800 }}" alt="{{ block.settings.title | escape }}" loading="lazy">{%- endif -%}
+              </a>
+              <h3 class="h4"><a href="{{ block.settings.link | default: '/pages/about-us' }}">{{ block.settings.title }}</a></h3>
+              <div class="ca-journal-card__meta">{{ block.settings.meta }}</div>
+              <a href="{{ block.settings.link | default: '/pages/about-us' }}" class="ca-link-underline">READ MORE</a>
+            </article>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+      <button type="button" class="ca-circle-btn ca-carousel-nav ca-carousel-nav--next" data-carousel-next aria-label="Next">→</button>
+    </div>
+    <div class="ca-progress"><div class="ca-progress__bar" data-carousel-progress></div></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Journal Carousel",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "THE JOURNAL" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Stories & Craftsmanship" },
+    { "type": "blog", "id": "blog", "label": "Shopify Blog (overrides manual cards)" }
+  ],
+  "blocks": [
+    {
+      "type": "story",
+      "name": "Editorial Card",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Cover photo" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Understanding VVS Diamonds & Cut Brilliance" },
+        { "type": "text", "id": "meta", "label": "Date & Author", "default": "CraftArena Atelier" },
+        { "type": "url", "id": "link", "label": "Article URL" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Journal Carousel",
+      "blocks": [
+        { "type": "story", "settings": { "title": "Understanding VVS Natural Diamonds & Brilliance", "meta": "Diamond Guide • CraftArena" } },
+        { "type": "story", "settings": { "title": "18K vs 14K Hallmarked Gold: Choosing Your Setting", "meta": "Metal Craft • CraftArena" } },
+        { "type": "story", "settings": { "title": "How to Care for Fine Studded Rings at Home", "meta": "Jewellery Care • CraftArena" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

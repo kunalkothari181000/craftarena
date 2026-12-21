@@ -1,0 +1,39 @@
+<section class="ca-feature-split {% if section.settings.reverse %}ca-feature-split--reverse{% endif %} ca-reveal">
+  <div class="ca-feature-split__media ca-media-zoom">
+    {%- assign img = section.settings.image | default: collections['soulitaire'].products.first.featured_image -%}
+    {%- if img -%}
+      <img src="{{ img | image_url: width: 1400 }}" alt="{{ section.settings.heading | strip_html | escape }}" loading="lazy">
+    {%- endif -%}
+  </div>
+
+  <div class="ca-feature-split__content">
+    {%- if section.settings.eyebrow != blank -%}
+      <span class="ca-eyebrow">{{ section.settings.eyebrow }}</span>
+    {%- endif -%}
+    <h2 class="h2">{{ section.settings.heading | default: 'Built for Lifetime <em>Elegance</em>' }}</h2>
+    <p>{{ section.settings.body | default: 'Every creation begins with ethically sourced natural diamonds and BIS hallmarked gold, sculpted by master artisans for heirloom durability and radiant comfort.' }}</p>
+    {%- if section.settings.button_label != blank -%}
+      <a href="{{ section.settings.button_link | default: '/collections/all-jewellery' }}" class="ca-btn ca-btn--outline">
+        {{ section.settings.button_label }}
+      </a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "50/50 Editorial Split",
+  "settings": [
+    { "type": "checkbox", "id": "reverse", "label": "Image on right side", "default": false },
+    { "type": "image_picker", "id": "image", "label": "Editorial image" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "CRAFTED WITH PURPOSE" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Built for Lifetime <em>Elegance</em>" },
+    { "type": "textarea", "id": "body", "label": "Paragraph", "default": "Every creation begins with ethically sourced natural diamonds and BIS hallmarked gold, sculpted by master artisans for heirloom durability and radiant comfort." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "EXPLORE CRAFT" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [
+    { "name": "50/50 Editorial Split" }
+  ]
+}
+{% endschema %}
