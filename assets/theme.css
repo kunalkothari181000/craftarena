@@ -2719,6 +2719,79 @@ body.ca-footer-scroll-effect .ca-site-wrap > .shopify-section:has([data-footer-s
   color: var(--color-text);
 }
 .ca-policy-support__val a { text-decoration: underline; text-underline-offset: 3px; }
+.ca-press__quote blockquote {
+  margin: 0;
+}
+
+/* Editorial PR & Press Spotlight Section */
+.ca-press-spot {
+  background: var(--color-ivory);
+  border-block: 1px solid var(--color-border);
+}
+.ca-press-spot__card {
+  display: grid;
+  grid-template-columns: 0.95fr 1.15fr;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  align-items: stretch;
+}
+@media (max-width: 960px) {
+  .ca-press-spot__card { grid-template-columns: 1fr; }
+}
+.ca-press-spot__media {
+  position: relative;
+  min-height: 44rem;
+  background: var(--color-dark-bg);
+}
+.ca-press-spot__badge {
+  position: absolute;
+  top: 2rem;
+  left: 2rem;
+  z-index: 2;
+  background: var(--color-dark-bg);
+  color: #FFFFFF;
+  padding: 0.6rem 1.4rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.ca-press-spot__body {
+  padding: clamp(3.6rem, 5vw, 6.4rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.4rem;
+}
+.ca-press-spot__pub {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.ca-press-spot__body p {
+  font-size: 1.5rem;
+  line-height: 1.7;
+  color: rgba(28, 27, 26, 0.82);
+}
+.ca-press-spot__quote {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 2.2rem !important;
+  line-height: 1.38 !important;
+  color: var(--color-text) !important;
+  margin-top: 0.4rem;
+}
+.ca-press-spot__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin-top: 1.2rem;
+}
+
 .ca-policy-support__closing {
   margin-top: 2.4rem;
   padding-top: 1.8rem;

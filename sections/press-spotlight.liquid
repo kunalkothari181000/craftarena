@@ -1,0 +1,75 @@
+<section class="ca-section ca-press-spot ca-reveal">
+  <div class="page-width">
+    <div class="ca-press-spot__card">
+      <div class="ca-press-spot__media ca-media-zoom">
+        {%- if section.settings.image != blank -%}
+          <img src="{{ section.settings.image | image_url: width: 1200 }}" alt="{{ section.settings.heading | strip_html | escape }}" loading="lazy">
+        {%- else -%}
+          <img src="{{ 'ca-hero-1.jpg' | asset_url }}" alt="{{ section.settings.heading | strip_html | escape }}" loading="lazy">
+        {%- endif -%}
+        {%- if section.settings.badge != blank -%}
+          <span class="ca-press-spot__badge">{{ section.settings.badge }}</span>
+        {%- endif -%}
+      </div>
+
+      <div class="ca-press-spot__body">
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="ca-eyebrow">{{ section.settings.eyebrow }}</span>
+        {%- endif -%}
+        <h2 class="h2">{{ section.settings.heading | default: 'Recognised by the <em>Jewellery Industry</em>' }}</h2>
+
+        {%- if section.settings.publication_meta != blank -%}
+          <div class="ca-press-spot__pub">{{ section.settings.publication_meta }}</div>
+        {%- endif -%}
+
+        {%- if section.settings.paragraph_1 != blank -%}
+          <p>{{ section.settings.paragraph_1 }}</p>
+        {%- endif -%}
+        {%- if section.settings.paragraph_2 != blank -%}
+          <p>{{ section.settings.paragraph_2 }}</p>
+        {%- endif -%}
+        {%- if section.settings.paragraph_3 != blank -%}
+          <p class="ca-press-spot__quote">{{ section.settings.paragraph_3 }}</p>
+        {%- endif -%}
+
+        <div class="ca-press-spot__actions">
+          {%- if section.settings.btn1_label != blank and section.settings.btn1_url != blank -%}
+            <a href="{{ section.settings.btn1_url }}" target="_blank" rel="noopener" class="ca-btn ca-btn--primary">
+              {{ section.settings.btn1_label }} ↗
+            </a>
+          {%- endif -%}
+          {%- if section.settings.btn2_label != blank and section.settings.btn2_url != blank -%}
+            <a href="{{ section.settings.btn2_url }}" target="_blank" rel="noopener" class="ca-btn ca-btn--outline">
+              {{ section.settings.btn2_label }} ↗
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "PR & Press Spotlight",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "PR / Exhibition / Magazine Feature Image" },
+    { "type": "text", "id": "badge", "label": "Corner publication badge", "default": "FEATURED IN SVAR" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "CRAFTARENA IN THE NEWS" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Recognised by the <em>Jewellery Industry</em>" },
+    { "type": "text", "id": "publication_meta", "label": "Publication & event line", "default": "SVAR — The Voice of Jewellers  •  National Gems & Jewellery Exhibition, Varanasi" },
+    { "type": "textarea", "id": "paragraph_1", "label": "Paragraph 1", "default": "Craftarena Jewels was featured in SVAR – The Voice of Jewellers, a jewellery industry publication, highlighting our presence at the National Gems & Jewellery Exhibition in Varanasi." },
+    { "type": "textarea", "id": "paragraph_2", "label": "Paragraph 2", "default": "The collections were launched by Chief Guest Dr. Rajendra Jain, in the presence of distinguished industry members and the Craftarena family." },
+    { "type": "textarea", "id": "paragraph_3", "label": "Closing highlight", "default": "A proud moment celebrating our legacy, craftsmanship and continued contribution to the jewellery industry." },
+    { "type": "text", "id": "btn1_label", "label": "Primary button label", "default": "VIEW SVAR FEATURE" },
+    { "type": "url", "id": "btn1_url", "label": "Primary button URL" },
+    { "type": "text", "id": "btn2_label", "label": "Secondary button label", "default": "VIEW LAUNCH HIGHLIGHTS" },
+    { "type": "url", "id": "btn2_url", "label": "Secondary button URL" }
+  ],
+  "presets": [
+    {
+      "name": "PR & Press Spotlight"
+    }
+  ]
+}
+{% endschema %}

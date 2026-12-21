@@ -3,9 +3,18 @@
     <span class="ca-eyebrow">{{ section.settings.eyebrow | default: 'IN THE PRESS' }}</span>
     <div class="ca-press__quotes">
       {%- for block in section.blocks -%}
-        <blockquote class="ca-press__quote {% if forloop.first %}is-active{% endif %}" {{ block.shopify_attributes }}>
-          &ldquo;{{ block.settings.quote }}&rdquo;
-        </blockquote>
+        <div class="ca-press__quote {% if forloop.first %}is-active{% endif %}" {{ block.shopify_attributes }}>
+          <div>
+            <blockquote>&ldquo;{{ block.settings.quote }}&rdquo;</blockquote>
+            {%- if block.settings.link_label != blank and block.settings.link_url != blank -%}
+              <div style="margin-top:2rem;">
+                <a href="{{ block.settings.link_url }}" target="_blank" rel="noopener" class="ca-link-underline">
+                  {{ block.settings.link_label }} ↗
+                </a>
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
       {%- endfor -%}
     </div>
     <div class="ca-press__logos">
@@ -23,15 +32,17 @@
   "name": "Press Quotes",
   "max_blocks": 5,
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "IN THE PRESS" }
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "CRAFTARENA IN THE NEWS" }
   ],
   "blocks": [
     {
       "type": "press_quote",
       "name": "Press Quote",
       "settings": [
-        { "type": "text", "id": "publication", "label": "Publication name", "default": "VOGUE" },
-        { "type": "textarea", "id": "quote", "label": "Quote", "default": "Minimalist heirloom rings crafted with extraordinary diamond clarity and luminous 18K gold." }
+        { "type": "text", "id": "publication", "label": "Publication / Event name", "default": "SVAR" },
+        { "type": "textarea", "id": "quote", "label": "Quote", "default": "Craftarena Jewels was featured in SVAR – The Voice of Jewellers, highlighting our presence at the National Gems & Jewellery Exhibition in Varanasi." },
+        { "type": "text", "id": "link_label", "label": "Optional feature link label" },
+        { "type": "url", "id": "link_url", "label": "Optional feature link URL" }
       ]
     }
   ],

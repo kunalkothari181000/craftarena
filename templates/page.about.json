@@ -146,6 +146,22 @@
         "button_link": "/pages/contact"
       }
     },
+    "press_spotlight": {
+      "type": "press-spotlight",
+      "settings": {
+        "badge": "FEATURED IN SVAR",
+        "eyebrow": "CRAFTARENA IN THE NEWS",
+        "heading": "Recognised by the <em>Jewellery Industry</em>",
+        "publication_meta": "SVAR — The Voice of Jewellers  •  National Gems & Jewellery Exhibition, Varanasi",
+        "paragraph_1": "Craftarena Jewels was featured in SVAR – The Voice of Jewellers, a jewellery industry publication, highlighting our presence at the National Gems & Jewellery Exhibition in Varanasi.",
+        "paragraph_2": "The collections were launched by Chief Guest Dr. Rajendra Jain, in the presence of distinguished industry members and the Craftarena family.",
+        "paragraph_3": "A proud moment celebrating our legacy, craftsmanship and continued contribution to the jewellery industry.",
+        "btn1_label": "VIEW SVAR FEATURE",
+        "btn1_url": "https://www.instagram.com/p/CqSlF-Esmno/",
+        "btn2_label": "VIEW LAUNCH HIGHLIGHTS",
+        "btn2_url": "https://www.instagram.com/p/Cqfz4EWJxHb/"
+      }
+    },
     "trust": {
       "type": "trust-bar",
       "blocks": {
@@ -185,5 +201,5 @@
       "block_order": ["t1", "t2", "t3", "t4"]
     }
   },
-  "order": ["hero", "philosophy", "heritage_stats", "split_1", "innovations", "split_2", "split_3", "trust"]
+  "order": ["hero", "philosophy", "heritage_stats", "split_1", "innovations", "split_2", "split_3", "press_spotlight", "trust"]
 }

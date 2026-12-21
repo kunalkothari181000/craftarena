@@ -92,10 +92,37 @@
     },
     "press": {
       "type": "press-quotes",
+      "settings": {
+        "eyebrow": "CRAFTARENA IN THE NEWS"
+      },
       "blocks": {
-        "p1": { "type": "press_quote", "settings": { "publication": "VOGUE INDIA", "quote": "Architectural goldwork paired with VVS E-F natural diamonds — CraftArena Jewels redefines contemporary heirloom rings." } },
-        "p2": { "type": "press_quote", "settings": { "publication": "HARPER'S BAZAAR", "quote": "From luminous solitaires to sculptural gents signets, every piece balances ceremonial grandeur with effortless wearability." } },
-        "p3": { "type": "press_quote", "settings": { "publication": "ELLE INDIA", "quote": "Transparent live-gold pricing and meticulous micro-setting make CraftArena a standout in modern Indian fine jewellery." } }
+        "p1": {
+          "type": "press_quote",
+          "settings": {
+            "publication": "SVAR — THE VOICE OF JEWELLERS",
+            "quote": "Featured in SVAR at the National Gems & Jewellery Exhibition in Varanasi — where CraftArena's latest collections were launched by Chief Guest Dr. Rajendra Jain.",
+            "link_label": "VIEW SVAR EXHIBITION FEATURE",
+            "link_url": "https://www.instagram.com/p/CqSlF-Esmno/"
+          }
+        },
+        "p2": {
+          "type": "press_quote",
+          "settings": {
+            "publication": "NGJE VARANASI LAUNCH",
+            "quote": "A proud moment celebrating six decades of legacy, craftsmanship, and continued contribution to the Indian diamond jewellery industry alongside distinguished industry leaders.",
+            "link_label": "VIEW LAUNCH HIGHLIGHTS",
+            "link_url": "https://www.instagram.com/p/Cqfz4EWJxHb/"
+          }
+        },
+        "p3": {
+          "type": "press_quote",
+          "settings": {
+            "publication": "PAPERCAST™ INNOVATION",
+            "quote": "Pioneered in-house at CraftArena Stellar, Surat — uniting 20%–30% lighter gold weight engineering with imported Italian alloys and responsibly-mined natural diamonds.",
+            "link_label": "DISCOVER OUR HERITAGE",
+            "link_url": "/pages/about-us"
+          }
+        }
       },
       "block_order": ["p1", "p2", "p3"]
     },
@@ -206,8 +233,8 @@
         "heading": "Stories & Craftsmanship"
       },
       "blocks": {
-        "j1": { "type": "story", "settings": { "title": "Inside Papercast™: 20–30% Lighter Gold, Same Grand Diamond Spread", "meta": "In-House R&D • CraftArena Stellar", "link": "/pages/about-us" } },
-        "j2": { "type": "story", "settings": { "title": "Why Imported Italian Alloys Elevate 18K Yellow & Rose Gold Lustre", "meta": "Craft & Finishing • CraftArena Atelier", "link": "/pages/about-us" } },
+        "j1": { "type": "story", "settings": { "title": "CraftArena in the News: Featured in SVAR at NGJE Varanasi", "meta": "Press Spotlight • SVAR — The Voice of Jewellers", "link": "https://www.instagram.com/p/CqSlF-Esmno/" } },
+        "j2": { "type": "story", "settings": { "title": "Inside Papercast™: 20–30% Lighter Gold, Same Grand Diamond Spread", "meta": "In-House R&D • CraftArena Stellar", "link": "/pages/about-us" } },
         "j3": { "type": "story", "settings": { "title": "From Benares (1962) to Surat: Six Decades of Diamond Engineering", "meta": "Heritage • Anirudh Kumar Alankar Mandir", "link": "/pages/about-us" } }
       },
       "block_order": ["j1", "j2", "j3"]
