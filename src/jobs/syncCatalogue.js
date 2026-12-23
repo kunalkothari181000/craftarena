@@ -13,7 +13,9 @@ import {
   listShopifyProducts,
   bulkUpdateVariantPrices,
   bulkUpdateInventoryQuantities,
-  setJewelleryMetafields
+  setJewelleryMetafields,
+  buildVariantJewelleryMetafields,
+  batchSetMetafields
 } from '../services/shopifyClient.js';
 import { parseImageUrls } from '../services/normalizer.js';
 import { syncAutomatedCollections } from '../services/collectionSync.js';
@@ -146,13 +148,7 @@ export async function runCatalogueSync() {
           persistVariantSync(v, shopifyVariantId, inventoryItemId);
 
           if (shopifyVariantId) {
-            await setJewelleryMetafields(shopifyVariantId, [
-              { key: 'gross_weight', value: `${v.grosswt} g`, namespace: 'jewellery' },
-              { key: 'net_gold_weight', value: `${v.metalwt} g`, namespace: 'jewellery' },
-              { key: 'gold_price', value: `₹${v.goldamount}`, namespace: 'jewellery' },
-              { key: 'making_charge', value: `₹${v.makingcharge}`, namespace: 'jewellery' },
-              { key: 'hsn_code', value: '71131910', namespace: 'compliance' }
-            ]);
+            await batchSetMetafields(buildVariantJewelleryMetafields(shopifyVariantId, v));
           }
         }
 
@@ -196,13 +192,7 @@ export async function runCatalogueSync() {
             }
             const isNewlyCreated = (vRes.createdNodes || []).some(cn => cn.id === node.id);
             if (isNewlyCreated) {
-              await setJewelleryMetafields(node.id, [
-                { key: 'gross_weight', value: `${v.grosswt} g`, namespace: 'jewellery' },
-                { key: 'net_gold_weight', value: `${v.metalwt} g`, namespace: 'jewellery' },
-                { key: 'gold_price', value: `₹${v.goldamount}`, namespace: 'jewellery' },
-                { key: 'making_charge', value: `₹${v.makingcharge}`, namespace: 'jewellery' },
-                { key: 'hsn_code', value: '71131910', namespace: 'compliance' }
-              ]);
+              await batchSetMetafields(buildVariantJewelleryMetafields(node.id, v));
             }
           }
         }

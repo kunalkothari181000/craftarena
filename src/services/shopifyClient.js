@@ -857,6 +857,85 @@ export async function deleteShopifyProduct(productId) {
 }
 
 /**
+ * Builds structured Price Breakup JSON & individual jewellery metafields for a variant
+ */
+export function buildVariantJewelleryMetafields(shopifyVariantId, v) {
+  const goldAmount = Number(v.goldamount) || 0;
+  const diamondAmount = Number(v.diamondamount) || 0;
+  const colorstoneAmount = Number(v.colorstoneamount) || 0;
+  const miscAmount = Number(v.miscamount) || 0;
+  const otherCharge = Number(v.othercharge) || 0;
+  const miscOtherAmount = Number((miscAmount + otherCharge).toFixed(2));
+  const makingCharge = Number(v.makingcharge) || 0;
+  const componentSum = Number((goldAmount + diamondAmount + colorstoneAmount + miscOtherAmount + makingCharge).toFixed(2));
+  const subtotal = Number(v.price) > 0 ? Number(v.price) : componentSum;
+  const taxRate = 3;
+  const taxAmount = Number(v.taxamount) > 0
+    ? Number(v.taxamount)
+    : Number((subtotal * (taxRate / 100)).toFixed(2));
+  const totalWithTax = Number((subtotal + taxAmount).toFixed(2));
+
+  const breakup = {
+    diamond_amount: Number(diamondAmount.toFixed(2)),
+    gold_amount: Number(goldAmount.toFixed(2)),
+    colorstone_amount: Number(colorstoneAmount.toFixed(2)),
+    misc_amount: Number(miscAmount.toFixed(2)),
+    other_charge: Number(otherCharge.toFixed(2)),
+    misc_other_amount: miscOtherAmount,
+    making_charge: Number(makingCharge.toFixed(2)),
+    subtotal: Number(subtotal.toFixed(2)),
+    tax_rate: taxRate,
+    tax_amount: Number(taxAmount.toFixed(2)),
+    total_with_tax: totalWithTax,
+    gst_state: 'Uttar Pradesh',
+    tax_mode: 'exclusive',
+    hsn_code: '71131910',
+    gross_wt: Number(v.grosswt) || 0,
+    net_wt: Number(v.metalwt) || 0,
+    purity: v.purity || '',
+    color: v.color || '',
+    diamond_spec: v.diamondSpec || ''
+  };
+
+  return [
+    { ownerId: shopifyVariantId, namespace: 'jewellery', key: 'price_breakup', value: JSON.stringify(breakup), type: 'json' },
+    { ownerId: shopifyVariantId, namespace: 'jewellery', key: 'gross_weight', value: `${v.grosswt || 0} g`, type: 'single_line_text_field' },
+    { ownerId: shopifyVariantId, namespace: 'jewellery', key: 'net_gold_weight', value: `${v.metalwt || 0} g`, type: 'single_line_text_field' },
+    { ownerId: shopifyVariantId, namespace: 'jewellery', key: 'gold_price', value: `₹${goldAmount}`, type: 'single_line_text_field' },
+    { ownerId: shopifyVariantId, namespace: 'jewellery', key: 'making_charge', value: `₹${makingCharge}`, type: 'single_line_text_field' },
+    { ownerId: shopifyVariantId, namespace: 'compliance', key: 'hsn_code', value: '71131910', type: 'single_line_text_field' }
+  ];
+}
+
+/**
+ * Batches metafieldsSet mutations (Shopify allows max 25 metafields per call)
+ */
+export async function batchSetMetafields(allMetafields = []) {
+  if (!allMetafields.length) return { updated: 0 };
+  const mutation = `
+    mutation metafieldsSet($metafields: [MetafieldsSetInput!]!) {
+      metafieldsSet(metafields: $metafields) {
+        metafields { id key }
+        userErrors { field message }
+      }
+    }
+  `;
+
+  let updated = 0;
+  const CHUNK = 25;
+  for (let i = 0; i < allMetafields.length; i += CHUNK) {
+    const slice = allMetafields.slice(i, i + CHUNK);
+    const data = await shopifyGraphQL(mutation, { metafields: slice });
+    const errs = data?.metafieldsSet?.userErrors || [];
+    if (errs.length > 0) {
+      console.warn(`[Metafields Batch Warning]:`, errs);
+    }
+    updated += data?.metafieldsSet?.metafields?.length || 0;
+  }
+  return { updated };
+}
+
+/**
  * Sets jewellery metafields (Gold Specs, Diamond Specs, Making Charges, HSN)
  */
 export async function setJewelleryMetafields(ownerId, metafieldsList) {

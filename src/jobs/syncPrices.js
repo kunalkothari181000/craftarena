@@ -1,7 +1,12 @@
 import { fetchOptigoProducts } from '../services/optigoClient.js';
 import { groupProductsByDesign } from '../services/productGrouper.js';
 import { findPriceAndStockDiffs } from '../services/priceDiffEngine.js';
-import { bulkUpdateVariantPrices, bulkUpdateInventoryQuantities } from '../services/shopifyClient.js';
+import {
+  bulkUpdateVariantPrices,
+  bulkUpdateInventoryQuantities,
+  buildVariantJewelleryMetafields,
+  batchSetMetafields
+} from '../services/shopifyClient.js';
 import { startSyncState, updateSyncProgress, finishSyncState } from './syncState.js';
 import { runCatalogueSync } from './syncCatalogue.js';
 import { config } from '../config/env.js';
@@ -45,6 +50,22 @@ export async function runPriceAndStockSync() {
         console.log(`[Price Sync] Dispatching ${diff.priceUpdates.length} variant price updates to Shopify GraphQL...`);
         const result = await bulkUpdateVariantPrices(diff.priceUpdates);
         updatedPriceCount = result.updatedCount;
+
+        // Keep live Price Breakup metafields in sync whenever gold/diamond prices change
+        const variantMap = new Map();
+        for (const g of grouped) {
+          for (const v of g.variants) variantMap.set(v.articleno, v);
+        }
+        const breakupMetafields = [];
+        for (const p of diff.priceUpdates) {
+          const v = variantMap.get(p.articleno);
+          if (v && p.shopifyVariantId) {
+            breakupMetafields.push(...buildVariantJewelleryMetafields(p.shopifyVariantId, v));
+          }
+        }
+        if (breakupMetafields.length > 0) {
+          await batchSetMetafields(breakupMetafields);
+        }
       }
 
       const updateDb = db.prepare(`
