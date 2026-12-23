@@ -284,6 +284,10 @@ export function findBestImageForVariant(urls = [], { color = '', purity = '', si
     if (bySize) return bySize.url;
   }
 
+  // 4. Fallback to lowest-sequence untagged/generic base image (e.g. ~1.webp for the default/primary color)
+  const genericDefault = metas.find(m => !m.hasVariantHint);
+  if (genericDefault) return genericDefault.url;
+
   return null;
 }
 
