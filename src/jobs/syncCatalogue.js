@@ -100,7 +100,8 @@ export async function runCatalogueSync() {
           persistProductSync(design, existingInShopify.id);
 
           const shopifyVariants = existingInShopify.variants?.nodes || [];
-          let missingInShopify = false;
+          const optigoSkuSet = new Set(design.variants.map(v => v.sku));
+          let needsVariantSync = shopifyVariants.some(sv => !sv.sku || !optigoSkuSet.has(sv.sku));
 
           for (let i = 0; i < design.variants.length; i++) {
             const v = design.variants[i];
@@ -110,7 +111,7 @@ export async function runCatalogueSync() {
             const inventoryItemId = matchedNode?.inventoryItem?.id || null;
 
             if (!shopifyVariantId) {
-              missingInShopify = true;
+              needsVariantSync = true;
             } else {
               persistVariantSync(v, shopifyVariantId, inventoryItemId);
               if (Math.abs(parseFloat(matchedNode.price || '0') - v.price) > 0.01) {
@@ -124,7 +125,7 @@ export async function runCatalogueSync() {
             }
           }
 
-          if (missingInShopify && !diff.variantSyncDesigns.some(x => x.design.designno === design.designno)) {
+          if (needsVariantSync && !diff.variantSyncDesigns.some(x => x.design.designno === design.designno)) {
             diff.variantSyncDesigns.push({ design, shopifyProductId: existingInShopify.id });
           }
 
@@ -195,6 +196,14 @@ export async function runCatalogueSync() {
               await batchSetMetafields(buildVariantJewelleryMetafields(node.id, v));
             }
           }
+        }
+
+        // Clean stale variant records in local SQLite DB for this design
+        const activeSkus = item.design.variants.map(v => v.articleno);
+        if (activeSkus.length > 0) {
+          const placeholders = activeSkus.map(() => '?').join(',');
+          db.prepare(`DELETE FROM variants WHERE designno = ? AND articleno NOT IN (${placeholders})`)
+            .run(item.design.designno, ...activeSkus);
         }
 
         // Refresh product description table (Available Purity / Colors)

@@ -653,46 +653,63 @@ export async function syncExistingProductVariants(shopifyProductId, groupedProdu
     if (lv.sku) existingBySku.set(lv.sku, lv);
   }
 
+  const targetSkus = new Set(groupedProduct.variants.map(v => v.sku));
   const missingVariants = groupedProduct.variants.filter(v => !existingBySku.has(v.sku));
+  const staleVariants = liveVariants.filter(lv => !lv.sku || !targetSkus.has(lv.sku));
 
-  // Check if option structure changed (e.g. jewllerysize added -> Color / Purity / Diamond becomes Color / Purity / Diamond + Size)
+  // Check if option structure, option values, or variant membership changed (including Size added OR stale variants removed)
   const liveOptNames = liveOptions.map(o => o.name);
   const targetOptNames = groupedProduct.optionNames || [];
   const optionsStructureChanged =
-    targetOptNames.includes('Size') && !liveOptNames.includes('Size');
+    liveOptNames.length !== targetOptNames.length ||
+    targetOptNames.some((name, idx) => liveOptNames[idx] !== name);
 
-  const sizeValueChanged = groupedProduct.variants.some(v => {
+  const optionValueChanged = groupedProduct.variants.some(v => {
     const lv = existingBySku.get(v.sku);
-    if (!lv || !v.size) return false;
-    const liveSizeOpt = (lv.selectedOptions || []).find(o => o.name === 'Size');
-    return !liveSizeOpt || liveSizeOpt.value !== v.size;
+    if (!lv) return false;
+    return targetOptNames.some(optName => {
+      const targetVal = v.optionValues?.find(o => o.optionName === optName)?.name || 'Standard';
+      const liveVal = (lv.selectedOptions || []).find(o => o.name === optName)?.value;
+      return liveVal !== targetVal;
+    });
   });
 
-  if (optionsStructureChanged || sizeValueChanged) {
-    console.log(`[Option Restructure -> productSet] Rebuilding options (${targetOptNames.join(' / ')}) on ${groupedProduct.designno}...`);
-    const productOptions = targetOptNames.map(optName => {
-      const vals = [...new Set(
-        groupedProduct.variants.map(v => v.optionValues?.find(o => o.optionName === optName)?.name || 'Standard')
-      )];
-      return {
-        name: optName,
-        values: vals.map(name => ({ name }))
-      };
-    });
+  if (optionsStructureChanged || optionValueChanged || staleVariants.length > 0) {
+    console.log(
+      `[Variant Mirror -> productSet] Syncing ${groupedProduct.designno}: target=${groupedProduct.variants.length} (${targetOptNames.join(' / ')}), removing ${staleVariants.length} stale...`
+    );
 
-    const variantsSetInput = groupedProduct.variants.map(v => ({
-      price: v.price.toFixed(2),
-      compareAtPrice: v.compareAtPrice ? v.compareAtPrice.toFixed(2) : null,
-      sku: v.sku,
-      inventoryItem: { tracked: true },
-      optionValues: targetOptNames.map(optName => {
-        const match = v.optionValues?.find(o => o.optionName === optName);
-        return {
-          optionName: optName,
-          name: match ? match.name : 'Standard'
-        };
-      })
-    }));
+    const isSingleVariant = groupedProduct.variants.length === 1;
+    const productOptions = isSingleVariant
+      ? [{ name: 'Title', values: [{ name: 'Default Title' }] }]
+      : targetOptNames.map(optName => {
+          const vals = [...new Set(
+            groupedProduct.variants.map(v => v.optionValues?.find(o => o.optionName === optName)?.name || 'Standard')
+          )];
+          return {
+            name: optName,
+            values: vals.map(name => ({ name }))
+          };
+        });
+
+    const variantsSetInput = groupedProduct.variants.map(v => {
+      const base = {
+        price: v.price.toFixed(2),
+        compareAtPrice: v.compareAtPrice ? v.compareAtPrice.toFixed(2) : null,
+        sku: v.sku,
+        inventoryItem: { tracked: true },
+        optionValues: isSingleVariant
+          ? [{ optionName: 'Title', name: 'Default Title' }]
+          : targetOptNames.map(optName => {
+              const match = v.optionValues?.find(o => o.optionName === optName);
+              return {
+                optionName: optName,
+                name: match ? match.name : 'Standard'
+              };
+            })
+      };
+      return base;
+    });
 
     const setMutation = `
       mutation productSet($input: ProductSetInput!, $synchronous: Boolean!) {
@@ -729,11 +746,12 @@ export async function syncExistingProductVariants(shopifyProductId, groupedProdu
 
     const setErrs = setRes?.productSet?.userErrors || [];
     if (setErrs.length > 0) {
-      throw new Error(`productSet option restructure failed on ${groupedProduct.designno}: ${setErrs.map(e => e.message).join(', ')}`);
+      throw new Error(`productSet sync failed on ${groupedProduct.designno}: ${setErrs.map(e => e.message).join(', ')}`);
     }
 
     const finalNodes = setRes?.productSet?.product?.variants?.nodes || [];
     const stockItems = [];
+    const breakupMetafields = [];
     for (const v of groupedProduct.variants) {
       const node = finalNodes.find(n => n.sku === v.sku);
       if (node?.inventoryItem?.id) {
@@ -742,20 +760,30 @@ export async function syncExistingProductVariants(shopifyProductId, groupedProdu
           newStock: v.stock
         });
       }
+      if (node?.id) {
+        breakupMetafields.push(...buildVariantJewelleryMetafields(node.id, v));
+      }
     }
     if (stockItems.length > 0) {
       await bulkUpdateInventoryQuantities(stockItems);
     }
+    if (breakupMetafields.length > 0) {
+      await batchSetMetafields(breakupMetafields);
+    }
+    await reorderProductMediaAndAssignVariants(shopifyProductId, groupedProduct).catch(err => {
+      console.warn(`[Media Re-Link Warning on ${groupedProduct.designno}]:`, err.message);
+    });
 
     return {
       variantNodes: finalNodes,
       createdNodes: finalNodes,
-      createdCount: finalNodes.length
+      createdCount: missingVariants.length,
+      removedCount: staleVariants.length
     };
   }
 
   if (missingVariants.length === 0) {
-    return { variantNodes: liveVariants, createdCount: 0 };
+    return { variantNodes: liveVariants, createdCount: 0, removedCount: 0 };
   }
 
   // Ensure product has the required options before creating missing variants

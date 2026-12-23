@@ -1,16 +1,20 @@
 import db from '../db/database.js';
 
 export function findPriceAndStockDiffs(groupedProducts = []) {
-  // Load existing variants from DB into map
+  // Load existing variants from DB into map & by designno
   const existingRows = db.prepare(`
     SELECT articleno, designno, shopify_variant_id, shopify_inventory_item_id,
-           jewllerysize, saleprice, price, stockquantity, goldamount, makingcharge, taxamount, updated_at
+           metalcolor, metalquality, jewllerysize, saleprice, price, stockquantity,
+           goldamount, diamondamount, makingcharge, taxamount, updated_at
     FROM variants
   `).all();
 
   const variantDbMap = new Map();
+  const dbVariantsByDesign = new Map();
   for (const row of existingRows) {
     variantDbMap.set(row.articleno, row);
+    if (!dbVariantsByDesign.has(row.designno)) dbVariantsByDesign.set(row.designno, []);
+    dbVariantsByDesign.get(row.designno).push(row);
   }
 
   const existingProducts = db.prepare(`SELECT designno, shopify_product_id, title, category, brand, raw_data FROM products`).all();
@@ -73,6 +77,14 @@ export function findPriceAndStockDiffs(groupedProducts = []) {
     let hasAnyChange = infoChanged;
     let hasNewVariant = false;
 
+    // Detect if any previously synced variants were removed/deactivated in Optigo ERP
+    const currentSkus = new Set(group.variants.map(v => v.articleno));
+    const priorDesignVars = dbVariantsByDesign.get(group.designno) || [];
+    if (priorDesignVars.some(dv => !currentSkus.has(dv.articleno))) {
+      hasNewVariant = true;
+      hasAnyChange = true;
+    }
+
     for (const v of group.variants) {
       const dbVar = variantDbMap.get(v.articleno);
 
@@ -86,14 +98,19 @@ export function findPriceAndStockDiffs(groupedProducts = []) {
       const priceChanged = Math.abs((dbVar.saleprice || dbVar.price || 0) - v.price) > 0.01;
       const stockChanged = (dbVar.stockquantity || 0) !== v.stock;
       const goldChanged = Math.abs((dbVar.goldamount || 0) - v.goldamount) > 0.01;
-      const sizeChanged = (dbVar.jewllerysize || '').trim() !== (v.size || '').trim();
+      const diamondAmtChanged = Math.abs((dbVar.diamondamount || 0) - v.diamondamount) > 0.01;
+      const makingChanged = Math.abs((dbVar.makingcharge || 0) - v.makingcharge) > 0.01;
+      const optionAttrChanged =
+        (dbVar.metalcolor || '').trim() !== (v.color || '').trim() ||
+        (dbVar.metalquality || '').trim() !== (v.purity || '').trim() ||
+        (dbVar.jewllerysize || '').trim() !== (v.size || '').trim();
 
-      if (sizeChanged) {
+      if (optionAttrChanged) {
         hasNewVariant = true;
         hasAnyChange = true;
       }
 
-      if (priceChanged || goldChanged) {
+      if (priceChanged || goldChanged || diamondAmtChanged || makingChanged) {
         priceUpdates.push({
           articleno: v.articleno,
           designno: group.designno,
