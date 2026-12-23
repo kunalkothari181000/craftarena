@@ -165,14 +165,138 @@ export function generateProductDescriptionHtml(parentItem, variants = []) {
 }
 
 /**
- * Extracts and cleans image URLs from comma-separated string
+ * Detects normalized metal color from a trailing filename hint (e.g. "Rose", "R", "Yellow_Gold", "White")
+ */
+export function detectColorFromImageHint(hint) {
+  if (!hint) return '';
+  const h = String(hint).trim().toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim();
+  if (!h) return '';
+  if (h === 'R' || h === 'RG' || h.includes('ROSE') || h.includes('PINK')) return 'Rose Gold';
+  if (h === 'Y' || h === 'YG' || h.includes('YELLOW')) return 'Yellow Gold';
+  if (h === 'W' || h === 'WG' || h.includes('WHITE') || h.includes('PLATINUM') || h.includes('SILVER')) return 'White Gold';
+  return '';
+}
+
+/**
+ * Extracts sequence number (1, 2, 3...) and trailing variant hint from an Optigo or Shopify CDN image URL
+ * Examples:
+ *   .../CJ6000SLR~1.webp          -> { seq: 1, rawVariantHint: '', normalizedColor: '' }
+ *   .../CJ6000SLR~2~Rose.webp     -> { seq: 2, rawVariantHint: 'Rose', normalizedColor: 'Rose Gold' }
+ *   .../CJ6000SLR_1_Yellow.webp   -> { seq: 1, rawVariantHint: 'Yellow', normalizedColor: 'Yellow Gold' }
+ */
+export function parseImageMeta(url) {
+  const filename = decodeURIComponent(String(url || '').split('/').pop().split('?')[0]);
+  const stem = filename.replace(/\.[a-z0-9]+$/i, '');
+  // Strip optional Shopify UUID dedupe suffix like _a1b2c3d4-e5f6-...
+  const cleanStem = stem.replace(/_[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, '');
+  const parts = cleanStem.split(/[~_]+/).filter(Boolean);
+
+  let seq = 9999;
+  let seqIndex = -1;
+  for (let i = 1; i < parts.length; i++) {
+    if (/^\d+$/.test(parts[i])) {
+      seq = parseInt(parts[i], 10);
+      seqIndex = i;
+      break;
+    }
+  }
+
+  let rawVariantHint = '';
+  if (seqIndex !== -1 && seqIndex < parts.length - 1) {
+    rawVariantHint = parts.slice(seqIndex + 1).join(' ').trim();
+  } else if (parts.length >= 2 && !/^\d+$/.test(parts[parts.length - 1])) {
+    rawVariantHint = parts[parts.length - 1].trim();
+  }
+
+  const normalizedColor = detectColorFromImageHint(rawVariantHint);
+
+  return {
+    url,
+    filename,
+    seq,
+    rawVariantHint,
+    normalizedColor,
+    hasVariantHint: Boolean(rawVariantHint)
+  };
+}
+
+/**
+ * Sorts image URLs cleanly by sequence number (1, 2, 3...), keeping generic/primary images first
+ * and grouping trailing variant-named images cleanly in 1, 2, 3 order per variant.
+ */
+export function sortOptigoImages(urls = [], primaryColor = '') {
+  const metas = urls.map((u, idx) => ({ ...parseImageMeta(u), originalIndex: idx }));
+  const normPrimary = primaryColor ? normalizeMetalColor(primaryColor) : '';
+
+  metas.sort((a, b) => {
+    const aGroup = !a.hasVariantHint ? 0 : (normPrimary && a.normalizedColor === normPrimary ? 1 : 2);
+    const bGroup = !b.hasVariantHint ? 0 : (normPrimary && b.normalizedColor === normPrimary ? 1 : 2);
+    if (aGroup !== bGroup) return aGroup - bGroup;
+
+    if (aGroup === 2 && a.rawVariantHint.toLowerCase() !== b.rawVariantHint.toLowerCase()) {
+      return a.rawVariantHint.localeCompare(b.rawVariantHint);
+    }
+
+    if (a.seq !== b.seq) return a.seq - b.seq;
+    return a.originalIndex - b.originalIndex;
+  });
+
+  return metas.map(m => m.url);
+}
+
+/**
+ * Finds the best matching image URL (lowest sequence number, e.g. ~1) for a specific variant
+ * based on trailing variant name / metal color in the URL.
+ */
+export function findBestImageForVariant(urls = [], { color = '', purity = '', size = '', articleno = '' } = {}) {
+  if (!urls.length) return null;
+  const metas = urls.map(parseImageMeta).sort((a, b) => a.seq - b.seq);
+  const normColor = color ? normalizeMetalColor(color) : '';
+  const artLower = String(articleno || '').trim().toLowerCase();
+  const purityLower = String(purity || '').trim().toLowerCase();
+  const sizeLower = String(size || '').trim().toLowerCase();
+
+  // 1. Exact article number match at end of filename
+  if (artLower) {
+    const byArt = metas.find(m => m.hasVariantHint && m.rawVariantHint.toLowerCase().includes(artLower));
+    if (byArt) return byArt.url;
+  }
+
+  // 2. Matching normalized metal color + purity/size if both present in hint
+  if (normColor) {
+    const colorMatches = metas.filter(m => m.normalizedColor === normColor);
+    if (colorMatches.length > 0) {
+      if (purityLower) {
+        const exactPurity = colorMatches.find(m => m.rawVariantHint.toLowerCase().includes(purityLower));
+        if (exactPurity) return exactPurity.url;
+      }
+      return colorMatches[0].url; // Lowest sequence (~1) for that color
+    }
+  }
+
+  // 3. Matching purity or size token in trailing hint
+  if (purityLower) {
+    const byPurity = metas.find(m => m.hasVariantHint && m.rawVariantHint.toLowerCase().includes(purityLower));
+    if (byPurity) return byPurity.url;
+  }
+  if (sizeLower) {
+    const bySize = metas.find(m => m.hasVariantHint && m.rawVariantHint.toLowerCase() === sizeLower);
+    if (bySize) return bySize.url;
+  }
+
+  return null;
+}
+
+/**
+ * Extracts, cleans, and sorts image URLs from comma-separated string by sequence number (1, 2, 3...)
  */
 export function parseImageUrls(imagesrc) {
   if (!imagesrc || typeof imagesrc !== 'string') return [];
-  return imagesrc
+  const raw = imagesrc
     .split(',')
     .map(url => url.trim())
     .filter(url => url.startsWith('http://') || url.startsWith('https://'));
+  return sortOptigoImages(raw);
 }
 
 /**

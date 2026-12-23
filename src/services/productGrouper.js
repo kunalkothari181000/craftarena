@@ -5,7 +5,9 @@ import {
   generateProductTitle,
   generateProductDescriptionHtml,
   parseImageUrls,
-  parseVideoUrls
+  parseVideoUrls,
+  sortOptigoImages,
+  findBestImageForVariant
 } from './normalizer.js';
 
 export function groupProductsByDesign(items = []) {
@@ -34,18 +36,19 @@ export function groupProductsByDesign(items = []) {
     const title = generateProductTitle(primaryItem);
     const descriptionHtml = generateProductDescriptionHtml(primaryItem, group.items);
 
-    // Collect all unique images
-    const allImages = [];
+    // Collect all unique images and sort strictly by URL sequence number (1, 2, 3...)
+    const rawImages = [];
     const imageSet = new Set();
     for (const item of group.items) {
       const urls = parseImageUrls(item.imagesrc);
       for (const u of urls) {
         if (!imageSet.has(u)) {
           imageSet.add(u);
-          allImages.push(u);
+          rawImages.push(u);
         }
       }
     }
+    const allImages = sortOptigoImages(rawImages, normalizeMetalColor(primaryItem.metalcolor));
 
     // Collect all unique videos
     const allVideos = [];
@@ -92,18 +95,13 @@ export function groupProductsByDesign(items = []) {
         .map(s => String(s).trim())
         .join(' ');
 
-      // Find matching image for variant by color hint if available
-      let matchingImage = null;
-      const upperColor = (item.metalcolor || '').toUpperCase();
-      if (upperColor) {
-        matchingImage = allImages.find(imgUrl =>
-          imgUrl.toUpperCase().includes(`~${upperColor}`) ||
-          imgUrl.toUpperCase().includes(upperColor)
-        );
-      }
-      if (!matchingImage && allImages.length > 0) {
-        matchingImage = allImages[0];
-      }
+      // Match variant-specific image by trailing variant name/color in URL (e.g. ~1~Rose.webp)
+      const matchingImage = findBestImageForVariant(allImages, {
+        color,
+        purity,
+        size: sizeList[0] || '',
+        articleno: item.articleno
+      });
 
       const price = item.saleprice ? Number(item.saleprice) : (item.price ? Number(item.price) : 0);
       const mrp = item.mrp ? Number(item.mrp) : 0;

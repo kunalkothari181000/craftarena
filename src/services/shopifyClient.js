@@ -1,4 +1,5 @@
 import { config } from '../config/env.js';
+import { parseImageMeta, findBestImageForVariant } from './normalizer.js';
 
 let primaryLocationId = null;
 let onlineStorePublicationId = null;
@@ -526,6 +527,11 @@ export async function createShopifyProduct(groupedProduct) {
     await publishProductToOnlineStore(createdProduct.id);
   }
 
+  // Ensure media order (1, 2, 3...) and link variant-specific media IDs if present
+  await reorderProductMediaAndAssignVariants(createdProduct.id, groupedProduct).catch(err => {
+    console.warn(`[Media Order/Variant Link Warning on ${groupedProduct.designno}]:`, err.message);
+  });
+
   return createdProduct;
 }
 
@@ -591,6 +597,10 @@ export async function updateShopifyProduct(shopifyProductId, groupedProduct, old
   if (groupedProduct.status === 'ACTIVE') {
     await publishProductToOnlineStore(shopifyProductId);
   }
+
+  await reorderProductMediaAndAssignVariants(shopifyProductId, groupedProduct).catch(err => {
+    console.warn(`[Media Order/Variant Link Warning on ${groupedProduct.designno}]:`, err.message);
+  });
 
   return data?.productUpdate?.product;
 }
@@ -1033,6 +1043,142 @@ export async function batchSetMetafields(allMetafields = []) {
     updated += data?.metafieldsSet?.metafields?.length || 0;
   }
   return { updated };
+}
+
+/**
+ * Reorders live Shopify product media into exact URL sequence (1, 2, 3...) via productReorderMedia
+ * and assigns variant-specific mediaIds (matched by trailing variant name/color in filename) to variants.
+ */
+export async function reorderProductMediaAndAssignVariants(shopifyProductId, groupedProduct = null) {
+  const query = `
+    query($id: ID!) {
+      product(id: $id) {
+        id
+        title
+        media(first: 50) {
+          nodes {
+            id
+            mediaContentType
+            ... on MediaImage {
+              image { url }
+            }
+          }
+        }
+        variants(first: 100) {
+          nodes {
+            id
+            sku
+            selectedOptions { name value }
+            media(first: 1) {
+              nodes { id }
+            }
+          }
+        }
+      }
+    }
+  `;
+
+  const data = await shopifyGraphQL(query, { id: shopifyProductId });
+  const prod = data?.product;
+  if (!prod) return { reordered: false, variantsLinked: 0 };
+
+  const mediaNodes = (prod.media?.nodes || []).filter(m => m.image?.url);
+  if (mediaNodes.length === 0) return { reordered: false, variantsLinked: 0 };
+
+  const primaryColor = groupedProduct?.variants?.[0]?.color || '';
+  const decorated = mediaNodes.map((m, idx) => ({
+    node: m,
+    meta: parseImageMeta(m.image.url),
+    originalIndex: idx
+  }));
+
+  const sorted = [...decorated].sort((a, b) => {
+    const aGroup = !a.meta.hasVariantHint ? 0 : (primaryColor && a.meta.normalizedColor === primaryColor ? 1 : 2);
+    const bGroup = !b.meta.hasVariantHint ? 0 : (primaryColor && b.meta.normalizedColor === primaryColor ? 1 : 2);
+    if (aGroup !== bGroup) return aGroup - bGroup;
+    if (aGroup === 2 && a.meta.rawVariantHint.toLowerCase() !== b.meta.rawVariantHint.toLowerCase()) {
+      return a.meta.rawVariantHint.localeCompare(b.meta.rawVariantHint);
+    }
+    if (a.meta.seq !== b.meta.seq) return a.meta.seq - b.meta.seq;
+    return a.originalIndex - b.originalIndex;
+  });
+
+  const needsReorder = sorted.some((entry, newPos) => entry.originalIndex !== newPos);
+  let reordered = false;
+
+  if (needsReorder) {
+    const moves = sorted.map((entry, newPos) => ({
+      id: entry.node.id,
+      newPosition: String(newPos)
+    }));
+
+    const reorderMutation = `
+      mutation productReorderMedia($id: ID!, $moves: [MoveInput!]!) {
+        productReorderMedia(id: $id, moves: $moves) {
+          job { id }
+          mediaUserErrors { field message }
+        }
+      }
+    `;
+
+    const reorderRes = await shopifyGraphQL(reorderMutation, { id: shopifyProductId, moves });
+    const errs = reorderRes?.productReorderMedia?.mediaUserErrors || [];
+    if (errs.length > 0) {
+      console.warn(`[productReorderMedia Warning on ${shopifyProductId}]:`, errs);
+    } else {
+      reordered = true;
+    }
+  }
+
+  // Link variant-specific images (only when media filenames actually contain variant hints!)
+  const hasAnyVariantMedia = sorted.some(s => s.meta.hasVariantHint);
+  let variantsLinked = 0;
+
+  if (hasAnyVariantMedia) {
+    const sortedUrls = sorted.map(s => s.node.image.url);
+    const urlToMediaId = new Map(sorted.map(s => [s.node.image.url, s.node.id]));
+    const variantUpdates = [];
+
+    for (const sv of (prod.variants?.nodes || [])) {
+      const optMap = Object.fromEntries((sv.selectedOptions || []).map(o => [o.name.toLowerCase(), o.value]));
+      const gVar = groupedProduct?.variants?.find(v => v.sku === sv.sku);
+      const bestUrl = findBestImageForVariant(sortedUrls, {
+        color: gVar?.color || optMap.color || optMap.colour || '',
+        purity: gVar?.purity || optMap.purity || '',
+        size: gVar?.size || optMap.size || '',
+        articleno: sv.sku || ''
+      });
+      const targetMediaId = bestUrl ? urlToMediaId.get(bestUrl) : null;
+      const currentMediaId = sv.media?.nodes?.[0]?.id || null;
+
+      if (targetMediaId && targetMediaId !== currentMediaId) {
+        variantUpdates.push({ id: sv.id, mediaId: targetMediaId });
+      }
+    }
+
+    if (variantUpdates.length > 0) {
+      const linkMutation = `
+        mutation productVariantsBulkUpdate($productId: ID!, $variants: [ProductVariantsBulkInput!]!) {
+          productVariantsBulkUpdate(productId: $productId, variants: $variants) {
+            productVariants { id }
+            userErrors { field message }
+          }
+        }
+      `;
+      const linkRes = await shopifyGraphQL(linkMutation, {
+        productId: shopifyProductId,
+        variants: variantUpdates
+      });
+      const errs = linkRes?.productVariantsBulkUpdate?.userErrors || [];
+      if (errs.length > 0) {
+        console.warn(`[Variant Media Link Warning on ${shopifyProductId}]:`, errs);
+      } else {
+        variantsLinked = variantUpdates.length;
+      }
+    }
+  }
+
+  return { reordered, variantsLinked };
 }
 
 /**
