@@ -1021,18 +1021,49 @@
       gallery.scrollLeft = 0;
     }
 
-    function syncSelectedVariant() {
-      const selected = [];
-      pdpRoot.querySelectorAll('[data-option-group]').forEach(grp => {
-        const active = grp.querySelector('.is-active');
-        if (active) selected.push(active.dataset.optionVal);
+    const optionGroups = Array.from(pdpRoot.querySelectorAll('[data-option-group]'));
+
+    function syncOptionPillsToVariant(variant) {
+      if (!variant || !Array.isArray(variant.options)) return;
+      optionGroups.forEach((grp, idx) => {
+        const val = variant.options[idx];
+        if (!val) return;
+        grp.querySelectorAll('[data-option-val]').forEach(b => {
+          b.classList.toggle('is-active', b.dataset.optionVal === val);
+        });
+        const labelVal = grp.querySelector('[data-option-current]');
+        if (labelVal) labelVal.textContent = val;
       });
-      const match = variants.find(v => selected.every((val, idx) => v.options[idx] === val)) || variants[0];
+    }
+
+    function syncSelectedVariant(changedGroupIdx = -1, changedVal = '') {
+      const selected = optionGroups.map(grp => grp.querySelector('.is-active')?.dataset.optionVal || '');
+
+      // 1. Exact match across all selected options
+      let match = variants.find(v => selected.every((val, idx) => v.options[idx] === val));
+
+      // 2. Smart snap: keep the option the user JUST clicked + their currently selected Color (index 0)
+      if (!match && changedGroupIdx >= 0 && changedVal) {
+        const currentColor = selected[0];
+        if (changedGroupIdx !== 0 && currentColor) {
+          match = variants.find(v => v.options[0] === currentColor && v.options[changedGroupIdx] === changedVal);
+        }
+        // 3. Fallback: match any valid variant containing the option the user just clicked
+        if (!match) {
+          match = variants.find(v => v.options[changedGroupIdx] === changedVal);
+        }
+      }
+
+      if (!match) match = variants[0];
       if (!match) return;
+
+      // Always keep the pills & labels in sync with the actual valid matched variant
+      syncOptionPillsToVariant(match);
+
       if (idInput) idInput.value = match.id;
       if (priceEl) priceEl.textContent = match.price > 0 ? formatMoney(match.price) : 'Price on Request';
       if (skuEl) skuEl.textContent = match.sku || '';
-      if (atcBtn) atcBtn.textContent = `ADD TO CART — ${formatMoney(match.price)}`;
+      if (atcBtn) atcBtn.textContent = match.price > 0 ? `ADD TO CART — ${formatMoney(match.price)}` : 'PRICE ON REQUEST';
       if (stickySelect) stickySelect.value = String(match.id);
       syncPriceBreakup(match);
       syncGalleryForVariant(match);
@@ -1045,6 +1076,7 @@
     // Initialize zero-muting, live breakup, and clubbed gallery on load for the initially selected variant
     const initVar = variants.find(v => String(v.id) === String(idInput?.value)) || variants[0];
     if (initVar) {
+      syncOptionPillsToVariant(initVar);
       syncPriceBreakup(initVar);
       syncGalleryForVariant(initVar);
     }
@@ -1052,11 +1084,12 @@
     pdpRoot.querySelectorAll('[data-option-val]').forEach(btn => {
       btn.addEventListener('click', () => {
         const group = btn.closest('[data-option-group]');
+        const groupIdx = optionGroups.indexOf(group);
         group.querySelectorAll('[data-option-val]').forEach(b => b.classList.remove('is-active'));
         btn.classList.add('is-active');
         const labelVal = group.querySelector('[data-option-current]');
         if (labelVal) labelVal.textContent = btn.dataset.optionVal;
-        syncSelectedVariant();
+        syncSelectedVariant(groupIdx, btn.dataset.optionVal);
       });
     });
 
