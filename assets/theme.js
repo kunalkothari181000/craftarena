@@ -969,6 +969,18 @@
       if (atcBtn) atcBtn.textContent = `ADD TO CART — ${formatMoney(match.price)}`;
       if (stickySelect) stickySelect.value = String(match.id);
       syncPriceBreakup(match);
+
+      // Swap hero PDP gallery image when variant has its own assigned photo (e.g. ~1~Rose.webp)
+      const varImgUrl = match.featured_image?.src || match.featured_media?.preview_image?.src;
+      if (varImgUrl) {
+        const heroItem = pdpRoot.querySelector('.ca-pdp-gallery__item:first-child');
+        const heroImg = heroItem?.querySelector('img');
+        if (heroImg && heroImg.src !== varImgUrl) {
+          heroImg.src = varImgUrl;
+          if (heroItem) heroItem.dataset.zoomSrc = varImgUrl;
+        }
+      }
+
       const url = new URL(window.location.href);
       url.searchParams.set('variant', match.id);
       window.history.replaceState({}, '', url);
