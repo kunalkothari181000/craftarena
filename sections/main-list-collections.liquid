@@ -7,10 +7,18 @@
 
     <div class="ca-grid-3">
       {%- for col in collections -%}
-        {%- unless col.handle == 'frontpage' -%}
-          {%- assign img = col.image | default: col.products.first.featured_image -%}
+        {%- unless col.handle == 'frontpage' or col.all_products_count == 0 -%}
+          {%- assign img = col.image -%}
+          {%- if img == blank -%}
+            {%- for p in col.products limit: 15 -%}
+              {%- if p.featured_image != blank -%}
+                {%- assign img = p.featured_image -%}
+                {%- break -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
           <a href="{{ col.url }}" class="ca-editorial-card" style="min-height:38rem;">
-            {%- if img -%}<img class="ca-editorial-card__bg" src="{{ img | image_url: width: 900 }}" alt="{{ col.title | escape }}" loading="lazy">{%- endif -%}
+            {%- if img != blank -%}<img class="ca-editorial-card__bg" src="{{ img | image_url: width: 900 }}" alt="{{ col.title | escape }}" loading="lazy">{%- endif -%}
             <div class="ca-editorial-card__shade"></div>
             <div class="ca-editorial-card__top">
               <span class="ca-eyebrow">{{ col.all_products_count }} DESIGNS</span>

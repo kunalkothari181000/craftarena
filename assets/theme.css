@@ -425,6 +425,7 @@ body.has-transparent-header .ca-header-wrap:not(.is-scrolled):not(.is-mega-open)
   gap: 0.5rem;
   height: 100%;
   position: relative;
+  white-space: nowrap;
 }
 .ca-nav-link::after {
   content: "";

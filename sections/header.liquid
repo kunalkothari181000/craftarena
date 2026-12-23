@@ -34,16 +34,47 @@
             {%- endfor -%}
           {%- else -%}
             <div class="ca-nav-item">
-              <a href="/collections/soulitaire" class="ca-nav-link">Solitaires</a>
+              <a href="/collections/ladies-ring" class="ca-nav-link">
+                Rings
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg>
+              </a>
+              <div class="ca-dropdown">
+                <a href="/collections/ladies-ring">Ladies Rings</a>
+                <a href="/collections/gents-ring">Gents Rings</a>
+                <a href="/collections/soulitaire">Solitaires</a>
+                <a href="/collections/engagement">Engagement</a>
+                <a href="/collections/cocktail">Cocktail</a>
+                <a href="/collections/band">Bands</a>
+                <a href="/collections/toi-et-moi">Toi Et Moi</a>
+              </div>
             </div>
             <div class="ca-nav-item">
-              <a href="/collections/ladies-ring" class="ca-nav-link">Rings</a>
+              <a href="/collections/earrings" class="ca-nav-link">
+                Earrings
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg>
+              </a>
+              <div class="ca-dropdown">
+                <a href="/collections/earrings">All Earrings</a>
+                <a href="/collections/studs">Studs</a>
+                <a href="/collections/drops">Drops</a>
+                <a href="/collections/baby-tops">Baby Tops</a>
+                <a href="/collections/hoops">Hoops</a>
+              </div>
             </div>
             <div class="ca-nav-item">
-              <a href="/pages/about-us" class="ca-nav-link">Our Story</a>
+              <a href="/collections/necklace" class="ca-nav-link">Necklaces</a>
             </div>
             <div class="ca-nav-item">
-              <a href="/pages/contact" class="ca-nav-link">Contact</a>
+              <a href="/pages/about-us" class="ca-nav-link">
+                Our Story
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg>
+              </a>
+              <div class="ca-dropdown">
+                <a href="/pages/about-us">About CraftArena</a>
+                <a href="/blogs/news">The Journal</a>
+                <a href="/pages/faqs">FAQs</a>
+                <a href="/pages/contact">Contact Us</a>
+              </div>
             </div>
           {%- endif -%}
         </nav>
@@ -92,24 +123,32 @@
         <div class="ca-mega__heading">{{ section.settings.col1_heading | default: 'Featured' }}</div>
         <div class="ca-mega__featured-links">
           <a href="/collections/all-jewellery">All Jewellery</a>
+          <a href="/collections/earrings">Earrings</a>
+          <a href="/collections/necklace">Necklaces</a>
           <a href="/collections/soulitaire">Solitaire Collection</a>
-          <a href="/collections/engagement">Engagement Rings</a>
           <a href="/collections/daily-wear">Daily Wear</a>
-          <a href="/collections/cocktail">Cocktail Statements</a>
         </div>
       </div>
 
       <div>
-        <div class="ca-mega__heading">{{ section.settings.col2_heading | default: 'Category' }}</div>
+        <div class="ca-mega__heading">{{ section.settings.col2_heading | default: 'By Category' }}</div>
         <div class="ca-mega__thumb-list">
-          {%- assign cat_handles = 'ladies-ring,gents-ring,soulitaire,engagement,band' | split: ',' -%}
+          {%- assign cat_handles = 'ladies-ring,earrings,gents-ring,necklace,nose-pin' | split: ',' -%}
           {%- for h in cat_handles -%}
             {%- assign c = collections[h] -%}
             {%- if c != blank -%}
+              {%- assign thumb = c.image -%}
+              {%- if thumb == blank -%}
+                {%- for p in c.products limit: 15 -%}
+                  {%- if p.featured_image != blank -%}
+                    {%- assign thumb = p.featured_image -%}
+                    {%- break -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- endif -%}
               <a href="{{ c.url }}" class="ca-mega__thumb-link">
-                {%- assign thumb = c.image | default: c.products.first.featured_image -%}
-                {%- if thumb -%}
-                  <img class="ca-mega__thumb-img" src="{{ thumb | image_url: width: 120 }}" alt="{{ c.title }}" loading="lazy">
+                {%- if thumb != blank -%}
+                  <img class="ca-mega__thumb-img" src="{{ thumb | image_url: width: 120 }}" alt="{{ c.title | escape }}" loading="lazy">
                 {%- else -%}
                   <span class="ca-mega__thumb-img"></span>
                 {%- endif -%}
@@ -121,13 +160,16 @@
       </div>
 
       <div>
-        <div class="ca-mega__heading">{{ section.settings.col3_heading | default: 'Occasions' }}</div>
+        <div class="ca-mega__heading">{{ section.settings.col3_heading | default: 'Styles & Occasions' }}</div>
         <div class="ca-mega__text-list">
+          <a href="/collections/studs">Studs</a>
+          <a href="/collections/drops">Drops</a>
+          <a href="/collections/baby-tops">Baby Tops</a>
+          <a href="/collections/hoops">Hoops</a>
           <a href="/collections/engagement">Bridal &amp; Engagement</a>
-          <a href="/collections/daily-wear">Everyday Essentials</a>
           <a href="/collections/cocktail">Evening &amp; Cocktail</a>
-          <a href="/collections/astrological">Astrological</a>
           <a href="/collections/toi-et-moi">Toi Et Moi</a>
+          <a href="/collections/astrological">Astrological</a>
         </div>
       </div>
 
@@ -174,7 +216,14 @@
   <div class="ca-mobile-menu__body">
     <a href="/collections/all-jewellery" class="ca-mobile-menu__link">Shop All <span>→</span></a>
     <a href="/collections/ladies-ring" class="ca-mobile-menu__link">Ladies Rings <span>→</span></a>
+    <a href="/collections/earrings" class="ca-mobile-menu__link">Earrings <span>→</span></a>
+    <a href="/collections/studs" class="ca-mobile-menu__link">Studs <span>→</span></a>
+    <a href="/collections/drops" class="ca-mobile-menu__link">Drops <span>→</span></a>
+    <a href="/collections/baby-tops" class="ca-mobile-menu__link">Baby Tops <span>→</span></a>
+    <a href="/collections/hoops" class="ca-mobile-menu__link">Hoops <span>→</span></a>
+    <a href="/collections/necklace" class="ca-mobile-menu__link">Necklaces <span>→</span></a>
     <a href="/collections/gents-ring" class="ca-mobile-menu__link">Gents Rings <span>→</span></a>
+    <a href="/collections/nose-pin" class="ca-mobile-menu__link">Nose Pins <span>→</span></a>
     <a href="/collections/soulitaire" class="ca-mobile-menu__link">Solitaires <span>→</span></a>
     <a href="/collections/engagement" class="ca-mobile-menu__link">Engagement <span>→</span></a>
     <a href="/collections/daily-wear" class="ca-mobile-menu__link">Daily Wear <span>→</span></a>

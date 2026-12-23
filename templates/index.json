@@ -38,21 +38,25 @@
       "type": "collection-circles",
       "blocks": {
         "c1": { "type": "collection_circle", "settings": { "collection": "ladies-ring", "title": "Ladies Rings" } },
-        "c2": { "type": "collection_circle", "settings": { "collection": "gents-ring", "title": "Gents Rings" } },
-        "c3": { "type": "collection_circle", "settings": { "collection": "soulitaire", "title": "Solitaires" } },
-        "c4": { "type": "collection_circle", "settings": { "collection": "engagement", "title": "Engagement" } },
-        "c5": { "type": "collection_circle", "settings": { "collection": "daily-wear", "title": "Daily Wear" } },
-        "c6": { "type": "collection_circle", "settings": { "collection": "cocktail", "title": "Cocktail" } },
-        "c7": { "type": "collection_circle", "settings": { "collection": "toi-et-moi", "title": "Toi Et Moi" } },
-        "c8": { "type": "collection_circle", "settings": { "collection": "astrological", "title": "Astrological" } }
+        "c2": { "type": "collection_circle", "settings": { "collection": "earrings", "title": "Earrings" } },
+        "c3": { "type": "collection_circle", "settings": { "collection": "necklace", "title": "Necklaces" } },
+        "c4": { "type": "collection_circle", "settings": { "collection": "gents-ring", "title": "Gents Rings" } },
+        "c5": { "type": "collection_circle", "settings": { "collection": "studs", "title": "Studs" } },
+        "c6": { "type": "collection_circle", "settings": { "collection": "drops", "title": "Drops" } },
+        "c7": { "type": "collection_circle", "settings": { "collection": "baby-tops", "title": "Baby Tops" } },
+        "c8": { "type": "collection_circle", "settings": { "collection": "nose-pin", "title": "Nose Pins" } },
+        "c9": { "type": "collection_circle", "settings": { "collection": "soulitaire", "title": "Solitaires" } },
+        "c10": { "type": "collection_circle", "settings": { "collection": "engagement", "title": "Engagement" } },
+        "c11": { "type": "collection_circle", "settings": { "collection": "daily-wear", "title": "Daily Wear" } },
+        "c12": { "type": "collection_circle", "settings": { "collection": "cocktail", "title": "Cocktail" } }
       },
-      "block_order": ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"]
+      "block_order": ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11", "c12"]
     },
     "statement": {
       "type": "scrub-statement",
       "settings": {
         "part_1": "Born in Benares in 1962 and engineered in Surat, we craft",
-        "part_2": "lightweight, factory-direct diamond rings with Italian alloys and",
+        "part_2": "lightweight, factory-direct fine diamond jewellery with Italian alloys and",
         "part_3": "responsibly-mined diamonds & BIS hallmarked gold.",
         "link_label": "DISCOVER OUR HERITAGE",
         "link_url": "/pages/about-us"
@@ -71,14 +75,15 @@
       "type": "product-tabs",
       "blocks": {
         "t1": { "type": "tab", "settings": { "tab_title": "Solitaires", "collection": "soulitaire" } },
-        "t2": { "type": "tab", "settings": { "tab_title": "Cocktail", "collection": "cocktail" } },
-        "t3": { "type": "tab", "settings": { "tab_title": "Engagement", "collection": "engagement" } },
-        "t4": { "type": "tab", "settings": { "tab_title": "Gents Rings", "collection": "gents-ring" } }
+        "t2": { "type": "tab", "settings": { "tab_title": "Earrings", "collection": "earrings" } },
+        "t3": { "type": "tab", "settings": { "tab_title": "Necklaces", "collection": "necklace" } },
+        "t4": { "type": "tab", "settings": { "tab_title": "Studs", "collection": "studs" } },
+        "t5": { "type": "tab", "settings": { "tab_title": "Gents Rings", "collection": "gents-ring" } }
       },
-      "block_order": ["t1", "t2", "t3", "t4"],
+      "block_order": ["t1", "t2", "t3", "t4", "t5"],
       "settings": {
         "products_limit": 8,
-        "view_all_label": "VIEW ALL 67 DESIGNS",
+        "view_all_label": "VIEW ALL DESIGNS",
         "view_all_link": "/collections/all-jewellery"
       }
     },
@@ -131,7 +136,7 @@
       "settings": {
         "eyebrow": "EFFORTLESS FINE GOLD",
         "heading": "The Everyday <em>Essentials</em>",
-        "subtext": "Delicate diamond bands and luminous daily-wear rings cast in certified 18K & 14K Yellow, Rose, and White Gold.",
+        "subtext": "Delicate diamond studs, rings, and daily-wear fine jewellery cast in certified 18K & 14K Yellow, Rose, and White Gold.",
         "collection": "daily-wear",
         "button_label": "EXPLORE DAILY WEAR",
         "button_link": "/collections/daily-wear"
@@ -218,13 +223,14 @@
     "hover_cols": {
       "type": "collections-hover",
       "blocks": {
-        "hc1": { "type": "collection_item", "settings": { "collection": "soulitaire", "title": "Soulitaire" } },
-        "hc2": { "type": "collection_item", "settings": { "collection": "engagement", "title": "Engagement" } },
-        "hc3": { "type": "collection_item", "settings": { "collection": "cocktail", "title": "Cocktail" } },
-        "hc4": { "type": "collection_item", "settings": { "collection": "gents-ring", "title": "Gents Rings" } },
-        "hc5": { "type": "collection_item", "settings": { "collection": "toi-et-moi", "title": "Toi Et Moi" } }
+        "hc1": { "type": "collection_item", "settings": { "collection": "ladies-ring", "title": "Ladies Rings" } },
+        "hc2": { "type": "collection_item", "settings": { "collection": "earrings", "title": "Earrings" } },
+        "hc3": { "type": "collection_item", "settings": { "collection": "necklace", "title": "Necklaces" } },
+        "hc4": { "type": "collection_item", "settings": { "collection": "studs", "title": "Studs" } },
+        "hc5": { "type": "collection_item", "settings": { "collection": "gents-ring", "title": "Gents Rings" } },
+        "hc6": { "type": "collection_item", "settings": { "collection": "soulitaire", "title": "Solitaires" } }
       },
-      "block_order": ["hc1", "hc2", "hc3", "hc4", "hc5"]
+      "block_order": ["hc1", "hc2", "hc3", "hc4", "hc5", "hc6"]
     },
     "journal": {
       "type": "journal-carousel",

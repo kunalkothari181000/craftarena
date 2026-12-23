@@ -24,9 +24,18 @@
 {%- elsif col_handle contains 'cocktail' or col_handle contains 'mirage' -%}
   {%- assign fallback_banner_asset = 'ca-split-sculpted.jpg' -%}
   {%- assign fallback_desc = 'Bold evening statements engineered with our pioneered Papercast™ technique — 20%–30% lighter gold weight with full grand diamond spread.' -%}
+{%- elsif col_handle contains 'earring' or col_handle contains 'stud' or col_handle contains 'drop' or col_handle contains 'baby-top' or col_handle contains 'hoop' -%}
+  {%- assign fallback_banner_asset = 'ca-split-sunlit.jpg' -%}
+  {%- assign fallback_desc = 'Luminous natural diamond studs, drops, baby tops, and hoops crafted in hallmarked 18K & 14K gold with featherlight Papercast™ comfort.' -%}
+{%- elsif col_handle contains 'necklace' -%}
+  {%- assign fallback_banner_asset = 'ca-hero-1.jpg' -%}
+  {%- assign fallback_desc = 'Graceful diamond necklaces and pendant silhouettes crafted with imported Italian alloys and certified VVS E-F natural diamonds for timeless radiance.' -%}
+{%- elsif col_handle contains 'nose' -%}
+  {%- assign fallback_banner_asset = 'ca-editorial-solitaire.jpg' -%}
+  {%- assign fallback_desc = 'Delicate hallmarked gold and natural diamond nose pins designed for effortless everyday brilliance and lasting comfort.' -%}
 {%- elsif col_handle contains 'daily' or col_handle contains 'band' or col_handle contains 'v-ring' -%}
   {%- assign fallback_banner_asset = 'ca-split-sunlit.jpg' -%}
-  {%- assign fallback_desc = 'Effortless lightweight diamond rings and sleek gold bands crafted for seamless everyday luxury, lasting shine, and refined comfort.' -%}
+  {%- assign fallback_desc = 'Effortless lightweight diamond jewellery and sleek gold bands crafted for seamless everyday luxury, lasting shine, and refined comfort.' -%}
 {%- endif -%}
 
 <section class="ca-col-banner">
@@ -296,7 +305,14 @@
           <div class="ca-filter-list">
             <a href="/collections/all-jewellery" class="ca-filter-link">All Jewellery</a>
             <a href="/collections/ladies-ring" class="ca-filter-link">Ladies Rings</a>
+            <a href="/collections/earrings" class="ca-filter-link">Earrings</a>
+            <a href="/collections/studs" class="ca-filter-link">Studs</a>
+            <a href="/collections/drops" class="ca-filter-link">Drops</a>
+            <a href="/collections/baby-tops" class="ca-filter-link">Baby Tops</a>
+            <a href="/collections/hoops" class="ca-filter-link">Hoops</a>
+            <a href="/collections/necklace" class="ca-filter-link">Necklaces</a>
             <a href="/collections/gents-ring" class="ca-filter-link">Gents Rings</a>
+            <a href="/collections/nose-pin" class="ca-filter-link">Nose Pins</a>
             <a href="/collections/soulitaire" class="ca-filter-link">Solitaires</a>
             <a href="/collections/engagement" class="ca-filter-link">Engagement</a>
             <a href="/collections/daily-wear" class="ca-filter-link">Daily Wear</a>

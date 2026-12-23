@@ -4,10 +4,21 @@
     <div class="ca-circles__viewport" data-carousel-track>
       {%- for block in section.blocks -%}
         {%- assign col = block.settings.collection -%}
-        {%- assign thumb = block.settings.image | default: col.image | default: col.products.first.featured_image -%}
+        {%- assign thumb = block.settings.image -%}
+        {%- if thumb == blank and col != blank -%}
+          {%- assign thumb = col.image -%}
+        {%- endif -%}
+        {%- if thumb == blank and col != blank -%}
+          {%- for p in col.products limit: 15 -%}
+            {%- if p.featured_image != blank -%}
+              {%- assign thumb = p.featured_image -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
         <a href="{{ block.settings.link | default: col.url | default: '/collections/all-jewellery' }}" class="ca-circle-card" {{ block.shopify_attributes }}>
           <div class="ca-circle-card__img-wrap">
-            {%- if thumb -%}
+            {%- if thumb != blank -%}
               <img src="{{ thumb | image_url: width: 480 }}" alt="{{ block.settings.title | default: col.title | escape }}" loading="lazy">
             {%- endif -%}
           </div>
@@ -40,12 +51,17 @@
       "name": "Collection Circles",
       "blocks": [
         { "type": "collection_circle", "settings": { "collection": "ladies-ring", "title": "Ladies Rings" } },
+        { "type": "collection_circle", "settings": { "collection": "earrings", "title": "Earrings" } },
+        { "type": "collection_circle", "settings": { "collection": "necklace", "title": "Necklaces" } },
         { "type": "collection_circle", "settings": { "collection": "gents-ring", "title": "Gents Rings" } },
+        { "type": "collection_circle", "settings": { "collection": "studs", "title": "Studs" } },
+        { "type": "collection_circle", "settings": { "collection": "drops", "title": "Drops" } },
+        { "type": "collection_circle", "settings": { "collection": "baby-tops", "title": "Baby Tops" } },
+        { "type": "collection_circle", "settings": { "collection": "nose-pin", "title": "Nose Pins" } },
         { "type": "collection_circle", "settings": { "collection": "soulitaire", "title": "Solitaires" } },
         { "type": "collection_circle", "settings": { "collection": "engagement", "title": "Engagement" } },
         { "type": "collection_circle", "settings": { "collection": "daily-wear", "title": "Daily Wear" } },
-        { "type": "collection_circle", "settings": { "collection": "cocktail", "title": "Cocktail" } },
-        { "type": "collection_circle", "settings": { "collection": "band", "title": "Bands" } }
+        { "type": "collection_circle", "settings": { "collection": "cocktail", "title": "Cocktail" } }
       ]
     }
   ]
