@@ -145,14 +145,14 @@ export function groupProductsByDesign(items = []) {
 
     // Determine dynamic Shopify options (max 3 allowed by Shopify)
     const distinctDiamonds = new Set(variants.map(v => v.diamondSpec).filter(Boolean));
-    const hasVaryingDiamonds = distinctDiamonds.size > 1;
+    const hasDiamonds = distinctDiamonds.size > 0;
     const hasSizes = variants.some(v => v.size && v.size.length > 0);
 
     let optionNames = ['Color', 'Purity'];
-    if (hasVaryingDiamonds && hasSizes) {
+    if (hasDiamonds && hasSizes) {
       // Combine Purity & Diamond into Option 2 to stay within Shopify's 3-option limit
       optionNames = ['Color', 'Purity / Diamond', 'Size'];
-    } else if (hasVaryingDiamonds) {
+    } else if (hasDiamonds) {
       optionNames = ['Color', 'Purity', 'Diamond'];
     } else if (hasSizes) {
       optionNames = ['Color', 'Purity', 'Size'];
