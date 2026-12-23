@@ -644,6 +644,106 @@ export async function syncExistingProductVariants(shopifyProductId, groupedProdu
   }
 
   const missingVariants = groupedProduct.variants.filter(v => !existingBySku.has(v.sku));
+
+  // Check if option structure changed (e.g. jewllerysize added -> Color / Purity / Diamond becomes Color / Purity / Diamond + Size)
+  const liveOptNames = liveOptions.map(o => o.name);
+  const targetOptNames = groupedProduct.optionNames || [];
+  const optionsStructureChanged =
+    targetOptNames.includes('Size') && !liveOptNames.includes('Size');
+
+  const sizeValueChanged = groupedProduct.variants.some(v => {
+    const lv = existingBySku.get(v.sku);
+    if (!lv || !v.size) return false;
+    const liveSizeOpt = (lv.selectedOptions || []).find(o => o.name === 'Size');
+    return !liveSizeOpt || liveSizeOpt.value !== v.size;
+  });
+
+  if (optionsStructureChanged || sizeValueChanged) {
+    console.log(`[Option Restructure -> productSet] Rebuilding options (${targetOptNames.join(' / ')}) on ${groupedProduct.designno}...`);
+    const productOptions = targetOptNames.map(optName => {
+      const vals = [...new Set(
+        groupedProduct.variants.map(v => v.optionValues?.find(o => o.optionName === optName)?.name || 'Standard')
+      )];
+      return {
+        name: optName,
+        values: vals.map(name => ({ name }))
+      };
+    });
+
+    const variantsSetInput = groupedProduct.variants.map(v => ({
+      price: v.price.toFixed(2),
+      compareAtPrice: v.compareAtPrice ? v.compareAtPrice.toFixed(2) : null,
+      sku: v.sku,
+      inventoryItem: { tracked: true },
+      optionValues: targetOptNames.map(optName => {
+        const match = v.optionValues?.find(o => o.optionName === optName);
+        return {
+          optionName: optName,
+          name: match ? match.name : 'Standard'
+        };
+      })
+    }));
+
+    const setMutation = `
+      mutation productSet($input: ProductSetInput!, $synchronous: Boolean!) {
+        productSet(input: $input, synchronous: $synchronous) {
+          product {
+            id
+            variants(first: 100) {
+              nodes {
+                id
+                sku
+                price
+                inventoryItem {
+                  id
+                }
+              }
+            }
+          }
+          userErrors {
+            field
+            message
+          }
+        }
+      }
+    `;
+
+    const setRes = await shopifyGraphQL(setMutation, {
+      synchronous: true,
+      input: {
+        id: shopifyProductId,
+        productOptions,
+        variants: variantsSetInput
+      }
+    });
+
+    const setErrs = setRes?.productSet?.userErrors || [];
+    if (setErrs.length > 0) {
+      throw new Error(`productSet option restructure failed on ${groupedProduct.designno}: ${setErrs.map(e => e.message).join(', ')}`);
+    }
+
+    const finalNodes = setRes?.productSet?.product?.variants?.nodes || [];
+    const stockItems = [];
+    for (const v of groupedProduct.variants) {
+      const node = finalNodes.find(n => n.sku === v.sku);
+      if (node?.inventoryItem?.id) {
+        stockItems.push({
+          shopifyInventoryItemId: node.inventoryItem.id,
+          newStock: v.stock
+        });
+      }
+    }
+    if (stockItems.length > 0) {
+      await bulkUpdateInventoryQuantities(stockItems);
+    }
+
+    return {
+      variantNodes: finalNodes,
+      createdNodes: finalNodes,
+      createdCount: finalNodes.length
+    };
+  }
+
   if (missingVariants.length === 0) {
     return { variantNodes: liveVariants, createdCount: 0 };
   }

@@ -4,7 +4,7 @@ export function findPriceAndStockDiffs(groupedProducts = []) {
   // Load existing variants from DB into map
   const existingRows = db.prepare(`
     SELECT articleno, designno, shopify_variant_id, shopify_inventory_item_id,
-           saleprice, price, stockquantity, goldamount, makingcharge, taxamount, updated_at
+           jewllerysize, saleprice, price, stockquantity, goldamount, makingcharge, taxamount, updated_at
     FROM variants
   `).all();
 
@@ -86,6 +86,12 @@ export function findPriceAndStockDiffs(groupedProducts = []) {
       const priceChanged = Math.abs((dbVar.saleprice || dbVar.price || 0) - v.price) > 0.01;
       const stockChanged = (dbVar.stockquantity || 0) !== v.stock;
       const goldChanged = Math.abs((dbVar.goldamount || 0) - v.goldamount) > 0.01;
+      const sizeChanged = (dbVar.jewllerysize || '').trim() !== (v.size || '').trim();
+
+      if (sizeChanged) {
+        hasNewVariant = true;
+        hasAnyChange = true;
+      }
 
       if (priceChanged || goldChanged) {
         priceUpdates.push({

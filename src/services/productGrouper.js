@@ -76,11 +76,17 @@ export function groupProductsByDesign(items = []) {
     tags.add(`design:${designNo}`);
     tags.add('OptigoSynced');
 
-    // Build variants
-    const variants = group.items.map(item => {
+    // Build variants (supports both single jewllerysize per article AND comma-separated sizes like "10, 12, 14")
+    const variants = [];
+    for (const item of group.items) {
       const color = normalizeMetalColor(item.metalcolor);
       const purity = normalizeMetalQuality(item.metalquality);
-      const size = item.jewllerysize ? item.jewllerysize.trim() : '';
+      const rawSizeStr = String(item.jewllerysize ?? item.jewellerysize ?? '').trim();
+      const parsedSizes = rawSizeStr
+        ? rawSizeStr.split(',').map(s => s.trim()).filter(s => s && s.toLowerCase() !== 'default' && s !== '-Select-')
+        : [''];
+      const sizeList = parsedSizes.length > 0 ? parsedSizes : [''];
+
       const diamondSpec = [item.defaultdiamondquality, item.defaultdiamondcolor]
         .filter(s => s && String(s).trim())
         .map(s => String(s).trim())
@@ -104,34 +110,40 @@ export function groupProductsByDesign(items = []) {
       const compareAtPrice = mrp > price ? mrp : null;
       const stock = typeof item.stockquantity === 'number' ? item.stockquantity : (item.instock ? 1 : 0);
 
-      return {
-        articleno: item.articleno.trim(),
-        designno: designNo,
-        sku: item.articleno.trim(),
-        color,
-        purity,
-        size,
-        diamondSpec,
-        price,
-        compareAtPrice,
-        stock,
-        matchingImage,
-        goldamount: Number(item.goldamount) || 0,
-        diamondamount: Number(item.diamondamount) || 0,
-        colorstoneamount: Number(item.colorstoneamount) || 0,
-        miscamount: Number(item.miscamount) || 0,
-        othercharge: Number(item.othercharge) || 0,
-        makingcharge: Number(item.makingcharge) || 0,
-        taxamount: Number(item.taxamount) || 0,
-        grosswt: Number(item.grosswt) || 0,
-        metalwt: Number(item.metalwt) || 0,
-        diamond: item.diamond || '',
-        centerstone: item.centerstone || '',
-        colorstone: item.colorstone || '',
-        taxdata: item.taxdata || '',
-        updated_at: item.updated_at || new Date().toISOString()
-      };
-    });
+      for (const sizeVal of sizeList) {
+        const baseArticle = item.articleno.trim();
+        const variantKey = sizeList.length > 1 && sizeVal ? `${baseArticle}-S${sizeVal}` : baseArticle;
+
+        variants.push({
+          articleno: variantKey,
+          baseArticleno: baseArticle,
+          designno: designNo,
+          sku: variantKey,
+          color,
+          purity,
+          size: sizeVal,
+          diamondSpec,
+          price,
+          compareAtPrice,
+          stock,
+          matchingImage,
+          goldamount: Number(item.goldamount) || 0,
+          diamondamount: Number(item.diamondamount) || 0,
+          colorstoneamount: Number(item.colorstoneamount) || 0,
+          miscamount: Number(item.miscamount) || 0,
+          othercharge: Number(item.othercharge) || 0,
+          makingcharge: Number(item.makingcharge) || 0,
+          taxamount: Number(item.taxamount) || 0,
+          grosswt: Number(item.grosswt) || 0,
+          metalwt: Number(item.metalwt) || 0,
+          diamond: item.diamond || '',
+          centerstone: item.centerstone || '',
+          colorstone: item.colorstone || '',
+          taxdata: item.taxdata || '',
+          updated_at: item.updated_at || new Date().toISOString()
+        });
+      }
+    }
 
     // Determine dynamic Shopify options (max 3 allowed by Shopify)
     const distinctDiamonds = new Set(variants.map(v => v.diamondSpec).filter(Boolean));
