@@ -21,10 +21,25 @@
     </nav>
 
     <div class="ca-pdp-grid">
-      <!-- Left: 2-Column Stacked High-Res Media Gallery (Click to Zoom Lightbox) -->
-      <div class="ca-pdp-gallery">
+      <!-- Left: Variant-Clubbed High-Res Media Gallery (1 Hero + 2-Col Grid, Click to Zoom Lightbox) -->
+      <div class="ca-pdp-gallery" data-pdp-gallery>
         {%- for media in product.media -%}
-          <div class="ca-pdp-gallery__item" {% if media.media_type == 'image' %}data-zoom-src="{{ media | image_url: width: 1800 }}"{% endif %}>
+          {%- assign media_src_down = media.src | default: media.preview_image.src | downcase -%}
+          {%- assign media_alt_down = media.alt | downcase -%}
+          {%- assign media_color_key = 'default' -%}
+          {%- if media_src_down contains '_rose' or media_src_down contains '~rose' or media_src_down contains '-rose' or media_alt_down contains 'rose' -%}
+            {%- assign media_color_key = 'rose' -%}
+          {%- elsif media_src_down contains '_yellow' or media_src_down contains '~yellow' or media_src_down contains '-yellow' or media_alt_down contains 'yellow' -%}
+            {%- assign media_color_key = 'yellow' -%}
+          {%- elsif media_src_down contains '_white' or media_src_down contains '~white' or media_src_down contains '-white' or media_alt_down contains 'white gold' or media_alt_down contains 'platinum' -%}
+            {%- assign media_color_key = 'white' -%}
+          {%- endif -%}
+          <div
+            class="ca-pdp-gallery__item {% if forloop.first %}is-hero-media{% endif %}"
+            data-media-id="{{ media.id }}"
+            data-media-color="{{ media_color_key }}"
+            {% if media.media_type == 'image' %}data-zoom-src="{{ media | image_url: width: 1800 }}"{% endif %}
+          >
             {%- if media.media_type == 'video' -%}
               {{ media | video_tag: autoplay: true, loop: true, muted: true, controls: true }}
             {%- else -%}
@@ -32,7 +47,7 @@
             {%- endif -%}
           </div>
         {%- else -%}
-          <div class="ca-pdp-gallery__item" style="grid-column:span 2; display:flex; align-items:center; justify-content:center; min-height:48rem; opacity:0.5;">
+          <div class="ca-pdp-gallery__item is-hero-media" style="display:flex; align-items:center; justify-content:center; min-height:48rem; opacity:0.5;">
             No image uploaded
           </div>
         {%- endfor -%}

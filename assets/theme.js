@@ -955,6 +955,72 @@
       });
     });
 
+    function detectColorKey(text) {
+      const s = String(text || '').toLowerCase();
+      if (s.includes('rose') || s.includes('pink')) return 'rose';
+      if (s.includes('yellow')) return 'yellow';
+      if (s.includes('white') || s.includes('platinum') || s.includes('silver')) return 'white';
+      return '';
+    }
+
+    function syncGalleryForVariant(variant) {
+      const gallery = pdpRoot.querySelector('[data-pdp-gallery]');
+      if (!gallery || !variant) return;
+      const items = Array.from(gallery.querySelectorAll('.ca-pdp-gallery__item'));
+      if (items.length <= 1) return;
+
+      // Determine selected color from variant options
+      let colorKey = '';
+      for (const optVal of (variant.options || [])) {
+        const k = detectColorKey(optVal);
+        if (k) { colorKey = k; break; }
+      }
+
+      // Check if gallery actually contains any color-tagged media at all
+      const hasColorTaggedMedia = items.some(el => el.dataset.mediaColor && el.dataset.mediaColor !== 'default');
+      const featuredMediaId = variant.featured_media?.id ? String(variant.featured_media.id) : '';
+
+      let visibleItems = items;
+
+      if (hasColorTaggedMedia && colorKey) {
+        const exactColorItems = items.filter(el => el.dataset.mediaColor === colorKey);
+        const defaultItems = items.filter(el => el.dataset.mediaColor === 'default');
+
+        if (exactColorItems.length > 0) {
+          visibleItems = exactColorItems;
+        } else if (featuredMediaId) {
+          const matchedEl = items.find(el => el.dataset.mediaId === featuredMediaId);
+          visibleItems = matchedEl
+            ? [matchedEl, ...defaultItems.filter(el => el !== matchedEl)]
+            : (defaultItems.length > 0 ? defaultItems : items);
+        } else if (defaultItems.length > 0) {
+          // Primary/default color uses the untagged base images (_1, _2, _3) and hides other colors (_Rose, _White)
+          visibleItems = defaultItems;
+        }
+      } else if (featuredMediaId) {
+        const matchedEl = items.find(el => el.dataset.mediaId === featuredMediaId);
+        if (matchedEl) {
+          visibleItems = [matchedEl, ...items.filter(el => el !== matchedEl)];
+        }
+      }
+
+      const visibleSet = new Set(visibleItems);
+      let firstVisibleAssigned = false;
+      items.forEach(el => {
+        const isVisible = visibleSet.has(el);
+        el.classList.toggle('is-hidden-by-variant', !isVisible);
+        if (isVisible && !firstVisibleAssigned) {
+          el.classList.add('is-hero-media');
+          firstVisibleAssigned = true;
+        } else {
+          el.classList.remove('is-hero-media');
+        }
+      });
+
+      // Reset mobile horizontal gallery scroll back to the first visible photo
+      gallery.scrollLeft = 0;
+    }
+
     function syncSelectedVariant() {
       const selected = [];
       pdpRoot.querySelectorAll('[data-option-group]').forEach(grp => {
@@ -969,26 +1035,19 @@
       if (atcBtn) atcBtn.textContent = `ADD TO CART — ${formatMoney(match.price)}`;
       if (stickySelect) stickySelect.value = String(match.id);
       syncPriceBreakup(match);
-
-      // Swap hero PDP gallery image when variant has its own assigned photo (e.g. ~1~Rose.webp)
-      const varImgUrl = match.featured_image?.src || match.featured_media?.preview_image?.src;
-      if (varImgUrl) {
-        const heroItem = pdpRoot.querySelector('.ca-pdp-gallery__item:first-child');
-        const heroImg = heroItem?.querySelector('img');
-        if (heroImg && heroImg.src !== varImgUrl) {
-          heroImg.src = varImgUrl;
-          if (heroItem) heroItem.dataset.zoomSrc = varImgUrl;
-        }
-      }
+      syncGalleryForVariant(match);
 
       const url = new URL(window.location.href);
       url.searchParams.set('variant', match.id);
       window.history.replaceState({}, '', url);
     }
 
-    // Initialize zero-muting & live breakup on load for the initially selected variant
+    // Initialize zero-muting, live breakup, and clubbed gallery on load for the initially selected variant
     const initVar = variants.find(v => String(v.id) === String(idInput?.value)) || variants[0];
-    if (initVar) syncPriceBreakup(initVar);
+    if (initVar) {
+      syncPriceBreakup(initVar);
+      syncGalleryForVariant(initVar);
+    }
 
     pdpRoot.querySelectorAll('[data-option-val]').forEach(btn => {
       btn.addEventListener('click', () => {
