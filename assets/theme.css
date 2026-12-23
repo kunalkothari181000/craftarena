@@ -2794,6 +2794,133 @@ body.ca-footer-scroll-effect .ca-site-wrap > .shopify-section:has([data-footer-s
   font-size: 1.3rem;
 }
 .ca-pdp-trust__item { display: flex; align-items: center; gap: 0.9rem; }
+
+/* Luxury Transparent Price Breakup Ledger Card */
+.ca-breakup-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+}
+.ca-breakup-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding: 1.8rem 2rem;
+  cursor: pointer;
+  list-style: none;
+  background: var(--color-ivory);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.25s ease;
+}
+.ca-breakup-card__head::-webkit-details-marker { display: none; }
+.ca-breakup-card[open] .ca-breakup-card__head {
+  border-bottom-color: var(--color-border);
+}
+.ca-breakup-card__title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.ca-breakup-card__title {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--color-text);
+}
+.ca-breakup-card__pill {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.8rem;
+  background: #FFFFFF;
+  color: var(--color-gold);
+  border: 1px solid rgba(166, 124, 82, 0.35);
+}
+.ca-breakup-chevron {
+  flex-shrink: 0;
+  transition: transform 0.35s var(--ease-primary);
+}
+.ca-breakup-card[open] .ca-breakup-chevron {
+  transform: scaleY(-1);
+}
+.ca-breakup-card__body {
+  padding: 1.8rem 2rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+.ca-breakup-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.6rem;
+}
+.ca-breakup-row__name {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--color-text);
+  line-height: 1.35;
+}
+.ca-breakup-row__sub {
+  display: block;
+  font-size: 1.15rem;
+  color: rgba(28, 27, 26, 0.58);
+  margin-top: 0.2rem;
+}
+.ca-breakup-row__val {
+  font-size: 1.35rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+.ca-breakup-row__val.is-zero {
+  color: rgba(28, 27, 26, 0.42);
+  font-weight: 400;
+}
+.ca-breakup-divider {
+  border-top: 1px dashed rgba(28, 27, 26, 0.16);
+  margin-block: 0.4rem;
+}
+.ca-breakup-row--sub .ca-breakup-row__name,
+.ca-breakup-row--sub .ca-breakup-row__val {
+  font-weight: 600;
+}
+.ca-breakup-row--tax .ca-breakup-row__val {
+  color: var(--color-gold);
+  font-weight: 600;
+}
+.ca-breakup-total {
+  margin-top: 0.4rem;
+  padding: 1.4rem 1.6rem;
+  background: var(--color-dark-bg);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  font-size: 1.3rem;
+  letter-spacing: 0.02em;
+}
+.ca-breakup-total strong {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.ca-breakup-footnote {
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: rgba(28, 27, 26, 0.6);
+  margin-top: 0.2rem;
+}
+
 .ca-pdp-spec-box {
   background: var(--color-surface);
   padding: 2rem;

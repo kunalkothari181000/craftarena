@@ -882,6 +882,8 @@
   if (pdpRoot) {
     const variantsJson = pdpRoot.querySelector('[data-variants-json]');
     const variants = variantsJson ? JSON.parse(variantsJson.textContent) : [];
+    const breakupsJson = pdpRoot.querySelector('[data-breakups-json]');
+    const breakupsMap = breakupsJson ? JSON.parse(breakupsJson.textContent) : {};
     const idInput = pdpRoot.querySelector('input[name="id"]');
     const priceEl = pdpRoot.querySelector('[data-pdp-price]');
     const skuEl = pdpRoot.querySelector('[data-pdp-sku]');
@@ -890,6 +892,60 @@
     const qtyDisplay = pdpRoot.querySelector('[data-pdp-qty-val]');
     const stickyBar = document.querySelector('[data-sticky-atc]');
     const stickySelect = stickyBar?.querySelector('[data-sticky-variant]');
+
+    function formatRupees(val) {
+      return formatMoney(Math.round((Number(val) || 0) * 100));
+    }
+
+    function setBreakupAmount(selector, val, prefix = '') {
+      const el = pdpRoot.querySelector(selector);
+      if (!el) return;
+      const num = Number(val) || 0;
+      el.textContent = `${prefix}${formatRupees(num)}`;
+      el.classList.toggle('is-zero', num <= 0 && !prefix);
+    }
+
+    function syncPriceBreakup(variant) {
+      if (!variant) return;
+      const raw = breakupsMap[String(variant.id)] || null;
+      const variantPriceRs = (Number(variant.price) || 0) / 100;
+      const diamondAmt = raw ? Number(raw.diamond_amount || 0) : 0;
+      const goldAmt = raw ? Number(raw.gold_amount || 0) : 0;
+      const stoneAmt = raw ? Number(raw.colorstone_amount || 0) : 0;
+      const miscAmt = raw ? Number(raw.misc_other_amount || 0) : 0;
+      const makingAmt = raw ? Number(raw.making_charge || 0) : 0;
+      const subtotal = raw && Number(raw.subtotal) > 0 ? Number(raw.subtotal) : variantPriceRs;
+      const taxAmt = raw && Number(raw.tax_amount) > 0 ? Number(raw.tax_amount) : Number((subtotal * 0.03).toFixed(2));
+      const totalWithTax = raw && Number(raw.total_with_tax) > 0 ? Number(raw.total_with_tax) : Number((subtotal + taxAmt).toFixed(2));
+
+      setBreakupAmount('[data-pb-diamond]', diamondAmt);
+      setBreakupAmount('[data-pb-gold]', goldAmt);
+      setBreakupAmount('[data-pb-stone]', stoneAmt);
+      setBreakupAmount('[data-pb-misc]', miscAmt);
+      setBreakupAmount('[data-pb-making]', makingAmt);
+      setBreakupAmount('[data-pb-subtotal]', subtotal);
+      setBreakupAmount('[data-pb-tax]', taxAmt, '+ ');
+      setBreakupAmount('[data-pb-total]', totalWithTax);
+
+      const dSub = pdpRoot.querySelector('[data-pb-diamond-sub]');
+      if (dSub) dSub.textContent = raw?.diamond_spec ? `${raw.diamond_spec} Natural` : 'Certified Natural Diamonds';
+      const gSub = pdpRoot.querySelector('[data-pb-gold-sub]');
+      if (gSub) {
+        const parts = [raw?.purity, raw?.color].filter(Boolean).join(' ');
+        const wt = raw?.net_wt > 0 ? ` · ${raw.net_wt} g` : '';
+        gSub.textContent = parts ? `${parts}${wt}` : 'BIS Hallmarked Gold';
+      }
+
+      // Also keep Jewellery Specifications rows synced per variant
+      const grossEl = pdpRoot.querySelector('[data-spec-gross]');
+      if (grossEl && raw?.gross_wt > 0) grossEl.textContent = `${raw.gross_wt} g`;
+      const netEl = pdpRoot.querySelector('[data-spec-net]');
+      if (netEl && raw?.net_wt > 0) netEl.textContent = `${raw.net_wt} g`;
+      const goldSpecEl = pdpRoot.querySelector('[data-spec-gold]');
+      if (goldSpecEl && raw) goldSpecEl.textContent = formatRupees(goldAmt);
+      const makingSpecEl = pdpRoot.querySelector('[data-spec-making]');
+      if (makingSpecEl && raw) makingSpecEl.textContent = formatRupees(makingAmt);
+    }
 
     pdpRoot.querySelectorAll('[data-pdp-qty-btn]').forEach(b => {
       b.addEventListener('click', () => {
@@ -908,14 +964,19 @@
       const match = variants.find(v => selected.every((val, idx) => v.options[idx] === val)) || variants[0];
       if (!match) return;
       if (idInput) idInput.value = match.id;
-      if (priceEl) priceEl.textContent = formatMoney(match.price);
+      if (priceEl) priceEl.textContent = match.price > 0 ? formatMoney(match.price) : 'Price on Request';
       if (skuEl) skuEl.textContent = match.sku || '';
       if (atcBtn) atcBtn.textContent = `ADD TO CART — ${formatMoney(match.price)}`;
       if (stickySelect) stickySelect.value = String(match.id);
+      syncPriceBreakup(match);
       const url = new URL(window.location.href);
       url.searchParams.set('variant', match.id);
       window.history.replaceState({}, '', url);
     }
+
+    // Initialize zero-muting & live breakup on load for the initially selected variant
+    const initVar = variants.find(v => String(v.id) === String(idInput?.value)) || variants[0];
+    if (initVar) syncPriceBreakup(initVar);
 
     pdpRoot.querySelectorAll('[data-option-val]').forEach(btn => {
       btn.addEventListener('click', () => {

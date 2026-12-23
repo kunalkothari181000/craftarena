@@ -161,6 +161,104 @@
           </div>
         </div>
 
+        <!-- Transparent Live API Price Breakup Card (Updates Dynamically Per Variant) -->
+        {%- if section.settings.show_price_breakup -%}
+          {%- assign pb = current_variant.metafields.jewellery.price_breakup.value -%}
+          {%- assign pb_subtotal = pb.subtotal | default: 0 -%}
+          {%- if pb_subtotal == 0 and current_variant.price > 0 -%}
+            {%- assign pb_subtotal = current_variant.price | divided_by: 100.0 -%}
+          {%- endif -%}
+          {%- assign pb_diamond = pb.diamond_amount | default: 0 -%}
+          {%- assign pb_gold = pb.gold_amount | default: 0 -%}
+          {%- assign pb_stone = pb.colorstone_amount | default: 0 -%}
+          {%- assign pb_misc = pb.misc_other_amount | default: 0 -%}
+          {%- assign pb_making = pb.making_charge | default: 0 -%}
+          {%- assign pb_tax = pb.tax_amount | default: 0 -%}
+          {%- if pb_tax == 0 and pb_subtotal > 0 -%}
+            {%- assign pb_tax = pb_subtotal | times: 0.03 -%}
+          {%- endif -%}
+          {%- assign pb_total = pb.total_with_tax | default: 0 -%}
+          {%- if pb_total == 0 and pb_subtotal > 0 -%}
+            {%- assign pb_total = pb_subtotal | plus: pb_tax -%}
+          {%- endif -%}
+
+          <details class="ca-breakup-card" open data-price-breakup>
+            <summary class="ca-breakup-card__head">
+              <div class="ca-breakup-card__title-wrap">
+                <span class="ca-breakup-card__title">Price Breakup</span>
+                <span class="ca-breakup-card__pill">UP GST &bull; 3% EXCL.</span>
+              </div>
+              <svg class="ca-breakup-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+
+            <div class="ca-breakup-card__body">
+              <div class="ca-breakup-row">
+                <div>
+                  <span class="ca-breakup-row__name">Diamond Amount</span>
+                  <span class="ca-breakup-row__sub" data-pb-diamond-sub>{% if pb.diamond_spec != blank %}{{ pb.diamond_spec }} Natural{% else %}Certified Natural Diamonds{% endif %}</span>
+                </div>
+                <span class="ca-breakup-row__val" data-pb-diamond>{{ pb_diamond | times: 100 | money }}</span>
+              </div>
+
+              <div class="ca-breakup-row">
+                <div>
+                  <span class="ca-breakup-row__name">Gold Amount</span>
+                  <span class="ca-breakup-row__sub" data-pb-gold-sub>{% if pb.purity != blank %}{{ pb.purity }} {{ pb.color }}{% if pb.net_wt > 0 %} &middot; {{ pb.net_wt }} g{% endif %}{% else %}BIS Hallmarked Gold{% endif %}</span>
+                </div>
+                <span class="ca-breakup-row__val" data-pb-gold>{{ pb_gold | times: 100 | money }}</span>
+              </div>
+
+              <div class="ca-breakup-row">
+                <div>
+                  <span class="ca-breakup-row__name">Colored Stone Amount</span>
+                  <span class="ca-breakup-row__sub">Natural Gemstones</span>
+                </div>
+                <span class="ca-breakup-row__val" data-pb-stone>{{ pb_stone | times: 100 | money }}</span>
+              </div>
+
+              <div class="ca-breakup-row">
+                <div>
+                  <span class="ca-breakup-row__name">Misc. &amp; Other Charges</span>
+                  <span class="ca-breakup-row__sub">Certification &amp; Finishing</span>
+                </div>
+                <span class="ca-breakup-row__val" data-pb-misc>{{ pb_misc | times: 100 | money }}</span>
+              </div>
+
+              <div class="ca-breakup-row">
+                <div>
+                  <span class="ca-breakup-row__name">Making Charges</span>
+                  <span class="ca-breakup-row__sub">Artisan Craftsmanship</span>
+                </div>
+                <span class="ca-breakup-row__val" data-pb-making>{{ pb_making | times: 100 | money }}</span>
+              </div>
+
+              <div class="ca-breakup-divider"></div>
+
+              <div class="ca-breakup-row ca-breakup-row--sub">
+                <span class="ca-breakup-row__name">Subtotal (Excl. Tax)</span>
+                <span class="ca-breakup-row__val" data-pb-subtotal>{{ pb_subtotal | times: 100 | money }}</span>
+              </div>
+
+              <div class="ca-breakup-row ca-breakup-row--tax">
+                <div>
+                  <span class="ca-breakup-row__name">Taxes (GST 3% Exclusive)</span>
+                  <span class="ca-breakup-row__sub">{{ section.settings.gst_registration_note | default: 'UP GST Registered • HSN 71131910' }}</span>
+                </div>
+                <span class="ca-breakup-row__val" data-pb-tax>+ {{ pb_tax | times: 100 | money }}</span>
+              </div>
+
+              <div class="ca-breakup-total">
+                <span>Estimated Total (Incl. 3% GST)</span>
+                <strong data-pb-total>{{ pb_total | times: 100 | money }}</strong>
+              </div>
+
+              <p class="ca-breakup-footnote">
+                3% GST is applied exclusively at checkout (CGST 1.5% + SGST 1.5% for Uttar Pradesh orders &middot; IGST 3% for inter-state orders).
+              </p>
+            </div>
+          </details>
+        {%- endif -%}
+
         <!-- Optigo ERP Synced Jewellery Specifications & Transparency Card -->
         {%- assign mf_gross = current_variant.metafields.jewellery.gross_weight -%}
         {%- assign mf_net = current_variant.metafields.jewellery.net_gold_weight -%}
@@ -175,16 +273,16 @@
                 <div class="ca-spec-row"><span>Design Code</span><span>{{ mf_design }}</span></div>
               {%- endif -%}
               {%- if mf_gross != blank -%}
-                <div class="ca-spec-row"><span>Gross Weight</span><span>{{ mf_gross }}</span></div>
+                <div class="ca-spec-row"><span>Gross Weight</span><span data-spec-gross>{{ mf_gross }}</span></div>
               {%- endif -%}
               {%- if mf_net != blank -%}
-                <div class="ca-spec-row"><span>Net Gold Weight</span><span>{{ mf_net }}</span></div>
+                <div class="ca-spec-row"><span>Net Gold Weight</span><span data-spec-net>{{ mf_net }}</span></div>
               {%- endif -%}
               {%- if mf_gold != blank -%}
-                <div class="ca-spec-row"><span>Gold Value</span><span>{{ mf_gold }}</span></div>
+                <div class="ca-spec-row"><span>Gold Value</span><span data-spec-gold>{{ mf_gold }}</span></div>
               {%- endif -%}
               {%- if mf_making != blank -%}
-                <div class="ca-spec-row"><span>Making Charge</span><span>{{ mf_making }}</span></div>
+                <div class="ca-spec-row"><span>Making Charge</span><span data-spec-making>{{ mf_making }}</span></div>
               {%- endif -%}
               <div class="ca-spec-row"><span>HSN Code</span><span>{{ product.metafields.compliance.hsn_code | default: '71131910' }}</span></div>
             </div>
@@ -226,6 +324,13 @@
   <script type="application/json" data-variants-json>
     {{ product.variants | json }}
   </script>
+  <script type="application/json" data-breakups-json>
+    {
+      {%- for v in product.variants -%}
+        "{{ v.id }}": {% if v.metafields.jewellery.price_breakup != blank %}{{ v.metafields.jewellery.price_breakup.value | json }}{% else %}null{% endif %}{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    }
+  </script>
 </section>
 
 <!-- Floating Sticky Add-to-Cart Bar -->
@@ -257,6 +362,8 @@
   "name": "Main Product Page",
   "settings": [
     { "type": "color", "id": "buy_now_bg", "label": "Buy It Now button color", "default": "#A67C52" },
+    { "type": "checkbox", "id": "show_price_breakup", "label": "Show live Price Breakup card", "default": true },
+    { "type": "text", "id": "gst_registration_note", "label": "GST registration label", "default": "UP GST Registered • HSN 71131910" },
     { "type": "checkbox", "id": "show_review_callout", "label": "Show highlighted buyer review", "default": true },
     { "type": "text", "id": "review_author", "label": "Review author", "default": "Meera S." },
     { "type": "textarea", "id": "review_quote", "label": "Review quote", "default": "Impeccable finishing and stunning natural brilliance. Arrived beautifully packaged with complete certification." },
